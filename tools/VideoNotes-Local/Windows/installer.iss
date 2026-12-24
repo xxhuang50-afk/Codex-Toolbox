@@ -1,5 +1,5 @@
 #define AppName "VideoNotes Local"
-#define AppVersion "0.3.0"
+#define AppVersion "0.4.0"
 [Setup]
 AppId={{AB45580A-4CFA-4BF3-B103-07DA913A7731}
 AppName={#AppName}
@@ -16,7 +16,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=release
-OutputBaseFilename=VideoNotes-Local-0.3.0-Windows-x64-Setup
+OutputBaseFilename=VideoNotes_Setup_Windows_x64
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

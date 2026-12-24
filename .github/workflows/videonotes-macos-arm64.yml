@@ -1,0 +1,39 @@
+name: VideoNotes macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, videonotes-0.4]
+    tags: ['videonotes-v*']
+    paths:
+      - 'tools/VideoNotes-Local/macOS/**'
+      - '.github/workflows/videonotes-macos-arm64.yml'
+  pull_request:
+    paths:
+      - 'tools/VideoNotes-Local/macOS/**'
+      - '.github/workflows/videonotes-macos-arm64.yml'
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/VideoNotes-Local/macOS
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13.5'
+          architecture: arm64
+      - name: Build and verify native app, ZIP and mounted DMG
+        run: VIDEONOTES_PYTHON="$(command -v python)" bash Build_macOS_arm64.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: VideoNotes-macOS-arm64
+          path: tools/VideoNotes-Local/macOS/release/
+          if-no-files-found: error
+          retention-days: 14

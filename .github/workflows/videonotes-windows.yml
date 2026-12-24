@@ -2,14 +2,14 @@ name: VideoNotes Windows
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, videonotes-0.4]
     tags: ['videonotes-v*']
     paths:
-      - 'tools/VideoNotes-Local/**'
+      - 'tools/VideoNotes-Local/Windows/**'
       - '.github/workflows/videonotes-windows.yml'
   pull_request:
     paths:
-      - 'tools/VideoNotes-Local/**'
+      - 'tools/VideoNotes-Local/Windows/**'
       - '.github/workflows/videonotes-windows.yml'
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     defaults:
       run:
         shell: pwsh
-        working-directory: tools/VideoNotes-Local
+        working-directory: tools/VideoNotes-Local/Windows
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,8 +45,8 @@ jobs:
         with:
           name: VideoNotes-Windows-x64
           path: |
-            tools/VideoNotes-Local/release/*-Setup.exe
-            tools/VideoNotes-Local/release/*-Portable.zip
-            tools/VideoNotes-Local/release/SHA256SUMS.txt
+            tools/VideoNotes-Local/Windows/release/*_Windows_x64.exe
+            tools/VideoNotes-Local/Windows/release/*_Portable.zip
+            tools/VideoNotes-Local/Windows/release/SHA256SUMS_Windows_x64.txt
           if-no-files-found: error
           retention-days: 14

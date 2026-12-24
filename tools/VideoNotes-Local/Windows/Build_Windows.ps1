@@ -28,17 +28,16 @@ Invoke-BuildPython freeze.py
 Copy-Item -LiteralPath 'README.md','LICENSE','THIRD_PARTY.md','THIRD_PARTY_NOTICES.txt','demo.srt','CHANGELOG.md' -Destination 'dist\VideoNotes'
 & .\Test-Windows.ps1 -AppDir 'dist\VideoNotes'
 New-Item -ItemType Directory -Path release -Force | Out-Null
-$stem = 'VideoNotes-Local-0.3.0-Windows-x64'
-$zip = Join-Path $PSScriptRoot "release\$stem-Portable.zip"
+$zip = Join-Path $PSScriptRoot "release\VideoNotes_Windows_x64_Portable.zip"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
 [IO.Compression.ZipFile]::CreateFromDirectory((Resolve-Path -LiteralPath 'dist\VideoNotes').Path,$zip)
 & $Iscc /Qp installer.iss
 if ($LASTEXITCODE) { throw 'Inno Setup failed.' }
 & .\Test-Windows.ps1 -SpeechModel $SpeechModel -SpeechFixture $SpeechFixture
-$lines = foreach ($item in "$stem-Setup.exe","$stem-Portable.zip") {
+$lines = foreach ($item in "VideoNotes_Setup_Windows_x64.exe","VideoNotes_Windows_x64_Portable.zip") {
     $hash = (Get-FileHash -LiteralPath "release\$item" -Algorithm SHA256).Hash.ToLowerInvariant()
     "$hash  $item"
 }
-$lines | Set-Content -LiteralPath 'release\SHA256SUMS.txt' -Encoding ascii
+$lines | Set-Content -LiteralPath 'release\SHA256SUMS_Windows_x64.txt' -Encoding ascii
 $lines

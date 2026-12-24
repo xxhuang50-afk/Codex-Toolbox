@@ -66,3 +66,11 @@ source.txt
 GPT_prompt.txt
 words.json
 !tools/VideoNotes-Local/demo.srt
+
+.runvenv/
+.build-logs/
+*.dmg
+*.app/
+.DS_Store
+!tools/VideoNotes-Local/Windows/demo.srt
+!tools/VideoNotes-Local/macOS/demo.srt

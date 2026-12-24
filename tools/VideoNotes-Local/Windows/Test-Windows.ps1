@@ -38,17 +38,17 @@ function Test-Application([string]$Directory) {
 }
 
 if ($AppDir) { Test-Application (Resolve-Path -LiteralPath $AppDir).Path; return }
-$stem = Join-Path $PSScriptRoot 'release\VideoNotes-Local-0.3.0-Windows-x64'
+$packages = Join-Path $PSScriptRoot 'release'
 $root = Join-Path ([IO.Path]::GetFullPath($env:TEMP)) ("videonotes-check-" + [guid]::NewGuid())
 $portable = Join-Path $root 'Portable copy'
 $installed = Join-Path $root 'Installed copy'
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{AB45580A-4CFA-4BF3-B103-07DA913A7731}_is1'
 if (Test-Path -LiteralPath $uninstallKey) { throw 'An installation already exists. Use a separate Windows runner for the installer test.' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::ExtractToDirectory("$stem-Portable.zip", $portable)
+[IO.Compression.ZipFile]::ExtractToDirectory("$packages\VideoNotes_Windows_x64_Portable.zip", $portable)
 Test-Application $portable
 try {
-    Invoke-TestProcess "$stem-Setup.exe" ('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOICONS /SP- /TASKS="" /DIR="' + $installed + '"')
+    Invoke-TestProcess "$packages\VideoNotes_Setup_Windows_x64.exe" ('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOICONS /SP- /TASKS="" /DIR="' + $installed + '"')
     Test-Application $installed
     if (!(Test-Path -LiteralPath "$installed\unins000.exe")) { throw 'Uninstaller missing' }
 } finally {

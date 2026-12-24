@@ -14,7 +14,7 @@ from i18n import ASR_MODES, REPORT_LANGS, UI_LANGS, tr
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("VideoNotes Local 0.3.0")
+        self.title("VideoNotes Local 0.4.0 · macOS")
         self.geometry(
             f"{min(1000, self.winfo_screenwidth() - 40)}x{min(840, self.winfo_screenheight() - 90)}"
         )
@@ -51,7 +51,7 @@ class App(tk.Tk):
             x.destroy()
         style = ttk.Style(self)
         style.theme_use("clam")
-        style.configure(".", font=("Microsoft YaHei UI", 10))
+        style.configure(".", font=("Helvetica Neue", 10))
         style.configure("TFrame", background="#f2f5f9")
         style.configure("Card.TFrame", background="white")
         style.configure("TLabel", background="#f2f5f9", foreground="#182b3b")
@@ -65,8 +65,8 @@ class App(tk.Tk):
         header.pack(fill="x")
         tk.Label(
             header,
-            text="VideoNotes Local   /   0.3.0",
-            font=("Microsoft YaHei UI", 22, "bold"),
+            text="VideoNotes Local   /   0.4.0 · macOS",
+            font=("Helvetica Neue", 22, "bold"),
             bg="#102c3b",
             fg="white",
         ).pack(anchor="w", padx=20, pady=(12, 0))
@@ -164,7 +164,7 @@ class App(tk.Tk):
             ).grid(row=r, column=c + 1, sticky="w", padx=(7, 16), pady=4)
 
         combo("recognition", self.asr, list(ASR_MODES), 0, 0, 28)
-        combo("device", self.device, ["cpu", "cuda"], 0, 2, 9)
+        combo("device", self.device, ["cpu"], 0, 2, 9)
         combo("report", self.report, list(REPORT_LANGS), 1, 0, 20)
         ttk.Label(opts, text=self.t("model"), style="Card.TLabel").grid(
             row=1, column=2, sticky="w"
@@ -219,7 +219,7 @@ class App(tk.Tk):
             height=7,
             bg="#fff",
             fg="#20384a",
-            font=("Consolas", 10),
+            font=("Menlo", 10),
             relief="flat",
         )
         self.log.pack(fill="both", expand=True, pady=(5, 0))
@@ -236,7 +236,7 @@ class App(tk.Tk):
             filetypes=[
                 (
                     "Media/subtitles",
-                    "*.mp4 *.mkv *.webm *.mov *.avi *.m4v *.mpeg *.mpg *.mp3 *.wav *.m4a *.aac *.flac *.ogg *.opus *.wma *.srt *.vtt *.json *.json3 *.txt",
+                    "*.mp4 *.mkv *.webm *.mov *.avi *.m4v *.mpeg *.mpg *.mp3 *.wav *.m4a *.aac *.flac *.ogg *.opus *.wma *.srt *.vtt *.json *.json3 *.txt".split(),
                 ),
                 ("All files", "*.*"),
             ]
@@ -375,6 +375,9 @@ if __name__ == "__main__":
     import multiprocessing
 
     multiprocessing.freeze_support()
+    if getattr(sys, "frozen", False):
+        import certifi
+        os.environ.setdefault("SSL_CERT_FILE", certifi.where())
     if sys.stdout is None:
         sys.stdout = open(os.devnull, "w", encoding="utf8")
     if sys.stderr is None:

@@ -2,16 +2,16 @@
 
 **From subtitles to searchable notes on Windows.** &nbsp; 本地字幕整理、语音转录与笔记提炼
 
-[Windows downloads](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0) · [Changelog](CHANGELOG.md) · [Licenses](THIRD_PARTY.md) · [Report an issue](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
+[Windows downloads](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Changelog](CHANGELOG.md) · [Licenses](THIRD_PARTY.md) · [Report an issue](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
 
 ## Get started · 快速开始
 
 | Windows x64 | How to run · 使用方式 |
 | --- | --- |
-| [Setup EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe) | Install for your Windows user. Select a writable folder. 可自选安装目录，无需管理员权限。 |
-| [Portable ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip) | Extract the **whole** archive. Run `VideoNotes.exe` next to `_internal`. 完整解压后运行，保留同目录文件。 |
+| [Setup EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | Install for your Windows user. Select a writable folder. 可自选安装目录，无需管理员权限。 |
+| [Portable ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Windows_x64_Portable.zip) | Extract the **whole** archive. Run `VideoNotes.exe` next to `_internal`. 完整解压后运行，保留同目录文件。 |
 
-Both include the Python runtime. These builds are unsigned. Compare `Get-FileHash -Algorithm SHA256 .\VideoNotes-Local-0.3.0-Windows-x64-Portable.zip` with [SHA256SUMS.txt](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/SHA256SUMS.txt). For the installer, substitute its filename. Keep Windows protection enabled.
+Both include the Python runtime. These builds are unsigned. Compare `Get-FileHash -Algorithm SHA256 .\VideoNotes_Windows_x64_Portable.zip` with [SHA256SUMS_Windows_x64.txt](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_Windows_x64.txt). For the installer, substitute its filename. Keep Windows protection enabled.
 
 两个版本均自带运行环境，未进行代码签名。请从本项目发布页下载，用 PowerShell 计算对应文件的 SHA-256 并核对校验清单。
 
