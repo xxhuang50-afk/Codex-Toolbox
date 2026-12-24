@@ -194,8 +194,8 @@ class Tests(unittest.TestCase):
                     False,
                     True,
                 )
-            raw = json.loads((result / "transcript.json").read_text())
-            fixed = json.loads((result / "corrected.json").read_text())
+            raw = json.loads((result / "transcript.json").read_text(encoding="utf-8"))
+            fixed = json.loads((result / "corrected.json").read_text(encoding="utf-8"))
             self.assertEqual(raw[0]["text"], "大祸全胜")
             self.assertEqual(fixed[0]["text"], "大获全胜")
             self.assertEqual(raw[0]["start"], fixed[0]["start"])

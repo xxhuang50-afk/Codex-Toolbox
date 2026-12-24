@@ -63,7 +63,7 @@ class RegressionTests(unittest.TestCase):
 
     def test_invalid_times(self):
         path = self.root / "broken.srt"
-        path.write_text("1\n00:00:03,000 --> 00:00:01,000\nbad")
+        path.write_text("1\n00:00:03,000 --> 00:00:01,000\nbad", encoding="utf-8")
         with self.assertRaises(ValueError):
             engine.parse_subtitle(path)
 
