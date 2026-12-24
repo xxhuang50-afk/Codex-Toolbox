@@ -1,0 +1,3 @@
+# Source install with optional speech recognition
+-r requirements-core.txt
+-r requirements-speech.txt

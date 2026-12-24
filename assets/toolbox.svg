@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 272" role="img" aria-labelledby="title desc">
+  <title id="title">Codex-Toolbox</title>
+  <desc id="desc">A line drawing of a toolbox enclosing two code brackets, beside an audio waveform and three lines of notes.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="0.55"><stop stop-color="#101e35"/><stop offset="1" stop-color="#103643"/></linearGradient>
+    <linearGradient id="ink" x2="1" y2="0.35"><stop stop-color="#99f5cc"/><stop offset="1" stop-color="#5cddd7"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#8faec4" opacity=".24"/></pattern>
+  </defs>
+  <rect width="1200" height="272" rx="24" fill="url(#background)"/>
+  <path d="M795 0h377q28 0 28 28v217q0 27-28 27H795Z" fill="url(#dots)"/>
+  <g fill="none" stroke="url(#ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="61" y="92" width="132" height="99" rx="18"/>
+    <path d="M98 92V79q0-12 12-12h34q12 0 12 12v13M107 122l-21 19 21 19m40-38 21 19-21 19"/>
+  </g>
+  <path d="M135 118l-16 46" stroke="#ffc884" stroke-width="7" stroke-linecap="round"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="237" y="89" font-size="16" font-weight="700" letter-spacing="3.2" fill="#8ce6cf">PERSONAL TOOLS   /   OPEN SOURCE</text>
+    <text x="233" y="159" font-size="69" letter-spacing="-2.4" font-weight="700" fill="#f5fafc">Codex-Toolbox</text>
+    <text x="238" y="204" font-size="24" fill="#c3d6e8">Local AI, research and everyday automation.</text>
+  </g>
+  <g stroke="#88e9cf" stroke-width="6" stroke-linecap="round">
+    <path d="M822 125v22m14-36v50m14-72v94m14-70v46m14-34v22m14-42v62m14-86v110m14-79v48m14-37v26"/>
+  </g>
+  <path d="M955 136h38m-11-11 11 11-11 11" fill="none" stroke="#ffc884" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke-linecap="round">
+    <rect x="1017" y="64" width="119" height="144" rx="14" fill="#153448" stroke="#99e8dd" stroke-width="3"/>
+    <path d="M1040 94h37" stroke="#ffc884" stroke-width="7"/>
+    <path d="M1040 121h74m-74 20h54m-54 20h74m-74 20h46" stroke="#bedae7" stroke-width="5"/>
+  </g>
+</svg>
