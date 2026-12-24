@@ -1,0 +1,64 @@
+<img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
+
+<div align="center">
+
+**一个持续更新的个人开源效率工具箱，专注于科研、学习、知识管理、自动化与本地 AI 工具。**
+
+[![Stars](https://img.shields.io/github/stars/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=126963)](https://github.com/xxhuang50-afk/Codex-Toolbox/stargazers)
+[![MIT](https://img.shields.io/github/license/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=275c91)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=445787)](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
+[![Windows](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml)
+[![Apple Silicon](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml)
+
+[English](README.md) · [简体中文](README_zh-CN.md) · [下载](#downloads) · [更新日志](CHANGELOG.md) · [反馈](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
+
+</div>
+
+## 工具目录
+
+| 分类 | 工具 | 功能 |
+| --- | --- | --- |
+| 学习与知识管理 | **[VideoNotes Local](tools/VideoNotes-Local/)** | 从视频中定位片段、导出字幕并整理笔记。 |
+| 本地 AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | 逐条复核原稿与 AI 校对建议，生成本地摘要。 |
+
+<a id="downloads"></a>
+## 下载 VideoNotes Local
+
+| 平台 | 安装包 | 便携版 | SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 · 0.3.0 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/SHA256SUMS.txt) |
+| macOS · Apple Silicon | [DMG 进度](tools/VideoNotes-Local/macOS/) | [ZIP 构建](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml) | 待发布 |
+
+0.4.0 正在审核。Mac 版面向 M1 至 M5 系列，使用 ARM64 原生 CPU 推理。正式附件请查看[发布列表](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)。
+
+### 从字幕到笔记
+
+1. **安装** — Windows 运行 EXE 或完整解压 ZIP。Mac 打开 DMG 将应用拖入「应用程序」，也可解压 ZIP。
+2. **导入** — 选择随附的示例字幕或本地录音，指定私密输出目录。
+3. **复核** — 选择规则摘录并开始处理，打开结果查看 TXT、SRT、JSON 和 Markdown。
+
+![VideoNotes Local 0.4.0 · Windows](assets/videonotes-windows.png)
+*Windows 候选版实拍 · 示例字幕有 3 条，末条结束于 18 秒。*
+
+## 语言与隐私
+
+五种界面 · 简体中文 / 繁體中文 / English / 日本語 / 한국어
+
+语音支持自动检测及 20 种语言，AI 笔记提供 9 种语言选项。部分技术日志仍为中英文。
+
+已有字幕无需账号、模型或 API 密钥即可离线处理。语音识别首次需准备组件及 Whisper 模型。视频链接每次单独授权。请将逐字稿保存在私密目录，分享前清理日志。
+
+## 常见问题
+
+**必须安装 Ollama 吗？**
+只有 AI 总结和纠错需要本地 Ollama，规则摘录直接引用原文。请对照音频核查修改建议。
+
+**为何系统显示警告？**
+Windows 包未签名。Mac 使用临时签名，未经 Apple 公证。请核对校验值并保留系统防护。
+
+## 路线图与社区
+
+- [ ] 进一步翻译日志并改善键盘导航。
+- [ ] 探索批量处理及科研文献整理工具。
+
+[问题与建议](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose) · [贡献指南](CONTRIBUTING.md) · [新增工具](docs/MAINTAINING.md) · [安全](SECURITY.md) · [MIT](LICENSE)

@@ -1,0 +1,35 @@
+# VideoNotes Local
+
+**Turn recordings into searchable notes on your own computer.**
+
+在本机提取字幕、转录音轨并整理笔记。
+
+[Windows x64](Windows/) · [macOS ARM64](macOS/) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
+
+| Edition | Install | Portable | Status |
+| --- | --- | --- | --- |
+| Windows x64 | [Setup 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe) | [ZIP 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip) | [Windows builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml) |
+| Apple Silicon M1–M5 | DMG | ZIP | [0.4.0 in review](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml) |
+
+![Windows desktop running the sample](../../assets/videonotes-windows.png)
+
+## Try the example · 体验示例
+
+Select `demo.srt`, choose a private output folder, leave **Extractive notes** selected and press **Start**. Open the results to see three cues with start times of 0, 5 and 12 seconds. The last cue ends at 18 seconds. Text without timing produces no SRT.
+
+选择示例字幕，保持规则摘录，点击开始。查看 `transcript.txt`、`transcript.json`、`transcript.srt` 和 `notes.md`。每次创建独立结果目录。媒体旁有同名外挂字幕时优先读取，强制识别可另存音轨转录稿。
+
+## Local speech · 本地识别
+
+Choose **Prepare speech** once to fetch the pinned PyPI packages and Whisper small. Choose the same writable folder later. Model weights are separate from the application. The Mac default is `~/Library/Application Support/VideoNotes Local/models/whisper-small`. Keep `.videonotes` with the model.
+
+五种界面包括简体中文、繁體中文、English、日本語、한국어。识别支持自动检测及 20 种语言。普通话简繁使用相同的 zh 识别码，OpenCC 转换结果单独保存。技术日志可能仍为中文或英文。
+
+<a id="ai"></a>
+## AI and privacy · 纠错与隐私
+
+Optional summaries and corrections use a downloaded Ollama model on `127.0.0.1:11434`. Choose one of nine AI note languages. Review `corrected.*` and `correction_review.json` against the original. If the model fails, the transcript remains available. No GPT key is needed. Fetching a URL requires consent. Avoid private URLs and sensitive clipboard content.
+
+规则摘录无需联网。AI 纠错和摘要需另行安装 Ollama 与本地模型，不能替代听音核实。原稿、校对稿和简繁转换稿分别保存。请勿上传含隐私的结果目录。
+
+[Windows notices](Windows/THIRD_PARTY.md) · [Mac notices](macOS/THIRD_PARTY.md) · [Report a problem](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)

@@ -1,87 +1,64 @@
-<p align="center">
-  <img src="assets/toolbox.svg" alt="Codex-Toolbox · Local AI, research and everyday automation" width="100%">
-</p>
+<img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
 
-<p align="center">
-  <strong>Make useful things run on your own computer.</strong><br>
-  用 Codex 构建实用工具，让数据尽量留在本机。
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml"><img alt="VideoNotes Windows build" src="https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-20645b?style=flat-square"></a>
-  <a href="tools/VideoNotes-Local/"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-195aa6?style=flat-square"></a>
-  <a href="tools/VideoNotes-Local/i18n.py"><img alt="Five interface languages" src="https://img.shields.io/badge/interface-5_languages-525487?style=flat-square"></a>
-</p>
+**A growing collection of practical, privacy-friendly tools for research, learning, automation, and everyday productivity.**
 
-<p align="center">
-  <a href="#tools">Tools 工具</a> &nbsp; · &nbsp;
-  <a href="#demo">Try it 体验</a> &nbsp; · &nbsp;
-  <a href="#updates">Updates 更新</a> &nbsp; · &nbsp;
-  <a href="#feedback">Feedback 反馈</a>
-</p>
+[![Stars](https://img.shields.io/github/stars/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=126963)](https://github.com/xxhuang50-afk/Codex-Toolbox/stargazers)
+[![MIT](https://img.shields.io/github/license/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=275c91)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=445787)](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
+[![Windows](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml)
+[![Apple Silicon](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml)
 
-A growing collection of practical, privacy-focused tools built with Codex — from local AI and video transcription to research and everyday productivity automation.
+[English](README.md) · [简体中文](README_zh-CN.md) · [Downloads](#downloads) · [Changelog](CHANGELOG.md) · [Feedback](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
 
-这是一个长期维护的个人工具集合。每个工具拥有独立的使用说明、测试、版本记录和下载入口。
+</div>
 
-<a id="tools"></a>
-## Tools · 工具箱
+## Tool directory
 
-### 01 &nbsp; VideoNotes Local
+| Category | Tool | Use it for |
+| --- | --- | --- |
+| Learning & knowledge management | **[VideoNotes Local](tools/VideoNotes-Local/)** | Find a moment in a recording, export subtitles and collect notes. |
+| Local AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | Review proposed corrections alongside the original transcript. |
 
-Turn existing subtitles into searchable text and timestamped notes. For recordings without subtitles, prepare Whisper once and transcribe locally. Compare suggested edits with the original, line by line.
+<a id="downloads"></a>
+## Get VideoNotes Local
 
-从字幕提取文字与时间戳，或用本地 Whisper 识别音轨。需要时，可让 Ollama 生成摘要和校对建议，原稿单独保留。
+| Platform | Installer | Portable | SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 · 0.3.0 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/SHA256SUMS.txt) |
+| macOS · Apple Silicon | [DMG status](tools/VideoNotes-Local/macOS/) | [ZIP build](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml) | Pending release |
 
-**[Download installer · 安装版](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe)** &nbsp; / &nbsp; **[Portable ZIP · 便携版](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip)** &nbsp; / &nbsp; [Project guide · 使用说明](tools/VideoNotes-Local/) &nbsp; / &nbsp; [Release & checksums](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
+Version 0.4.0 is in review. The macOS package targets M1–M5, with native ARM64 CPU inference. Check the [release list](https://github.com/xxhuang50-afk/Codex-Toolbox/releases) for published packages.
 
-| Platform 平台 | Built with 开发语言 | Interface 界面 | Speech 语音 | AI notes 总结 |
-| :--- | :--- | :--- | :--- | :--- |
-| Windows x64 | Python · Tk | 简体中文 · 繁體中文 · English · 日本語 · 한국어 | Auto + 20 languages | 9 language options |
+### From subtitles to notes
 
-| Choose a task · 使用场景 | Preparation · 准备工作 | Output · 结果 |
-| :--- | :--- | :--- |
-| Read existing subtitles · 已有字幕 | Works offline immediately · 开箱离线使用 | TXT, JSON, timed SRT and Markdown excerpts |
-| Transcribe audio · 识别音轨 | Download speech components and a model once · 一次准备 | Transcript and optional word timestamps |
-| Review and summarize · 校对总结 | Local Ollama and a downloaded model · 需本地模型 | Corrections, review log and Markdown notes |
-| Import a URL · 视频链接 | Explicit permission and a supported site · 每次授权 | Available captions or audio |
+1. **Install** — On Windows, run Setup or extract the entire ZIP. On Mac, drag the app from the DMG into Applications or extract the ZIP.
+2. **Import** — Choose the bundled sample or a local recording. Select a private output folder.
+3. **Review** — Start with Extractive notes. Open results to compare TXT, SRT, JSON and Markdown.
 
-<a id="demo"></a>
-## Try it offline · 离线体验
+![VideoNotes Local 0.4.0 · Windows](assets/videonotes-windows.png)
+*Windows preview · the bundled demo contains three cues ending at 18 seconds.*
 
-1. Run the **Setup EXE** or fully extract the **Portable ZIP** and open `VideoNotes.exe`. 两个版本均自带运行环境。
-2. Open the bundled [demo.srt](tools/VideoNotes-Local/demo.srt) and pick an output folder. 选择示例字幕和输出目录。
-3. Keep **Extractive notes / 规则摘录**, press **Start / 开始处理**, then **Open results / 打开结果**. No model or account is needed.
+## Languages and privacy
 
-**Actual excerpts from `notes.md`** &nbsp; · &nbsp; 示例字幕生成的原文摘录
+Five interfaces · 简体中文 / 繁體中文 / English / 日本語 / 한국어
 
-```text
-[00:00:00] 本示例用于离线测试字幕解析。学习新工具时，应首先了解任务需求。
-[00:00:05] 第二步，选择一个小项目验证方法，并保留结果。
-[00:00:12] 最后检查失败原因，调整下一次的学习计划。
-```
+Speech recognition offers auto-detection and 20 languages. AI notes have nine language settings. Some technical logs remain in Chinese or English.
 
-> [!NOTE]
-> The Windows files are unsigned. Verify their SHA-256 hashes on the [release page](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0). AI suggestions can be wrong. Keep the original for comparison.<br>
-> 软件未签名，请核对校验值。模型输出可能出错，请保留原文并核对音频。
+Existing subtitles work offline without an account or API key. Prepare speech once to get verified components and Whisper weights. URL fetching needs per-run consent. Choose a private folder for transcripts and avoid sharing raw logs.
 
-<a id="updates"></a>
-## Updates & roadmap · 更新与计划
+## Common questions
 
-**[VideoNotes Local 0.3.0](tools/VideoNotes-Local/CHANGELOG.md)** — Multilingual Windows desktop app, subtitle export, optional local speech recognition and reviewable corrections. 首个工具，支持字幕导出与可选的本地语音识别和校对。
+**Do I need Ollama?**
+Only for AI summaries or correction. Extracts use the original words. Verify edits against the recording.
 
-Planned work · 待开发
+**Why does the OS warn me?**
+Windows builds are unsigned. Mac builds use ad-hoc signing without Apple notarization. Verify checksums and keep system protections enabled.
 
-- [ ] Improve multilingual diagnostics and keyboard navigation. 完善多语言错误提示和键盘操作。
-- [ ] Add more subtitle-format test cases. 扩展字幕兼容性测试。
-- [ ] Explore a research workflow tool based on user feedback. 根据反馈选择下一个科研效率工具。
+## Roadmap and community
 
-<a id="feedback"></a>
-## Feedback & contributions · 反馈与贡献
+- [ ] Localize technical logs and improve keyboard navigation.
+- [ ] Explore batch processing and research reference tools.
 
-[Report a bug or request a feature](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Adding and releasing a tool](docs/MAINTAINING.md) · [Privacy and security](SECURITY.md)
-
-Please reproduce issues with sample data. Never post recordings, private links, credentials or unredacted logs. 提交问题时请使用公开示例，移除个人路径、账号和隐私信息。
-
-[MIT](LICENSE) for original code. [Third-party notices](tools/VideoNotes-Local/THIRD_PARTY.md) apply to dependencies. This is an independent personal project.
+[Report a bug or request a feature](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Add a tool](docs/MAINTAINING.md) · [Security](SECURITY.md) · [MIT](LICENSE)

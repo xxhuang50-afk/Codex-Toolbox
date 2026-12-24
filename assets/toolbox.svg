@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 272" role="img" aria-labelledby="title desc">
-  <title id="title">Codex-Toolbox</title>
+  <title id="title">Codex Toolbox</title>
   <desc id="desc">A line drawing of a toolbox enclosing two code brackets, beside an audio waveform and three lines of notes.</desc>
   <defs>
     <linearGradient id="background" x2="1" y2="0.55"><stop stop-color="#101e35"/><stop offset="1" stop-color="#103643"/></linearGradient>
@@ -15,8 +15,8 @@
   <path d="M135 118l-16 46" stroke="#ffc884" stroke-width="7" stroke-linecap="round"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="237" y="89" font-size="16" font-weight="700" letter-spacing="3.2" fill="#8ce6cf">PERSONAL TOOLS   /   OPEN SOURCE</text>
-    <text x="233" y="159" font-size="69" letter-spacing="-2.4" font-weight="700" fill="#f5fafc">Codex-Toolbox</text>
-    <text x="238" y="204" font-size="24" fill="#c3d6e8">Local AI, research and everyday automation.</text>
+    <text x="233" y="159" font-size="69" letter-spacing="-2.4" font-weight="700" fill="#f5fafc">Codex Toolbox</text>
+    <text x="238" y="204" font-size="24" fill="#c3d6e8">Small Tools. Big Productivity.</text>
   </g>
   <g stroke="#88e9cf" stroke-width="6" stroke-linecap="round">
     <path d="M822 125v22m14-36v50m14-72v94m14-70v46m14-34v22m14-42v62m14-86v110m14-79v48m14-37v26"/>

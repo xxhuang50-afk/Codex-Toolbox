@@ -1,6 +1,6 @@
 # VideoNotes Local 0.4.0 · Apple Silicon
 
-Native ARM64 for M1–M5. Target macOS 15 or later. CPU inference selects INT8 when supported and otherwise FP32. No Rosetta or GPT key required.
+Native ARM64 for M1–M5. Build validation targets macOS 26. Earlier systems require separate testing. CPU inference selects INT8 when supported and otherwise FP32. No Rosetta or GPT key required.
 
 Open the DMG and drag VideoNotes to Applications, or expand the portable ZIP and open the app. This build uses ad-hoc signing without Apple notarization. Gatekeeper may block it. Verify the SHA-256 checksum and follow [Apple guidance](https://support.apple.com/en-us/102445). Keep system protections enabled.
 

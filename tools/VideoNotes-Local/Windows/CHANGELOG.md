@@ -1,5 +1,9 @@
 # VideoNotes Local changelog · 版本记录
 
+## 0.4.0 · Candidate
+
+Dedicated Windows directory, build and download names. The 0.3.0 packages remain available.
+
 ## 0.3.0 · First public package
 
 - Process SRT, VTT, JSON/JSON3 and TXT locally. Read matching sidecars and preserve repeated lines, UTF-16 input and millisecond timings.

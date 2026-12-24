@@ -65,7 +65,6 @@ normalized.*
 source.txt
 GPT_prompt.txt
 words.json
-!tools/VideoNotes-Local/demo.srt
 
 .runvenv/
 .build-logs/
