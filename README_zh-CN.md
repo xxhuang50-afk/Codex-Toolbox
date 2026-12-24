@@ -26,10 +26,12 @@
 
 | 平台 | 安装包 | 便携版 | SHA-256 |
 | --- | --- | --- | --- |
-| Windows x64 · 0.3.0 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/SHA256SUMS.txt) |
-| macOS · Apple Silicon | [DMG 进度](tools/VideoNotes-Local/macOS/) | [ZIP 构建](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml) | 待发布 |
+| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_Windows_x64.txt) |
+| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_macOS_arm64.txt) |
 
-0.4.0 正在审核。Mac 版面向 M1 至 M5 系列，使用 ARM64 原生 CPU 推理。正式附件请查看[发布列表](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)。
+[VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Windows 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
+
+面向 M1–M5 系列。Mac 版采用原生 ARM64 CPU 推理。已在 macOS 26 上验证该发布提交，未逐一实测所有芯片。
 
 ### 从字幕到笔记
 

@@ -1,6 +1,6 @@
 # VideoNotes Local · Changelog
 
-## 0.4.0 · Cross-platform edition · 待发布
+## [0.4.0 · Cross-platform edition](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0)
 
 - Add a native Apple Silicon port for M1–M5, CPU INT8 with FP32 fallback, writable per-user models and separate DMG and ZIP builds. No Rosetta dependency.
 - Keep Windows x64 independent. Separate workflows test installed or mounted copies and portable archives. Keep original text and timestamps, download verified optional speech components separately.

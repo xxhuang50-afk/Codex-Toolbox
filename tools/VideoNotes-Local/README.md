@@ -6,10 +6,14 @@
 
 [Windows x64](Windows/) · [macOS ARM64](macOS/) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
 
-| Edition | Install | Portable | Status |
+| Platform | Installer | Portable | SHA-256 |
 | --- | --- | --- | --- |
-| Windows x64 | [Setup 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Setup.exe) | [ZIP 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.3.0/VideoNotes-Local-0.3.0-Windows-x64-Portable.zip) | [Windows builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml) |
-| Apple Silicon M1–M5 | DMG | ZIP | [0.4.0 in review](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml) |
+| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_Windows_x64.txt) |
+| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_macOS_arm64.txt) |
+
+[VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Windows 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
+
+Native ARM64 CPU inference for the M1–M5 families. The release commit was tested on macOS 26, without individual testing of every chip.
 
 ![Windows desktop running the sample](../../assets/videonotes-windows.png)
 

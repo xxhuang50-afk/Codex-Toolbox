@@ -1,6 +1,6 @@
 # Codex Toolbox · Changelog
 
-## In review · VideoNotes Local 0.4.0
+## [VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0)
 
 - Separate [Windows x64](tools/VideoNotes-Local/Windows/) and [Apple Silicon](tools/VideoNotes-Local/macOS/) sources, builds, runtime checks and checksum files.
 - Add a bilingual tool directory, a real Windows screenshot and a [maintenance guide](docs/MAINTAINING.md).
