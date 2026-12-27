@@ -176,7 +176,7 @@ def run(args, timeout=120):
     }
     if os.name == "nt":
         kw["creationflags"] = subprocess.CREATE_NO_WINDOW
-    return subprocess.run(args, **kw)
+    return subprocess.run(args, check=False, **kw)
 
 
 def _redact_links(text):
@@ -386,6 +386,10 @@ def transcribe(media, lang, device, log, stop, word_timing=False, model_dir=None
         del parts
     if stop.is_set():
         raise InterruptedError("已取消。")
+    import onnxruntime
+
+    # Disable ONNX Runtime event collection before Whisper creates the VAD session.
+    onnxruntime.disable_telemetry_events()
     from faster_whisper import WhisperModel
 
     log("本地加载 Whisper（不会联网）…")

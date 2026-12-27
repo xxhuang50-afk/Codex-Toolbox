@@ -1,12 +1,12 @@
 """Run from each platform directory with unittest discover -s ../tests."""
 
 import json
-from pathlib import Path
 import sys
 import tempfile
 import threading
 import types
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import engine
@@ -23,15 +23,25 @@ class PipelineTests(unittest.TestCase):
 
     def process(self, source, *, force=False, online=False):
         return engine.process(
-            str(source), self.root, "auto", "cpu", force, False, "extract", "",
-            self.log.append, self.stop, allow_link=online,
+            str(source),
+            self.root,
+            "auto",
+            "cpu",
+            force,
+            False,
+            "extract",
+            "",
+            self.log.append,
+            self.stop,
+            allow_link=online,
         )
 
     def test_empty_cue_does_not_consume_next_index(self):
         path = self.root / "讲义 one.srt"
         path.write_text(
             "1\n00:00:01,000 --> 00:00:02,000\n\n"
-            "2\n00:00:03,000 --> 00:00:04,000\n正文\n", encoding="utf-8",
+            "2\n00:00:03,000 --> 00:00:04,000\n正文\n",
+            encoding="utf-8",
         )
         self.assertEqual(engine.parse_subtitle(path), [Cue(3, 4, "正文")])
 
@@ -42,19 +52,28 @@ class PipelineTests(unittest.TestCase):
             "<v Speaker><i>3 < 5 and 6 > 4</i> &amp; <c.green>ok</c></v>\n",
             encoding="utf-8",
         )
-        self.assertEqual(engine.parse_subtitle(path), [Cue(1, 2, "3 < 5 and 6 > 4 & ok")])
+        self.assertEqual(
+            engine.parse_subtitle(path), [Cue(1, 2, "3 < 5 and 6 > 4 & ok")]
+        )
 
     def test_vtt_comments_are_not_cues(self):
         path = self.root / "demo.vtt"
         path.write_text(
             "WEBVTT\n\nNOTE comment\n00:01.000 --> 00:02.000\nhidden\n\n"
-            "id\n00:02.000 --> 00:03.000\nvisible\n", encoding="utf-8",
+            "id\n00:02.000 --> 00:03.000\nvisible\n",
+            encoding="utf-8",
         )
         self.assertEqual(engine.parse_subtitle(path), [Cue(2, 3, "visible")])
 
     def test_bad_json_has_a_useful_error(self):
         path = self.root / "demo.json"
-        for data in (None, [3], {"events": None}, [{"text": 4}], [{"start": [], "text": "a"}]):
+        for data in (
+            None,
+            [3],
+            {"events": None},
+            [{"text": 4}],
+            [{"start": [], "text": "a"}],
+        ):
             with self.subTest(data=data):
                 path.write_text(json.dumps(data), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "subtitle"):
@@ -103,7 +122,9 @@ class PipelineTests(unittest.TestCase):
                 self.logger.error("error " + link)
                 raise RuntimeError("failed " + link)
 
-        with patch.dict(sys.modules, {"yt_dlp": types.SimpleNamespace(YoutubeDL=FakeYDL)}):
+        with patch.dict(
+            sys.modules, {"yt_dlp": types.SimpleNamespace(YoutubeDL=FakeYDL)}
+        ):
             with self.assertRaises(RuntimeError) as error:
                 self.process(url, online=True)
         self.assertNotIn("secret", str(error.exception) + "".join(self.log))
@@ -119,15 +140,26 @@ class PipelineTests(unittest.TestCase):
             (self.root / name).write_bytes(b"placeholder")
         model = Mock()
         with (
-            patch.dict(sys.modules, {
-                "faster_whisper": types.SimpleNamespace(WhisperModel=model),
-                "ctranslate2": types.SimpleNamespace(get_supported_compute_types=lambda _: {"int8"}),
-                "av": types.SimpleNamespace(),
-            }),
+            patch.dict(
+                sys.modules,
+                {
+                    "faster_whisper": types.SimpleNamespace(WhisperModel=model),
+                    "ctranslate2": types.SimpleNamespace(
+                        get_supported_compute_types=lambda _: {"int8"}
+                    ),
+                    "av": types.SimpleNamespace(),
+                },
+            ),
             patch("av.open", create=True) as av_open,
         ):
             av_open.return_value.__enter__.return_value.streams.audio = []
             with self.assertRaisesRegex(RuntimeError, "No audio"):
-                engine.transcribe(self.root / "silent.mp4", "auto", "cpu",
-                                  self.log.append, self.stop, model_dir=self.root)
+                engine.transcribe(
+                    self.root / "silent.mp4",
+                    "auto",
+                    "cpu",
+                    self.log.append,
+                    self.stop,
+                    model_dir=self.root,
+                )
         model.assert_not_called()
