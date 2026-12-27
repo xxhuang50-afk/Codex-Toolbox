@@ -2,7 +2,7 @@
 
 审计基线为 [main 的 91980a8](https://github.com/xxhuang50-afk/Codex-Toolbox/commit/91980a828fc15f06699849bd16286e5e60a563fd)。基线有 72 个跟踪文件、一个独立工具和两套平台源码。Ollama 是可选集成。公开标签为 0.3.0 与 0.4.0。复核对象包括入口、引擎、语言表、语音下载器、测试、依赖、打包配置、许可文本、文档及工作流。
 
-**Scope.** Linux source tests cover both trees. Native Windows and macOS packaging of the candidate remains unverified. No new release was published. Published package checks below refer only to 0.4.0.
+**Scope.** Linux source tests include offline Whisper inference. GitHub Actions verified Windows x64 and Apple Silicon packages at [2f04025](https://github.com/xxhuang50-afk/Codex-Toolbox/commit/2f0402524516e1438bff28763f07c1479c72f6b0). Packaged speech inference still needs a full run on both targets. The 0.4.1 artifacts are candidates only. No new release was published.
 
 ## 发现和处理
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 高 | 空 SRT 条目会把下一条序号当作文本。比较式 `3 < 5 and 6 > 4` 被导出为 `3 4`。VTT 注释中的时间行会产生假字幕 | 先拆分字幕块，跳过空条目及注释，只清理字幕标记与行内时间戳。保留毫秒、重复语句和比较式 |
 | 高 | 在调用前已取消，获授权链接仍进入下载函数。模拟下载器把完整 URL 回显到日志、错误或标题 | 在创建结果目录前检查取消状态，遮盖诊断和标题中的完整 HTTP(S) URL。已在执行的外部调用仍可能等到返回或超时 |
-| 高 | macOS 的构建依赖缺少哈希且间接版本会漂移。旧版便携包内 Mac 的 CFBundleShortVersionString 为 0.0.0，Windows 主程序无版本资源 | 锁定 Mac 构建环境，统一使用 VERSION，检查原生版本、标签、六个附件及 ZIP 内嵌版本。原生安装验收仍待执行 |
+| 高 | macOS 的构建依赖缺少哈希且间接版本会漂移。旧版便携包内 Mac 的 CFBundleShortVersionString 为 0.0.0，Windows 主程序无版本资源 | 锁定 Mac 构建环境，统一使用 VERSION，检查原生版本、标签、六个附件及 ZIP 内嵌版本。原生包验证结果见下表 |
 | 中 | JSON 结构错误会抛出内部异常。损坏的外挂字幕会阻止强制语音识别。无音轨视频先加载整个模型 | 统一结构错误提示，强制模式记录并跳过不可读字幕，先检查音轨再加载权重。减少整段波形转换时的临时副本 |
 | 中 | 单行万字 TXT 能绕过摘要分块大小。Mac 小幅滚轮事件经整除后变为零 | 限制每个摘要输入块的字符数，保留完整内容。Mac 使用原生滚动增量，触控板手感待实机确认 |
 | 中 | 历史中先加入再删除的文件在最终差异中不可见。原 Mac 工作流每次下载整个模型，Windows 没有对等的打包语音测试 | 提供可选提交钩子和历史对象检查。普通 PR 运行免模型测试，标签及手动完整模式对两套包验证语音 |
@@ -31,9 +31,21 @@
 | 仓库和发布附件 | git fsck 通过。基线所有本地引用中有 87 个不同 blob，最大 58,441 字节。实际下载 0.4.0 六个附件，四个安装或便携文件均与清单匹配，两个 ZIP 的 CRC 通过。只检查现有包，未执行其二进制文件 |
 | 静态检查 | actionlint 1.7.12、ShellCheck 0.12.0、PowerShell 7.7.1 解析器、Ruff 0.17.8 的 E4/E7/E9/F/B 规则通过。Windows 版本结构可用 PyInstaller 序列化和回读，Linux 测试未调用 Windows API |
 
+## GitHub Actions 原生验收
+
+[草稿 PR #1](https://github.com/xxhuang50-afk/Codex-Toolbox/pull/1) 的三项检查均已在代码提交 `2f04025` 上通过。以下结果与上方 Linux 源码验证分开记录。
+
+| 工作流 | 已验证内容 |
+| --- | --- |
+| [Toolbox checks](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52084836254) | 提交范围大文件检查、仓库测试、ShellCheck、双平台离线单测 |
+| [Windows x64](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52084836215) | windows-2025、CPython 3.13.17、依赖安装与导入、40 次单测、Inno Setup、便携版与安装版界面导出、卸载及三文件产物上传 |
+| [macOS ARM64](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52084836222) | macos-26、原生 ARM64 CPython 3.13.17、依赖安装与导入、44 次单测、临时签名验证、挂载 DMG 与解压 ZIP 的应用自测及三文件产物上传 |
+
+独立下载上述两份 Actions 归档，各自的 SHA-256 与 GitHub 记录一致。将六个候选附件放在同一目录，运行 `verify_release.py` 并用 `sha256sum` 复核，两份清单的四个文件摘要均匹配。两个便携包的语音锁文件与源码一致。读取 Windows PE 头和版本资源确认 x64、0.4.1.0，读取 Mac Mach-O 头及 Info.plist 确认 arm64、两个版本字段均为 0.4.1。Actions 临时产物保留 14 天，没有上传到 Releases。
+
 ## 发布前仍需验证
 
-- 在 Windows x64 上完成 Inno Setup 编译、便携版和安装版自测、资源版本、卸载及干净账户首启。在 Apple Silicon 上完成原生打包、签名、DMG 挂载及 ZIP 解压验收。两边都要执行完整语音测试。未执行 Windows 代码签名和 Apple 公证。
-- 当前分支未在 GitHub 托管 runner 上确认。静态检查无法覆盖 runner 镜像、平台依赖解析和系统交互。不得把历史版本的成功构建当成候选版验收。
+- 普通 PR 构建未下载模型。发布前需按[维护流程](MAINTAINING.md)在两台原生 runner 上启用 speech 选项，用打包后的应用执行真实 Whisper 语音验收。Linux 下的成功推理无法覆盖打包后的动态库加载。
+- 干净用户设备上的首次下载、系统信任提示与触控板行为仍需人工确认。Windows 未进行代码签名，Mac 只使用临时签名，未进行 Apple 公证。
 - 未用真实第三方视频站点、Ollama 服务、CUDA 或每一种语种做质量评测。未测长视频内存峰值、全部芯片、全系统断网或所有 OS 版本。语音仍需将解码波形放入内存。
 - 平台源码刻意分开，存在后续漂移风险。修改共同逻辑时同步运行共用回归，并复核跨平台差异。第三方许可说明已检查是否存在，重新分发仍须核对具体版本的授权条件。
