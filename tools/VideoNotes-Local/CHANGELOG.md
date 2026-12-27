@@ -1,5 +1,12 @@
 # VideoNotes Local · Changelog
 
+## 0.4.1 · Unreleased / 未发布
+
+- Keep comparison expressions, skip empty captions and WebVTT comments, report malformed JSON and honor forced speech with a broken sidecar. Bound long single-line AI summary chunks.
+- Stop pre-cancelled work before link downloads, redact full HTTP(S) URLs in diagnostics and titles, and turn off ONNX telemetry events before speech detection. Report missing audio before loading Whisper weights.
+- Use one source version for both app titles, Windows product resources, Inno Setup and Mac Info.plist. Lock macOS build dependencies with hashes. Check candidate ZIP contents, checksums and tag consistency.
+- 修复空字幕、比较符、注释误读及无音轨提示。增加共用回归测试、双平台可选真实语音验收与发布前检查。现有下载仍是 0.4.0。
+
 ## [0.4.0 · Cross-platform edition](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0)
 
 - Add a native Apple Silicon port for M1–M5, CPU INT8 with FP32 fallback, writable per-user models and separate DMG and ZIP builds. No Rosetta dependency.

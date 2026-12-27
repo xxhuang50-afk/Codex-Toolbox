@@ -1,11 +1,9 @@
 import io
 import json
 import unittest
-import zipfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 from docx import Document
 from openpyxl import Workbook
 

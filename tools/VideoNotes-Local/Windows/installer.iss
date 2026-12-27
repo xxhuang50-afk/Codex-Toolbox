@@ -1,5 +1,7 @@
 #define AppName "VideoNotes Local"
-#define AppVersion "0.4.0"
+#ifndef AppVersion
+#error Pass /DAppVersion from Build_Windows.ps1
+#endif
 [Setup]
 AppId={{AB45580A-4CFA-4BF3-B103-07DA913A7731}
 AppName={#AppName}

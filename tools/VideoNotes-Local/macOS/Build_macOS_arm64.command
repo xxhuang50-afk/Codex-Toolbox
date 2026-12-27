@@ -6,7 +6,7 @@ echo
 if [ "$status" -eq 0 ]; then
     open ./release
 else
-    echo "Build failed (exit $status). Copy the error above or share .build-logs/build.log."
+    echo "Build failed (exit $status). Check the error above. Redact private paths before sharing."
 fi
 if [ -t 0 ]; then read -r -p "Press Enter to close... " _; fi
 exit "$status"

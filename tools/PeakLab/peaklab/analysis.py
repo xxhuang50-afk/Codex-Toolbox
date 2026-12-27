@@ -167,8 +167,8 @@ def analyze(job: Job):
     if len(ids) > 100:
         raise ValueError("检测到超过 100 个峰，请增大突出度或最小间距")
     windows = []
-    for i, l, r in zip(ids, props["left_ips"], props["right_ips"]):
-        width = np.diff(np.interp([l, r], np.arange(len(x)), x))[0]
+    for i, left, right in zip(ids, props["left_ips"], props["right_ips"]):
+        width = np.diff(np.interp([left, right], np.arange(len(x)), x))[0]
         start = max(0, min(i-4, np.searchsorted(x, x[i] - s.window * width)))
         stop = min(len(x), max(i+5, np.searchsorted(x, x[i] + s.window * width, side="right")))
         # Jointly fit overlapping peaks. For large groups, use a midpoint boundary.

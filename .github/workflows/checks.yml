@@ -1,0 +1,52 @@
+name: Toolbox checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Check objects in every commit, including files deleted before the tip
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            python scripts/check_git_size.py --base "$BASE" --head "$HEAD"
+          else
+            python scripts/check_git_size.py --all
+          fi
+      - name: Check repository policies and release validation
+        run: |
+          python -m unittest discover -s tests -v
+          shellcheck .githooks/pre-commit
+          cd tools/VideoNotes-Local/macOS
+          shellcheck -x ./*.sh ./*.command
+      - name: Exercise both platform source trees without model downloads
+        working-directory: tools/VideoNotes-Local
+        run: |
+          for platform in Windows macOS; do
+            (
+              cd "$platform"
+              python -m unittest discover -v
+              python -m unittest discover -s ../tests -v
+            )
+          done

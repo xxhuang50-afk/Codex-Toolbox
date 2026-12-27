@@ -5,14 +5,27 @@ source ./mac_env.sh
 require_apple_silicon
 ensure_env .buildvenv requirements-build.txt
 PY="$PWD/.buildvenv/bin/python"
+VERSION=$("$PY" ../verify_release.py)
 "$PY" -m unittest discover -v
+"$PY" -m unittest discover -s ../tests -v
 "$PY" collect_notices.py
 "$PY" freeze.py
 APP="$PWD/dist/VideoNotes.app"
 test "$(lipo -archs "$APP/Contents/MacOS/VideoNotes")" = arm64
+# PyInstaller sets 0.0.0 by default. Reseal the outer bundle after changing Info.plist.
+plutil -replace CFBundleShortVersionString -string "$VERSION" "$APP/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$VERSION" "$APP/Contents/Info.plist"
+codesign --force --sign - --timestamp=none "$APP"
 codesign --verify --deep --strict "$APP"
-codesign -dv "$APP"
 STAGE=$(mktemp -d)
+MOUNTED=0
+cleanup() {
+    if [[ "$MOUNTED" == 1 ]]; then
+        hdiutil detach "$STAGE/mount" || return 1
+    fi
+    rm -rf "$STAGE"
+}
+trap cleanup EXIT
 OUT="$STAGE/VideoNotes Local"
 mkdir -p "$OUT" release "$STAGE/mount"
 ditto "$APP" "$OUT/VideoNotes.app"
@@ -24,26 +37,27 @@ hdiutil create -volname "VideoNotes Local" -srcfolder "$OUT" -format UDZO "$STAG
 hdiutil verify "$STAGE/app.dmg"
 ditto -x -k "$STAGE/portable.zip" "$STAGE/extracted"
 verify_copy() {
-    codesign --verify --deep --strict "$1"
-    "$1/Contents/MacOS/VideoNotes" --self-test "$STAGE/$2.json" "${@:3}" || { cat "$STAGE/$2.json"; exit 1; }
-    cat "$STAGE/$2.json"
-    "$PY" -c 'import sys,json; assert json.load(open(sys.argv[1]))["success"]' "$STAGE/$2.json"
+    local app="$1" report="$STAGE/$2.json"
+    shift 2
+    codesign --verify --deep --strict "$app"
+    test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$VERSION"
+    "$app/Contents/MacOS/VideoNotes" --self-test "$report" "$@" || { cat "$report"; exit 1; }
+    cat "$report"
+    "$PY" -c 'import sys,json; sys.exit(0 if json.load(open(sys.argv[1]))["success"] else 1)' "$report"
 }
 hdiutil attach -readonly -nobrowse -mountpoint "$STAGE/mount" "$STAGE/app.dmg"
-trap 'hdiutil detach "$STAGE/mount"' EXIT
+MOUNTED=1
 verify_copy "$STAGE/mount/VideoNotes.app" dmg
 hdiutil detach "$STAGE/mount"
-trap - EXIT
-if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
-    curl --fail -LsS --retry 3 https://raw.githubusercontent.com/openai/whisper/main/tests/jfk.flac -o "$STAGE/jfk.flac"
-    echo "63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715  $STAGE/jfk.flac" | shasum -a 256 -c -
-    "$PY" -c 'from speech_runtime import *; p=Path(sys.argv[1]); fetch_wheels(p,print); download_default_model(p,print)' "$STAGE/model"
-    verify_copy "$STAGE/extracted/VideoNotes Local/VideoNotes.app" portable --speech-model "$STAGE/model" --speech-fixture "$STAGE/jfk.flac"
+MOUNTED=0
+PORTABLE="$STAGE/extracted/VideoNotes Local/VideoNotes.app"
+if [[ "${VIDEONOTES_TEST_SPEECH:-0}" == 1 ]]; then
+    "$PY" ../prepare_smoke.py macOS "$STAGE/speech"
+    verify_copy "$PORTABLE" portable --speech-model "$STAGE/speech/model" --speech-fixture "$STAGE/speech/jfk.flac"
 else
-    verify_copy "$STAGE/extracted/VideoNotes Local/VideoNotes.app" portable
+    verify_copy "$PORTABLE" portable
 fi
 mv "$STAGE/app.dmg" release/VideoNotes_macOS_arm64.dmg
 mv "$STAGE/portable.zip" release/VideoNotes_macOS_arm64_Portable.zip
-cd release
-shasum -a 256 VideoNotes_macOS_arm64* > SHA256SUMS_macOS_arm64.txt
-shasum -a 256 -c SHA256SUMS_macOS_arm64.txt
+(cd release && shasum -a 256 VideoNotes_macOS_arm64.dmg VideoNotes_macOS_arm64_Portable.zip > SHA256SUMS_macOS_arm64.txt)
+"$PY" ../verify_release.py --assets release --target macOS

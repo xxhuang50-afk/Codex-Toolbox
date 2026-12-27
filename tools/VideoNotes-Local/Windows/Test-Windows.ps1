@@ -17,6 +17,9 @@ function Test-Application([string]$Directory) {
     foreach ($file in 'VideoNotes.exe','_internal\python3.dll','demo.srt','LICENSE','THIRD_PARTY_NOTICES.txt','README.md','THIRD_PARTY.md') {
         if (!(Test-Path -LiteralPath (Join-Path $Directory $file))) { throw "Missing $file" }
     }
+    $expected = (Get-Content -LiteralPath "$PSScriptRoot\..\VERSION" -Raw).Trim()
+    $exe = Get-Item -LiteralPath (Join-Path $Directory 'VideoNotes.exe')
+    if ($exe.VersionInfo.ProductVersion -ne $expected) { throw 'Incorrect Windows product version' }
     $forbidden = Get-ChildItem -LiteralPath $Directory -File -Recurse -Force | Where-Object {
         $_.Name -match '(?i)\.(bin|gguf|onnx|pt|safetensors|mp4|mp3|wav|flac|whl|pem|key|pfx)$|^av(codec|util|format)-|^libx26[45]|^cookies\.(txt|json)$|^\.env'
     }
@@ -28,6 +31,7 @@ function Test-Application([string]$Directory) {
         Invoke-TestProcess (Join-Path $Directory 'VideoNotes.exe') $arguments
         $check = Get-Content -LiteralPath $report -Raw -Encoding utf8 | ConvertFrom-Json
         if (!$check.success -or $check.cues -ne 3 -or $check.last_end -ne 18 -or $check.interfaces.Count -ne 5) { throw 'Invalid test report' }
+        if ($SpeechModel -and $check.speech_words -le 0) { throw 'No speech word timestamps' }
         Write-Host "Passed $Directory"
     } finally {
         if (Test-Path -LiteralPath $report) {

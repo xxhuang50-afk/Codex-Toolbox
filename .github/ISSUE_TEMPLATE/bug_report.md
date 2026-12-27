@@ -4,7 +4,7 @@ about: Report an error with a small, non-private example
 title: "[Tool] "
 ---
 
-**Tool, version and Windows version · 工具、版本和系统**
+**Tool, app version, OS version, CPU architecture and package type · 工具、版本、系统、架构和安装方式**
 
 **Steps with sample data · 使用示例数据的重现步骤**
 

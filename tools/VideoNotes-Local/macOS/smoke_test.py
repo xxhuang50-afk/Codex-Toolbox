@@ -20,7 +20,7 @@ def exercise(App, args, result):
 
     from yt_dlp import YoutubeDL
 
-    from engine import BASE, Cue, normalize_chinese, parse_subtitle, process
+    from engine import Cue, normalize_chinese, parse_subtitle, process
     from i18n import UI_LANGS
 
     sample = Path(__file__).with_name("demo.srt")

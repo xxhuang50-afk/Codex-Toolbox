@@ -2,13 +2,14 @@
 
 <div align="center">
 
-**A growing collection of practical, privacy-friendly tools for research, learning, automation, and everyday productivity.**
+**Analyze materials data, transcribe recordings and turn subtitles into research notes on your computer.**
 
 [![Stars](https://img.shields.io/github/stars/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=126963)](https://github.com/xxhuang50-afk/Codex-Toolbox/stargazers)
 [![MIT](https://img.shields.io/github/license/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=275c91)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=445787)](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
-[![Windows](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml)
-[![Apple Silicon](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml)
+[![VideoNotes Windows](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml)
+[![VideoNotes Apple Silicon](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml)
+[![PeakLab](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml)
 
 [English](README.md) · [简体中文](README_zh-CN.md) · [Downloads](#downloads) · [Changelog](CHANGELOG.md) · [Feedback](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
 
@@ -16,13 +17,19 @@
 
 ## Tool directory
 
-| Category | Tool | Use it for |
+Use **[PeakLab](#peaklab)** for materials analysis and figures or **[VideoNotes Local](#videonotes)** for transcription and notes. Both offer installers and portable builds for Windows x64 and Apple Silicon.
+
+| Category | Task | What you need |
 | --- | --- | --- |
-| Materials science | **[PeakLab](tools/PeakLab/)** | Fit diffraction and spectroscopy peaks, transform spreadsheet data and export aligned figures. |
-| Learning & knowledge management | **[VideoNotes Local](tools/VideoNotes-Local/)** | Find a moment in a recording, export subtitles and collect notes. |
-| Local AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | Review proposed corrections alongside the original transcript. |
+| Materials science | [Analyze diffraction and spectroscopy data and export aligned figures with PeakLab](tools/PeakLab/) | Use the samples, a spreadsheet or a chart image. The desktop packages include Python. |
+| Subtitles and knowledge management | [Export transcripts, find moments and collect extracts](tools/VideoNotes-Local/#example) | A demo or SRT, VTT, JSON, JSON3 or TXT file. Works offline. |
+| Audio and video transcription | [Recognize speech locally with Whisper](tools/VideoNotes-Local/#speech) | Prepare speech once or transfer a trusted, complete model and runtime folder. |
+| Local AI | [Review corrections and summarize](tools/VideoNotes-Local/#ai) | Optional Ollama installation and a downloaded local model. |
+
+Published downloads are **PeakLab 2.0.0** and **VideoNotes Local 0.4.0**. Compare the VideoNotes [source version](tools/VideoNotes-Local/VERSION) and [changelog](tools/VideoNotes-Local/CHANGELOG.md). See [audit and test coverage](docs/AUDIT.md) and the [maintenance guide](docs/MAINTAINING.md).
 
 <a id="downloads"></a>
+<a id="peaklab"></a>
 ## PeakLab · Materials science workbench
 
 | Platform | Installer | Portable | SHA-256 |
@@ -32,7 +39,7 @@
 
 Run Setup or extract the whole Windows ZIP and open `PeakLab.exe`. On Apple Silicon, copy the app from the DMG to Applications. Python is included. Keep the controller open while working in your browser.
 
-Windows builds are unsigned. Mac builds use ad-hoc signing without Apple notarization.
+Check your platform’s [SHA-256 list](tools/PeakLab/desktop/README.md) before opening the download. Windows builds are unsigned. Mac builds use ad-hoc signing without Apple notarization.
 
 [PeakLab 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0) · [Quick start](tools/PeakLab/) · [Desktop builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [Methods and references](tools/PeakLab/peaklab/static/guide.html)
 
@@ -40,6 +47,7 @@ Drop in a workbook, text file or chart image. Compare denoising results and arra
 
 ![PeakLab 2.0 · Four-panel workspace](tools/PeakLab/docs/studio.png)
 
+<a id="videonotes"></a>
 ## Get VideoNotes Local
 
 | Platform | Installer | Portable | SHA-256 |
@@ -49,7 +57,12 @@ Drop in a workbook, text file or chart image. Compare denoising results and arra
 
 [VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Windows 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
 
-Native ARM64 CPU inference for the M1–M5 families. The release commit was tested on macOS 26, without individual testing of every chip.
+[Windows installation and source setup](tools/VideoNotes-Local/Windows/) · [macOS installation and source setup](tools/VideoNotes-Local/macOS/)
+
+Download one package and its platform checksum list. In the download folder, compute the SHA-256 digest and compare it with the exact filename in the list. Substitute the ZIP name for a portable download. Stop on a mismatch.
+
+- Windows PowerShell runs `Get-FileHash -Algorithm SHA256 .\VideoNotes_Setup_Windows_x64.exe`.
+- macOS Terminal runs `shasum -a 256 VideoNotes_macOS_arm64.dmg`. The speech wheels require Apple Silicon and macOS 14 or later. The 0.4.0 release commit was tested on macOS 26. Other OS versions and individual chips need separate checks.
 
 ### From subtitles to notes
 
@@ -60,7 +73,7 @@ Native ARM64 CPU inference for the M1–M5 families. The release commit was test
 ![VideoNotes Local 0.4.0 · Windows](assets/videonotes-windows.png)
 *Windows preview · the bundled demo contains three cues ending at 18 seconds.*
 
-## Languages and privacy
+### VideoNotes languages and privacy
 
 Five interfaces · 简体中文 / 繁體中文 / English / 日本語 / 한국어
 
@@ -68,7 +81,7 @@ Speech recognition offers auto-detection and 20 languages. AI notes have nine la
 
 Existing subtitles work offline without an account or API key. Prepare speech once to get verified components and Whisper weights. URL fetching needs per-run consent. Choose a private folder for transcripts and avoid sharing raw logs.
 
-## Common questions
+### VideoNotes FAQ
 
 **Do I need Ollama?**
 Only for AI summaries or correction. Extracts use the original words. Verify edits against the recording.
