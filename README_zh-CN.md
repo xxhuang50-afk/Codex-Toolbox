@@ -25,7 +25,16 @@
 <a id="downloads"></a>
 ## PeakLab · 材料科学工作台
 
-[快速上手](tools/PeakLab/) · [桌面构建](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [方法与参考文献](tools/PeakLab/peaklab/static/guide.html)
+| 平台 | 安装包 | 便携版 | 校验文件 |
+| --- | --- | --- | --- |
+| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_Windows_x64.txt) |
+| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_macOS_arm64.txt) |
+
+Windows 运行安装程序，或完整解压便携包后双击 `PeakLab.exe`。Apple Silicon Mac 打开 DMG 并把应用拖入「应用程序」。无需单独安装 Python。工作台会在默认浏览器中打开，请保留控制窗口。
+
+Windows 版未签名，Mac 版使用临时签名且未经 Apple 公证。
+
+[PeakLab 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0) · [快速上手](tools/PeakLab/) · [桌面构建](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [方法与参考文献](tools/PeakLab/peaklab/static/guide.html)
 
 将 Excel、CSV 或谱图拖入工作台，选择数据列，预览去噪前后的差异，导出带标注的 PDF、SVG 或高分辨率 PNG。点击「导入」即可体验模拟数据。
 

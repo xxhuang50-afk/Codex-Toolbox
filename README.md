@@ -25,7 +25,16 @@
 <a id="downloads"></a>
 ## PeakLab · Materials science workbench
 
-[Quick start](tools/PeakLab/) · [Desktop builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [Methods and references](tools/PeakLab/peaklab/static/guide.html)
+| Platform | Installer | Portable | SHA-256 |
+| --- | --- | --- | --- |
+| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_Windows_x64.txt) |
+| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_macOS_arm64.txt) |
+
+Run Setup or extract the whole Windows ZIP and open `PeakLab.exe`. On Apple Silicon, copy the app from the DMG to Applications. Python is included. Keep the controller open while working in your browser.
+
+Windows builds are unsigned. Mac builds use ad-hoc signing without Apple notarization.
+
+[PeakLab 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0) · [Quick start](tools/PeakLab/) · [Desktop builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [Methods and references](tools/PeakLab/peaklab/static/guide.html)
 
 Drop in a workbook, text file or chart image. Compare denoising results and arrange two, four or six panels. Export PDF, SVG or high-resolution PNG. The Chinese interface includes simulated data under **导入**.
 
