@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeakLab · 方法、单位与参考依据</title>
+<style>
+body{margin:auto;padding:22px 30px 48px;max-width:850px;font:14px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#363c54}
+h1,h2,h3{color:#181c34;line-height:1.45}h1{font-size:22px;margin:0}h2{font-size:18px;border-top:1px solid #e4e6ef;padding-top:20px;margin-top:25px}h3{font-size:15px}
+a{color:#5846ce;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:8px 17px;margin:12px 0 22px}
+ol,ul{padding-left:22px}li{margin:7px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f3fe;padding:12px 16px;border-radius:9px;color:#3d328f;font:14px/1.8 "DejaVu Sans",sans-serif}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e4e6ef;padding:8px}th{background:#f6f7fa}b{color:#292b46}small{color:#716f89}
+@media(max-width:500px){body{padding:14px}td,th{padding:5px}}
+</style>
+</head>
+<body>
+<h1>PeakLab · 材料科学数据分析工具箱</h1>
+<nav><a href="#studio">工作台</a><a href="#denoise">降噪率与变换</a><a href="#learn">建模与取数</a><a href="#start">谱线分析</a><a href="#fit">寻峰与拟合</a><a href="#xrd">XRD</a><a href="#xrr">XRR</a><a href="#rc">摇摆曲线</a><a href="#nmr">NMR</a><a href="#matrix">Pearson</a><a href="#output">绘图与复现</a><a href="#refs">参考文献</a></nav>
+<h2 id="studio">可视化工作台 · 从文件到组图</h2>
+<ol>
+<li>点击「导入」体验两张表的 Excel 或已标定的拉曼图。也可把文件拖到页面。数值表默认识别前两列，带分类标签的小表推荐柱状图，短表推荐散点图。导入后先检查「数据预览」。</li>
+<li>选择画布上方的单图、2 图、4 图或 6 图。点击图框或 a–f 选择子图，再在右侧「数据」指定来源、列、图形类型、轴范围和标题。也可选中左侧文件。多个文件可在「批量处理」勾选后点击「自动组图」。不足时可能使用同一数据的另一种视图，请核对文件名，勿视作独立测量。</li>
+<li>左侧「添加处理步骤」作用于当前子图选中的全部 Y，按顺序从原始表重算。点击步骤可修改、移除、上移或下移。可撤销、重做。需要后续拟合可点「送至谱线分析」。分析峰宽前请比较原始数据，平滑可能改变峰形。</li>
+<li>「样式」统一全版的字体、字号、线条、刻度方向、次刻度、封框、图例和尺寸。勾选对侧刻度需同时四边封框。色板为自行设计的期刊风格搭配，非期刊指定配色。点色块可逐色覆盖。两图与六图的行列方向可在整版尺寸下更换。</li>
+<li>「标注」内输入文本，设定颜色、大小、边框、旋转角。可在图内点选位置、输入轴框百分比或直接拖动已有文字。百分比原点是绘图区左下角，字框中心为锚点。靠近边缘的长标注请放大核对。两种组图版式共用物理尺寸，导出前请检查字体和标签是否重叠。</li>
+<li>下载 SVG、PDF 或 PNG。照片为栅格嵌入。工作台的「参数方案」保存单个子图的步骤、列选择、标注与全局样式，不含原始表和图片。保留原始文件，刷新前导出所需数据与方案。谱线分析有独立的拟合参数方案。</li>
+</ol>
+<h3>绘图助手</h3>
+<p>当前默认使用本地短句解析器。用逗号分隔动作，核对弹窗，只执行确认列表。可输入「分析建议」「去噪率是多少」查看已有结果的说明。可选的 Ollama 仅在本机安装后手动启用，配置见 README。指令解释器无权执行 Python 代码。显示的指标和图像来自数值算法。</p>
+<pre>先截取 25 到 80 的范围，用 11 点 2 阶平滑去噪，再归一化
+第1列作为X，第3列作为Y，画散点图，做线性回归
+四图排版，Nature 配色，四边封框，刻度向内，字号 10
+在右上角标注“GaN (002)”
+y = (y - mean(y)) / std(y)</pre>
+<p>公式中的 x、y 为当前横轴和当前处理列，c1 至 c64 表示这一步开始时的数值列。支持常数 pi、e，+、-、*、/、^、括号及 abs、sqrt、log/ln、log10、exp、sin、cos、tan、arcsin、arccos、mean、std、min、max、median。三角函数以弧度为单位，log 为自然对数。含未定义结果时中止。自定义公式的物理量纲、误差列及变换后标签需自行核对。</p>
+<h2 id="denoise">噪声与滤波 · 如何判断降噪效果</h2>
+<p>没有无噪声真值时，软件估计的是<b>高频噪声尺度</b>。对近似等间距、局部平滑的信号，假设叠加独立同分布的零均值高斯白噪声。相邻二阶差分的噪声方差为 (1²+2²+1²)σ² = 6σ²。正态分布的 MAD 约为 0.67449σ。对输入 y 和输出 z 分别计算以下量。</p>
+<pre>dᵢ = yᵢ₊₂ − 2yᵢ₊₁ + yᵢ
+MAD(d) = median(|d − median(d)|)
+σ̂(y) = MAD(d) / (0.67448975 √6)
+估计降低率 = 100 × [1 − σ̂(z)/σ̂(y)]　(%)
+估计 SNR(y) = 20 log₁₀ [std(y) / σ̂(y)]　(dB)
+改动 RMS = √mean[(z − y)²]</pre>
+<p>σ̂ 与改动 RMS 的单位同该步骤输入的 Y。分母接近零或比值无定义时显示「—」。负降低率表示波动增大。SNR 使用含噪信号的总体标准差作为信号尺度。滤波后的误差可能相关，锐峰、振荡、量化、背景或非均匀采样也会影响估计。该比率不能当作已消除的真实噪声比例。推荐叠加原始曲线，核对峰位、FWHM、面积和残差，并按需要比较多组窗口。</p>
+<table><tr><th>方法</th><th>计算与参数</th></tr>
+<tr><td>Savitzky–Golay</td><td>奇数窗 W 内拟合 p 阶多项式，取中心值。p &lt; W，默认 W=11、p=2。边缘用多项式插值。拟合公式见下节 [2]。</td></tr>
+<tr><td>中值、均值</td><td>zᵢ = median(yᵢ₊ⱼ) 或 Σ yᵢ₊ⱼ/W。镜像延拓，W 以点计。前者适于脉冲干扰，后者可能削弱尖峰。</td></tr>
+<tr><td>高斯</td><td>zᵢ = Σ wⱼ yᵢ₊ⱼ / Σwⱼ，wⱼ = exp(−j²/2σ²)。σ 以点计，截断在约 4σ，边缘反射。</td></tr>
+<tr><td>FFT 低通</td><td>镜像拼接后做实数离散傅里叶变换，保留 f ≤ c/(2|Δx|) 的频率，逆变换后取原长度。c 是相对 Nyquist 频率，默认 0.2，f 单位为 X 单位的倒数。仅用于等距数据，硬截止可能导致振铃。</td></tr>
+<tr><td>AsLS 基线</td><td>最小化 Σ wᵢ(yᵢ−bᵢ)² + λΣ(Δ²bᵢ)²，初始 wᵢ=1，yᵢ&gt;bᵢ 时设为 p，其余为 1−p，迭代 10 次，输出 y−b。以点序号求差，λ 和 p 无量纲。端点基线则减去首尾连线。两种方法均保留 Y 单位。</td></tr></table>
+<h3>清洗、变换和统计</h3>
+<p>区间筛选含边界，Y 筛选使用第一条所选 Y。删除缺失行只看 X 与所选 Y。排序按 X 稳定升序。线性填补用 y(a)+(x−a)[y(b)−y(a)]/(b−a)，端点外取最近有效值，X 必须完整且严格单调。等距重采样在首尾之间按 N 个等距点插值所有数值列，移除原分类标签。</p>
+<pre>总体标准差 σ = √mean[(y−ȳ)²]
+归一化 = (y−min y)/(max y−min y)　　Z-score = (y−ȳ)/σ
+去均值 = y−ȳ　　IQR = Q₃−Q₁
+离群围栏 [Q₁−1.5 IQR, Q₃+1.5 IQR]
+累计梯形积分 Iₖ = Σᵢ&lt;ₖ (yᵢ₊₁+yᵢ)(xᵢ₊₁−xᵢ)/2</pre>
+<p>统计概览按列排除缺失值。多列 IQR 筛选保留所有选中 Y 均在围栏内的行。归一化和 Z-score 无量纲。求导使用 NumPy gradient 的三点差分，等距内部点为 (yᵢ₊₁−yᵢ₋₁)/(2Δx)，边界用一阶单边差分，单位 Y/X。累计积分单位 Y·X，X 下降时保留符号。绝对值保留单位，平方根为原单位的平方根，对数取相对于一个原单位的数值。导出数据沿用列名，请按实际变换标记单位。</p>
+<h2 id="learn">探索性分析与建模</h2>
+<p>柱状图以行分组，误差线由用户提供 ±Y 单位，所有系列共用所选误差列。直方图显示等宽区间内的数据点个数。箱线图的箱体为 Q₁–Q₃，中线为中位数，须延伸至围栏内的最远观测值。小提琴图按高斯核密度估计绘制（Scott 带宽）。图形可视化使用第一列 X 和选择的 Y，箱线图等单变量分布只使用 Y。</p>
+<pre>线性回归 ŷ = α + βx
+β = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²　　α = ȳ−βx̄
+PCA　Z = UΣVᵀ，得分 = ZV，解释率 = σⱼ² / Σσᵢ²
+K-means　最小化 Σᵢ ||zᵢ−μ所属簇||²
+轮廓系数 s = (b−a)/max(a,b)</pre>
+<p>线性回归要求至少 3 对有效值，β 的单位为 Y/X，α 同 Y。PCA 和聚类使用 X 与全部所选 Y 的完整行，Z 是逐列标准化数据，无量纲。聚类使用全维数据，图只显示前两主成分。采用 10 次初始化，随机种子 42。a 为平均簇内距离，b 为最近其他簇的平均距离，显示至多 2000 个样本的平均轮廓系数。</p>
+<p>随机森林把 <b>X 设为目标，选中的 Y 为特征</b>，60 棵树、最大深度 12、随机种子 42。回归对树预测取平均，分类对预测概率取平均后选最可能的类。随机五折样本外预测，分类采用分层五折。回归显示 R² 和 RMSE = √mean[(y−ŷ)²]，单位同目标。分类准确率 = 预测正确数 / 总数，混淆矩阵行是真实、列是预测。相邻测量、同一批次重复样品及在全表上预处理会造成验证泄漏，请以独立批次复核。结果用于探索。</p>
+<h3>图片、表格和文档的边界</h3>
+<p>图片可原样加入组图，也可按列输出灰度均值，灰度近似 0.299R+0.587G+0.114B，按 8 位 RGB 显示图计算。超过 3000 像素的长边会缩小。非定量显微测量，原始位深和元数据请保留。提取单色曲线时用坐标框左下和右上角标定，按 RGB 欧氏色差不超过容差筛选，每个像素列取匹配行中位数。轴内相对位置 u 在左/下为 0，右/上为 1，线性坐标为 v₀+u(v₁−v₀)，对数坐标为 v₀(v₁/v₀)ᵘ。覆盖率为有匹配点的列数 / 坐标框总列数。无匹配列会跳过。噪声、重叠和同色文字会引入误差。图片不是仪器原始数据。</p>
+<p>Excel 读取可见工作表的数值及公式缓存，不执行宏。PDF 仅尝试前 30 页带框线的数值表，Word 只读取 .docx 表格，不做 OCR。CIF 仅提取简单单行 loop_ 数值记录，不生成晶体结构。导入后核对缺失值、类别和单位。</p>
+<h3>工作流方法出处</h3>
+<ul>
+<li>SciPy 文档中的 savgol_filter、ndimage、linregress 和 cumulative_trapezoid，NumPy 文档中的 gradient、interp、fft 与 percentile。窗口、阈值和显示约定为软件默认值。</li>
+<li>Hampel et al. <i>Robust Statistics</i> (1986)，MAD 与正态尺度。此处的二阶差分估计及 SNR 为上文给出的工程估计。</li>
+<li>Eilers &amp; Boelens. <i>Baseline Correction with Asymmetric Least Squares Smoothing</i> (2005).</li>
+<li>Tukey, <i>Exploratory Data Analysis</i> (1977). Jolliffe, <i>Principal Component Analysis</i>, 2nd ed. (2002).</li>
+<li>Lloyd (1982), DOI 10.1109/TIT.1982.1056489. Rousseeuw (1987), DOI 10.1016/0377-0427(87)90125-7. Breiman (2001), DOI 10.1023/A:1010933404324. 实现见 scikit-learn 的 PCA、KMeans、RandomForest 与 cross_val_predict。</li>
+</ul>
+<h2 id="start">01　谱线分析</h2>
+<ol>
+<li>首次打开时的四条谱线均为<b>模拟数据</b>。点击「导入」多选文件或拖入页面，上传后核对分析类型、轴单位和列名。文件菜单可移除、复制、重命名或保存数值表。</li>
+<li>在「高级参数」中选择 X、Y 列并设置区间。区间包含两个端点，输入较小值在前，NMR 也一样。改动控制面板后点击「运行分析」。旧图及批量操作使用上一次已成功应用的参数。</li>
+<li>悬停读取采样值，横向拖选放大，双击还原。点击图例开关数据层，点击峰标记或峰表定位峰。切换「拟合残差」核对峰型与背景的适合程度。晶格计算请先指定晶面指数。</li>
+<li>「相关性矩阵」以同一行的观测值配对。使用「导入」内的 Film_Properties.csv 可试算。批量处理可使用独立参数或同一个已应用方案。</li>
+</ol>
+<table><thead><tr><th>模式</th><th>横轴输入</th><th>特别注意</th></tr></thead><tbody>
+<tr><td>XRD</td><td>2θ，度</td><td>核对波长。默认 1.5406 Å 近似 Cu Kα₁。</td></tr>
+<tr><td>XRR</td><td>2θ、θ，度，或 q<sub>z</sub>，Å⁻¹</td><td>默认 2θ。已转换为 q 的谱线须选择 qz。</td></tr>
+<tr><td>Rocking Curve</td><td>ω 或 Δω，度</td><td>输入为角秒时先除以 3600。</td></tr>
+<tr><td>NMR</td><td>化学位移 δ，ppm</td><td>仅处理已转换、定相的实数吸收谱。默认谱仪频率 400 MHz，请按实际核种设置。</td></tr>
+<tr><td>通用 XY</td><td>自定义</td><td>标签不会自动换算数据。请填写实际单位。</td></tr>
+</tbody></table>
+<p>通用文本支持逗号、Tab、分号或空白分列，首选 UTF-8，可含一行列名。支持单扫描 XRDML 和横轴为 ppm 的未压缩 JCAMP-DX 文本，具体边界见 README。导入前请去除复杂的仪器头、多段扫描和表尾。峰分析会排除 X 或 Y 缺失的行，排序并合并相同 X，合并值为 ȳ = Σ yᵢ / n。至少需要 7 个不同的 X 值。相关性使用未排序、未合并的原始数值行。</p>
+
+<h2 id="fit">02　从候选峰到拟合参数</h2>
+<h3>寻峰与初始宽度　[1, 2]</h3>
+<p>寻峰信号 s 默认为原始 Y，可选 log₁₀(Y / Y₀)，Y₀ 为一个所选强度单位，要求 Y 全正。可再用奇数窗口的二阶 Savitzky–Golay 滤波平滑。每个窗口以采样点序号 j 拟合局部多项式，中心估计值为 b₀。边缘采用 SciPy 的 interp 模式。平滑不改变实际拟合数据。</p>
+<pre>min Σⱼ [sᵢ₊ⱼ − (b₀ + b₁ j + b₂ j²)]²
+Pᵢ = sᵢ − max(s左基底, s右基底)
+保留条件　Pᵢ ≥ (突出度百分数 / 100) × (max s − min s)</pre>
+<p>SciPy find_peaks 寻找局部极大值。峰两侧分别延伸至更高峰或边界，在对应区间取最低点作为基底。最小间距以<b>采样点</b>计，较低的近邻峰优先移除。候选宽度是高度 sᵢ − Pᵢ/2 上两个交点之差，以线性插值映射回物理 X。该宽度仅用于初始化。负峰、边缘峰和肩峰可能漏检。改变分析区间会改变阈值的绝对大小。若噪声被误识别成峰，请提高突出度或使用平滑。默认阈值、窗口和间距是经验初值，请通过原图和残差选择。</p>
+<h3>局部线性背景与峰型　[3, 4]</h3>
+<pre>t = (x − x₀) / w
+G(t) = exp(−4 ln(2) t²)　　 L(t) = 1 / (1 + 4 t²)
+p(x) = H [(1 − η) G(t) + η L(t)]
+ŷ(x) = b + m (x − x左) + Σ pⱼ(x)
+最小化 Σᵢ [yᵢ − ŷ(xᵢ)]²</pre>
+<p>使用有界非线性最小二乘，等权拟合原始强度。x₀ 为峰位，H 为扣背景后的分量峰高，w 为拟合半高全宽 FWHM。η 无量纲，0 为 Gaussian，1 为 Lorentzian，中间值为等高、等宽分量的线性混合 Pseudo-Voigt。η 不等于面积占比。计算在局部归一化坐标中进行，结果换回输入单位。</p>
+<p>单峰初始半窗默认取 3 倍候选宽度，每侧至少尝试覆盖 4 个点，受边界限制。窗口重叠且峰间距小于相邻较大初宽的 2 倍时，最多 6 峰共享背景联合拟合，中心以相邻候选峰中点为界。其他重叠窗口以及 XRR 按峰间中点裁切。H 非负，w 的下界为窗口内最小步长的一半，上界为窗口跨度。XRR 首尾条纹外侧半窗不超过相邻间距的一半。半高宽内少于 3 个采样点时会提示复核，结果仍保留。密集峰、斜背景或采样稀疏时须人工复核。</p>
+<pre>p(x₀ ± w/2) = H/2　→　FWHM = w
+面积 A = H w [(1 − η) √(π / (4 ln 2)) + η π/2]
+残差 eᵢ = yᵢ − ŷᵢ
+R² = 1 − Σ eᵢ² / Σ (yᵢ − ȳ)²</pre>
+<p>面积为扣背景后的单个模型在整条实轴上的解析积分，单位为 Y 单位乘 X 单位。H、e 的单位同 Y，x₀、w 的单位同 X。联合拟合窗口的 R² 由所有分量和背景共同决定，组内各峰共享该值。R² 为无量纲描述统计量，可能为负。结果不包含仪器展宽校正、参数不确定度或显著性检验。</p>
+
+<h2 id="xrd">03　XRD 面间距、立方晶格与晶格失配　[5, 6]</h2>
+<pre>θ = x₀ π / 360　(rad)，输入 x₀ 是以度表示的 2θ
+2 d sin θ = nλ，取 n = 1　→　d = λ / (2 sin θ)
+aₕₖₗ = d √(h² + k² + l²)
+ā = Σ aₕₖₗ / N
+f = 100 (a − a_ref) / a_ref　(%)</pre>
+<p>仅对 0° &lt; 2θ &lt; 180° 的峰给出 d。λ、d、a、参考晶格常数均为 Å，1 Å = 0.1 nm。晶格公式仅适用于<b>立方晶系</b>。在「晶格分析」内输入已知整数 h k l，(0 0 0) 无效。按峰位差从小到大、容差内一对一匹配；不自动判相。汇总用已指定峰的无权算术平均，失配以参考值为分母，正号表示样品较大。示例的 5.430 Å 是演示用参考值。受应变的面外间距不一定代表弛豫晶格或面内失配。</p>
+<h2 id="xrr">04　XRR 条纹间距与单层膜厚　[7]</h2>
+<pre>qz = 4π sin θ / λ　(Å⁻¹)
+Δq = median(qz[i+1] − qz[i])
+t ≈ 2π / Δq　(Å) = 0.1 × 2π / Δq　(nm 数值)</pre>
+<p>θ 为掠入射角，若输入 2θ 先除以 2，再将度转换为弧度。输入 qz 时直接使用。至少需要两个连续的 Kiessig 条纹极大值。请截取临界角以上、折射影响较小的周期区段。相邻间隔相对中位数的最大偏离超过 20% 时显示经验警告。漏峰、杂峰、粗糙度及多层干涉均会产生偏差。该量是单层近似，未执行 Parratt 多层模型反演。</p>
+<h2 id="rc">05　Rocking Curve　[5, 8]</h2>
+<pre>w (arcsec) = w (°) × 60 × 60</pre>
+<p>给出实测摇摆曲线的角宽。仪器分辨率、曲率等也影响峰宽，不能直接等同于位错密度。</p>
+<h2 id="nmr">06　NMR 谱线　[9]</h2>
+<pre>δ (ppm) = 10⁶ (ν − νref) / νref
+Δν (Hz) = w (ppm) × νref (MHz)</pre>
+<p>横轴按高 ppm 在左显示。使用该核的工作频率近似参考频率。多重峰的包络宽度与单条谱线宽度含义不同。示例只模拟三组信号，未模拟自旋耦合精细结构。</p>
+<h2 id="matrix">07　Pearson 相关性矩阵　[10]</h2>
+<pre>r = Σᵢ (xᵢ − x̄)(yᵢ − ȳ) / √[Σᵢ (xᵢ − x̄)² Σᵢ (yᵢ − ȳ)²]</pre>
+<p>仅使用每对列中同时为有限值的 n 行，在该子集内分别计算算术平均。r 无量纲，范围 [−1, 1]。n &lt; 2 或方差为零时 r 未定义，界面为「—」，CSV 留空。成对删除可能使矩阵非半正定。相关性只反映线性关联，对离群点敏感。悬停或导出 CSV 可查看每对变量的 n。</p>
+<h2 id="output">08　绘图与复现　[11]</h2>
+<p>图形设置在文件间共享。自动坐标对全正的 XRR 使用对数纵轴。分析区间决定导出范围，浏览器拖选缩放仅用于查看。论文图使用 Matplotlib 排版，预览为 SVG，过密峰标注会跳过部分标签。PDF 和 SVG 的曲线及矩阵色块均为矢量。PNG 像素数约为边长 (mm) × DPI / 25.4。请核对目标刊物的尺寸、字号和 DPI。印刷前需检查字体、裁切和重叠。</p>
+<pre>批量叠加图　y′ = (y − min y) / (max y − min y)</pre>
+<p>每条谱线在应用分析区间后独立归一化，无量纲，常数谱显示为零。仅影响叠加显示，不改变拟合。批量 ZIP 中的 settings.json、style.json 和 manifest.json 记录设置、文件名和软件版本。请另存原始文件。浏览器刷新会清空导入数据，保存到本地的方案除外。</p>
+<h2 id="refs">参考依据</h2>
+<ol>
+<li>SciPy Signal reference. <a target="_blank" rel="noopener" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html">find_peaks</a>、peak_prominences、peak_widths。</li>
+<li>Savitzky, A. &amp; Golay, M. J. E. Smoothing and Differentiation of Data by Simplified Least Squares Procedures. <i>Anal. Chem.</i> 36, 1627–1639 (1964). DOI 10.1021/ac60214a047.</li>
+<li>Wertheim, G. K. et al. Determination of the Gaussian and Lorentzian content of experimental line shapes. <i>Rev. Sci. Instrum.</i> 45, 1369–1371 (1974). DOI 10.1063/1.1686503. 本工具的混合系数采用上列峰高约定。</li>
+<li>SciPy <a target="_blank" rel="noopener" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">optimize.least_squares</a>，trust-region reflective 方法。面积由解析积分给出，R² 采用通常的残差平方和定义。</li>
+<li>Cullity, B. D. &amp; Stock, S. R. <i>Elements of X-Ray Diffraction</i>, 3rd ed., Prentice Hall (2001). Bragg 定律与立方晶面间距。</li>
+<li>Matthews, J. W. &amp; Blakeslee, A. E. Defects in epitaxial multilayers. I. Misfit dislocations. <i>J. Crystal Growth</i> 27, 118–125 (1974). DOI 10.1016/S0022-0248(74)80055-2. 本工具显式采用上述参考晶格分母与符号约定。</li>
+<li>Daillant, J. &amp; Gibaud, A. (eds.). <i>X-Ray and Neutron Reflectivity: Principles and Applications</i>. Lecture Notes in Physics 770, Springer (2009). DOI 10.1007/978-3-540-88588-7.</li>
+<li>BIPM. <i>The International System of Units</i>, 9th ed., Table 8. 度、角分、角秒换算。</li>
+<li>Harris, R. K. et al. NMR nomenclature. Nuclear spin properties and conventions for chemical shifts. <i>Pure Appl. Chem.</i> 73, 1795–1818 (2001). DOI 10.1351/pac200173111795.</li>
+<li>NumPy <a target="_blank" rel="noopener" href="https://numpy.org/doc/stable/reference/generated/numpy.corrcoef.html">corrcoef</a>，Pearson product-moment correlation coefficients.</li>
+<li>Matplotlib <a target="_blank" rel="noopener" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html">Figure.savefig</a>；1 英寸 = 25.4 mm。归一化、窗口、匹配和警告规则为软件明确选用的处理约定。</li>
+</ol>
+</body>
+</html>

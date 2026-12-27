@@ -17,3 +17,9 @@ VideoNotes writes readable transcripts and notes to the selected folder. Use a p
 - Release checksums detect changes relative to the published list. They do not identify the signer. Verify both origin and digest. Builds are unsigned on Windows and ad-hoc signed without notarization on macOS.
 
 模型目录含可执行依赖，请仅复用可信来源。下载摘要校验不能证明自定义模型或本地服务可信。部分错误、标题、下载内容和文件名仍可能暴露隐私。敏感材料优先使用本地文件与规则摘录，按需在操作系统层限制联网。
+
+## PeakLab
+
+Keep the local controller on loopback. Work with trusted documents and images. The browser can retain settings by origin. Avoid sensitive content in assistant prompts, especially when you enable the optional local model. Check [dependency findings](docs/AUDIT.md) before updating the desktop lock.
+
+PeakLab 建议使用可信来源的实验文件。只在本机使用控制器，结束时退出服务。浏览器可保存参数方案。启用可选本地模型前，先从指令中移除敏感信息。

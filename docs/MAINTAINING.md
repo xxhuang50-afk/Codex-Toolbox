@@ -10,7 +10,7 @@ VideoNotes uses [VERSION](../tools/VideoNotes-Local/VERSION) for the app title, 
 
 ## Before committing · 提交前
 
-Use Python 3.13. Run from the repository root with a full clone. In Windows PowerShell use `py -3.13` for `python3`.
+Use Python 3.13 for the repository and VideoNotes tests. Run from the repository root with a full clone. In Windows PowerShell use `py -3.13` for `python3`.
 
 ```sh
 git status --short
@@ -25,7 +25,15 @@ The staged check reads the index. The range check examines all new Git blobs, in
 
 不要把安装包、模型、个人录音、密钥、开发环境或转录结果提交到 Git。检查失败时先停止推送。删除工作树文件不会清除已有历史。已共享的历史如需清理，应另行制定备份和协作方案。Git LFS 指针检查不覆盖其远端内容。
 
-## Tests and builds · 测试与构建
+## PeakLab · 材料科学
+
+Use a separate CPython 3.12 environment in [tools/PeakLab](../tools/PeakLab/). Follow the [desktop instructions](../tools/PeakLab/desktop/README.md) to install hashed wheels, run `python -m pip check`, then `python -m unittest discover -s tests -v`. Check the [release table](../tools/PeakLab/desktop/RELEASE.md) against both catalogs. Use the `peaklab-v` tag prefix. Keep the Python version metadata, Mac plist fields, Windows installer and executable versions in sync.
+
+[PeakLab desktop](../.github/workflows/peaklab.yml) calls its own Windows and Mac jobs. Its existing 2.0.0 release job can write to Releases on a matching release commit pushed to main. PR runs skip that job. Keep the published tag unchanged. The six-file validator below is specific to VideoNotes. PeakLab 2.0.0 also distributes a source ZIP and its own checksum.
+
+PeakLab 只在独立的 Python 3.12 环境运行桌面测试。请核查两个平台各自的三个附件，另行核对源码 ZIP 和源码摘要。原有工作流含主分支的发布条件，后续版本应单独审核，避免复用 2.0.0 的标签。
+
+## VideoNotes tests and builds · 视频转录测试与构建
 
 From each of [Windows](../tools/VideoNotes-Local/Windows/) and [macOS](../tools/VideoNotes-Local/macOS/) run the following commands in **separate processes**. Both trees use the same module names.
 
@@ -46,7 +54,7 @@ Native workflows run on relevant PR and main changes, manual dispatch and `video
 
 更新依赖时，用对应架构重新解析并核对 PyPI 文件名、SHA-256、Python ABI、安全公告、许可证和平台专用传递依赖。更新 requirements-core、requirements-build、requirements-speech 及第三方说明。构建环境与语音环境应分开。修改锁文件后从干净环境复验。需要保留原测试结果时，请使用单独的工作目录。
 
-## GitHub Releases · 人工审核发布
+## VideoNotes GitHub Releases · 人工审核发布
 
 1. Review the candidate commit on both platforms. For a future authorized release, select two successful **speech-enabled** runs at that exact commit. Confirm that the checkout matches the reviewed SHA and the version matches the proposed tag. The tag pattern is `videonotes-vX.Y.Z`.
 2. Download each named artifact into the **same new, empty directory outside Git**. The following read-only example uses Bash environment variables for the two run IDs and candidate tag. Download the artifact contents rather than repackaging the outer Actions ZIP.
