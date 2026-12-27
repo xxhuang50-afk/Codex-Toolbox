@@ -79,6 +79,7 @@ class LocalService:
 def check_bundle(service):
     """Exercise the packaged web app over a real loopback socket, without external requests."""
     def request(path, data=None, headers=None, expected=200):
+        print("Check", path, flush=True)
         body = json.dumps(data).encode() if data is not None else None
         client = HTTPConnection(HOST, service.socket.getsockname()[1], timeout=60)
         try:
@@ -145,7 +146,8 @@ def controller(service, testing=False):
     top = tk.Frame(box, bg="white")
     top.pack(fill="x")
     logo = tk.PhotoImage(file=str(Path(__file__).with_name("static") / "desktop.png"))
-    root.iconphoto(True, logo)
+    if sys.platform != "darwin":  # Finder and the Dock use the app bundle icon.
+        root.iconphoto(True, logo)
     tk.Label(top, image=logo, bg="white").pack(side="left")
     tk.Label(top, text="PeakLab", fg="#1b2240", bg="white", font=("Arial", 21, "bold")).pack(
         side="left", padx=8)
@@ -174,7 +176,7 @@ def controller(service, testing=False):
     def quit_app():
         if not service.ready or messagebox.askokcancel(
                 "退出 PeakLab", "工作台将停止运行。请先导出需要保留的数据和图形。\n确认退出吗？", parent=root):
-            root.destroy()
+            root.quit()
 
     bar = tk.Frame(box, bg="white")
     bar.pack(fill="x")
@@ -186,7 +188,14 @@ def controller(service, testing=False):
     ttk.Button(bar, text="退出", command=quit_app).pack(side="right", ipady=3)
     root.protocol("WM_DELETE_WINDOW", quit_app)
 
+    failures = []
+    deadline = time.monotonic() + 100
+
     def status():
+        if testing and (not service.worker.is_alive() or time.monotonic() > deadline):
+            failures.append(service.error or "Server startup timed out")
+            root.quit()
+            return
         if not service.worker.is_alive():
             state.set("启动失败，请退出后重试。")
             for button in buttons:
@@ -198,36 +207,59 @@ def controller(service, testing=False):
             state.set("●   本机服务已就绪")
             for button in buttons:
                 button.configure(state="normal")
+            if testing:
+                try:
+                    check_bundle(service)
+                except Exception:
+                    failures.append(traceback.format_exc())
+                root.quit()
+                return
             launch()
         root.after(500, status)
 
-    if testing:
-        root.update_idletasks()
-        root.destroy()
-    else:
+    # Keep all Tk objects alive until the server worker has stopped. In
+    # particular, Tcl must never be finalized by a worker during imports.
+    try:
+        service.worker.start()
         root.after(100, status)
         root.mainloop()
+    finally:
+        service.close()
+        root.destroy()
+    if failures:
+        raise RuntimeError(failures[0])
+
+
+def smoke_test(service):
+    if sys.platform in ("win32", "darwin"):
+        controller(service, testing=True)
+    else:
+        service.worker.start()
+        deadline = time.monotonic() + 100
+        while not service.ready:
+            if not service.worker.is_alive() or time.monotonic() > deadline:
+                raise RuntimeError(service.error or "Server startup timed out")
+            time.sleep(.1)
+        check_bundle(service)
 
 
 def main():
     os.environ["MPLBACKEND"] = "Agg"
-    for stream in ("stdout", "stderr"):
-        if getattr(sys, stream) is None:
-            setattr(sys, stream, open(os.devnull, "w", encoding="utf-8"))
     report = Path(sys.argv[2]) if len(sys.argv) == 3 and sys.argv[1] == "--self-test" else None
+    if report:
+        import faulthandler
+        sys.stdout = sys.stderr = report.open("x", encoding="utf-8", buffering=1)
+        faulthandler.enable(sys.stderr)
+        print("Starting PeakLab desktop check")
+    else:
+        for stream in ("stdout", "stderr"):
+            if getattr(sys, stream) is None:
+                setattr(sys, stream, open(os.devnull, "w", encoding="utf-8"))
     try:
         service = LocalService(0 if report else 8765)
         try:
-            service.worker.start()
             if report:
-                if sys.platform in ("win32", "darwin"):
-                    controller(service, testing=True)
-                deadline = time.monotonic() + 100
-                while not service.ready:
-                    if not service.worker.is_alive() or time.monotonic() > deadline:
-                        raise RuntimeError(service.error or "Server startup timed out")
-                    time.sleep(.1)
-                check_bundle(service)
+                smoke_test(service)
             else:
                 controller(service)
         finally:
@@ -235,12 +267,10 @@ def main():
         if report:
             if service.worker.is_alive() or service.error:
                 raise RuntimeError(service.error or "Server did not exit")
-            with report.open("x", encoding="utf-8") as out:
-                out.write("PeakLab " + __version__ + " OK\n")
+            print("PeakLab " + __version__ + " OK")
     except Exception:
         if report:
-            with report.open("x", encoding="utf-8") as out:
-                out.write(traceback.format_exc())
+            traceback.print_exc()
             return 1
         from tkinter import messagebox
         messagebox.showerror("PeakLab", "无法启动工作台。\n" + traceback.format_exc().strip().splitlines()[-1])

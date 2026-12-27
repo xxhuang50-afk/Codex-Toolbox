@@ -179,4 +179,3 @@ class TestPlates(unittest.TestCase):
         d=table([0]*12+[1]*12,range(24))
         result=render_plate(Plate(panels=[Panel(data=d,kind="classify")]))
         self.assertIn("准确率",result["reports"][0])
-

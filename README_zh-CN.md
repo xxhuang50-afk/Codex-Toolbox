@@ -18,10 +18,19 @@
 
 | 分类 | 工具 | 功能 |
 | --- | --- | --- |
+| 材料科学 | **[PeakLab](tools/PeakLab/)** | 分析 XRD、XRR、摇摆曲线与 NMR，处理 Excel、图片和实验表格，导出对齐的多联图。 |
 | 学习与知识管理 | **[VideoNotes Local](tools/VideoNotes-Local/)** | 从视频中定位片段、导出字幕并整理笔记。 |
 | 本地 AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | 逐条复核原稿与 AI 校对建议，生成本地摘要。 |
 
 <a id="downloads"></a>
+## PeakLab · 材料科学工作台
+
+[快速上手](tools/PeakLab/) · [桌面构建](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [方法与参考文献](tools/PeakLab/peaklab/static/guide.html)
+
+将 Excel、CSV 或谱图拖入工作台，选择数据列，预览去噪前后的差异，导出带标注的 PDF、SVG 或高分辨率 PNG。点击「导入」即可体验模拟数据。
+
+![PeakLab 2.0 · 四联图及绘图设置](tools/PeakLab/docs/studio.png)
+
 ## 下载 VideoNotes Local
 
 | 平台 | 安装包 | 便携版 | SHA-256 |

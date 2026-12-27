@@ -2,6 +2,21 @@
 
 本地运行的材料科学数据分析工具箱，采用 Python、NumPy、SciPy、Matplotlib 和 FastAPI。中文 Web 界面使用原生 JavaScript 与 SVG。无需 Node.js、账户、数据库或联网绘图服务。源代码和模拟数据按 [MIT 许可证](LICENSE) 开放。
 
+## 桌面版快速上手
+
+**Windows x64 与 Apple Silicon Mac 均自带 Python、科学计算依赖、界面和模拟数据。** 桌面版在本机运行，用默认浏览器显示工作台。
+
+1. **安装或解压**。Windows 运行安装程序，也可将便携 ZIP 完整解压后双击 `PeakLab.exe`，请保留旁边的 `_internal` 文件夹。Mac 打开 DMG，将 `PeakLab.app` 拖进「应用程序」。
+2. **打开工作台**。首次加载字体可能稍慢。控制窗口显示「本机服务已就绪」后会自动打开浏览器。如果没有打开，请点击「打开工作台」或复制窗口中的地址。首选 `127.0.0.1:8765`，端口忙时自动改用其他本机端口。
+3. **试用数据**。选择「导入 → 材料性质与拉曼光谱」，也可拖入自己的 Excel、CSV 或图片。无需另装 Excel、Python 或 Ollama。
+4. **保存后退出**。使用期间保留控制窗口。刷新页面或关闭前先导出所需文件和参数。最后点控制窗口的「退出」停止服务。浏览器本地方案按地址与端口分开保存，跨端口可用 JSON 迁移。
+
+Windows 版本未进行代码签名。Mac 采用临时签名，未经 Apple 公证。请核对发布页中的 SHA-256 校验值，保留系统防护。Intel Mac 可按下方源码说明安装。
+
+[桌面版构建与校验方法](desktop/README.md) · [更新记录](CHANGELOG.md)
+
+**English** · Launch PeakLab.exe from the extracted Windows folder or copy PeakLab.app to Applications on an Apple Silicon Mac. Keep the controller open. The workbench runs at a loopback address in your default browser. Use **导入** for samples and **导出** to save a figure. Export before refreshing. Select **退出** in the controller to stop the service.
+
 ![PeakLab 2.0 可视化工作台，四幅模拟图](docs/studio.png)
 
 ## 2.0 可视化工作台
@@ -31,7 +46,7 @@
 
 默认不需要模型或 API 密钥。如果本机已有正在运行的 Ollama 和本地模型，可在启动 PeakLab 前在当前终端设置环境变量 `PEAKLAB_OLLAMA_MODEL` 为本地模型名。macOS 使用 `export PEAKLAB_OLLAMA_MODEL="本地模型名"`，PowerShell 使用 `$env:PEAKLAB_OLLAMA_MODEL="本地模型名"`。然后在绘图助手勾选「本机模型」。模型需支持 JSON Schema 格式，程序只把指令文本和操作定义发往本机 127.0.0.1:11434，不发送实验表和图片。请勿在指令里粘贴敏感信息。本机模型为可选组件，未随软件分发，部署的个人预览默认关闭。离线规则始终可用。
 
-## 安装与运行
+## 从源码安装与运行
 
 建议安装 64 位 CPython 3.11 或 3.12。项目最低版本为 Python 3.10。解压源码，进入含有 `pyproject.toml` 的 PeakLab 文件夹，再从该文件夹打开终端。第一次安装需要能从 PyPI 下载依赖。普通用户权限即可，不要把脚本直接在压缩包内运行。
 
@@ -140,7 +155,7 @@ python -m pip install -e ".[test]"
 python -m unittest discover -s tests -v
 ```
 
-测试包含带噪声的已知峰形、重叠峰、不均匀采样、角度和频率换算、Bragg 定律、晶格匹配、缺失值、文件解析、API、图形尺寸和 ZIP 结构。CI 配置覆盖 Windows、macOS、Ubuntu 的 Python 3.11 和 3.12。修改计算方法时请补充已知目标的合成数据测试并同步更新方法手册。
+测试包含带噪声的已知峰形、重叠峰、不均匀采样、角度和频率换算、Bragg 定律、晶格匹配、缺失值、文件解析、API、图形尺寸和 ZIP 结构。桌面版 CI 使用 Windows x64 和 Apple Silicon macOS 的 Python 3.12。修改计算方法时请补充已知目标的合成数据测试并同步更新方法手册。
 
 | 路径 | 用途 |
 | --- | --- |

@@ -12,7 +12,7 @@ plutil -replace CFBundleShortVersionString -string 2.0.0 "$info"
 plutil -replace CFBundleVersion -string 2.0.0 "$info"
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
-lipo -verify_arch arm64 "$app/Contents/MacOS/PeakLab"
+lipo "$app/Contents/MacOS/PeakLab" -verify_arch arm64
 work="$(mktemp -d)"
 mkdir -p "$work/disk" "$work/volume"
 ditto "$app" "$work/disk/PeakLab.app"
