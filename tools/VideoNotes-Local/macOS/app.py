@@ -11,10 +11,20 @@ from engine import MODEL, prepare_model, process
 from i18n import ASR_MODES, REPORT_LANGS, UI_LANGS, tr
 
 
+def app_version():
+    directory = Path(__file__).resolve().parent
+    if not getattr(sys, "frozen", False):
+        directory = directory.parent
+    return (directory / "VERSION").read_text(encoding="ascii").strip()
+
+
+VERSION = app_version()
+
+
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("VideoNotes Local 0.4.0 · macOS")
+        self.title(f"VideoNotes Local {VERSION} · macOS")
         self.geometry(
             f"{min(1000, self.winfo_screenwidth() - 40)}x{min(840, self.winfo_screenheight() - 90)}"
         )
@@ -65,7 +75,7 @@ class App(tk.Tk):
         header.pack(fill="x")
         tk.Label(
             header,
-            text="VideoNotes Local   /   0.4.0 · macOS",
+            text=f"VideoNotes Local   /   {VERSION} · macOS",
             font=("Helvetica Neue", 22, "bold"),
             bg="#102c3b",
             fg="white",

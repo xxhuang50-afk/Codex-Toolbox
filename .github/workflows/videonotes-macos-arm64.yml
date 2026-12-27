@@ -1,22 +1,38 @@
 name: VideoNotes macOS
 on:
   workflow_dispatch:
+    inputs:
+      speech:
+        description: Test packaged Whisper small with verified downloads (~600 MB)
+        type: boolean
+        default: false
   push:
-    branches: [main, videonotes-0.4]
+    branches: [main]
     tags: ['videonotes-v*']
     paths:
+      - 'tools/VideoNotes-Local/VERSION'
+      - 'tools/VideoNotes-Local/*.py'
+      - 'tools/VideoNotes-Local/tests/**'
       - 'tools/VideoNotes-Local/macOS/**'
       - '.github/workflows/videonotes-macos-arm64.yml'
   pull_request:
     paths:
+      - 'tools/VideoNotes-Local/VERSION'
+      - 'tools/VideoNotes-Local/*.py'
+      - 'tools/VideoNotes-Local/tests/**'
       - 'tools/VideoNotes-Local/macOS/**'
       - '.github/workflows/videonotes-macos-arm64.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   macos:
     runs-on: macos-26
     timeout-minutes: 40
+    env:
+      VIDEONOTES_TEST_SPEECH: ${{ (github.ref_type == 'tag' || inputs.speech) && '1' || '0' }}
     defaults:
       run:
         shell: bash
@@ -27,13 +43,28 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13.5'
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/VideoNotes-Local/macOS/requirements*.txt
           architecture: arm64
+      - name: Check tag against VERSION
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: python ../verify_release.py --tag "$GITHUB_REF_NAME"
+      - name: Verify native speech wheels separately from the packaging environment
+        run: |
+          python -m pip install --require-hashes -r requirements.txt
+          python -m pip check
+          python -c "import av, ctranslate2, onnxruntime, faster_whisper, opencc, yt_dlp; print(av.__version__)"
       - name: Build and verify native app, ZIP and mounted DMG
         run: VIDEONOTES_PYTHON="$(command -v python)" bash Build_macOS_arm64.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: VideoNotes-macOS-arm64
-          path: tools/VideoNotes-Local/macOS/release/
+          path: |
+            tools/VideoNotes-Local/macOS/release/VideoNotes_macOS_arm64.dmg
+            tools/VideoNotes-Local/macOS/release/VideoNotes_macOS_arm64_Portable.zip
+            tools/VideoNotes-Local/macOS/release/SHA256SUMS_macOS_arm64.txt
           if-no-files-found: error
           retention-days: 14
+          compression-level: 0

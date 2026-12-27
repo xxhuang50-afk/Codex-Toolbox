@@ -36,7 +36,7 @@ ensure_env() {
     fingerprint="$(shasum -a 256 "$requirements" requirements*.txt)"
     if [[ "${VIDEONOTES_REFRESH_DEPS:-0}" == 1 || ! -f "$venv/.videonotes-deps" || "$(cat "$venv/.videonotes-deps")" != "$fingerprint" ]]; then
         echo "Installing dependencies (internet required for the first setup)..."
-        "$venv/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r "$requirements"
+        "$venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r "$requirements"
         "$venv/bin/python" -m pip check
         printf '%s' "$fingerprint" > "$venv/.videonotes-deps"
     else

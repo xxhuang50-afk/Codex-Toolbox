@@ -4,6 +4,34 @@ import sys
 from pathlib import Path
 from PyInstaller.__main__ import run
 
+def version_resource():
+    # Build_Windows validates the common VERSION before invoking PyInstaller.
+    from PyInstaller.utils.win32.versioninfo import (
+        FixedFileInfo, StringFileInfo, StringStruct, StringTable,
+        VarFileInfo, VarStruct, VSVersionInfo,
+    )
+
+    version = Path("../VERSION").read_text(encoding="ascii").strip()
+    numbers = (*map(int, version.split(".")), 0)
+    values = [
+        StringStruct("FileDescription", "VideoNotes Local"),
+        StringStruct("FileVersion", version),
+        StringStruct("ProductName", "VideoNotes Local"),
+        StringStruct("ProductVersion", version),
+    ]
+    info = VSVersionInfo(
+        ffi=FixedFileInfo(filevers=numbers, prodvers=numbers, OS=0x40004, fileType=1),
+        kids=[
+            StringFileInfo([StringTable("040904B0", values)]),
+            VarFileInfo([VarStruct("Translation", [1033, 1200])]),
+        ],
+    )
+    path = Path("build/version.txt")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(str(info), encoding="utf-8")
+    return str(path.resolve())
+
+
 if __name__ == "__main__":
     # Dynamic speech imports need stdlib modules that are invisible to static analysis.
     extra = """asyncio asyncio.windows_events array ast audioop bisect bz2 calendar cmath
@@ -35,9 +63,13 @@ if __name__ == "__main__":
             "--noconfirm",
             "--clean",
             "--onedir",
+            "--version-file",
+            version_resource(),
             "--windowed",
             "--name",
             "VideoNotes",
+            "--add-data",
+            "../VERSION:.",
             "--collect-all",
             "opencc",
             "--collect-submodules",

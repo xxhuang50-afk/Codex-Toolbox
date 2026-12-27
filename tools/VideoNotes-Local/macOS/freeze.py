@@ -1,7 +1,6 @@
 """Freeze the subtitle application and the standard modules used by optional speech wheels."""
 
 import sys
-from pathlib import Path
 from PyInstaller.__main__ import run
 
 if __name__ == "__main__":
@@ -38,6 +37,8 @@ if __name__ == "__main__":
             "--windowed",
             "--name",
             "VideoNotes",
+            "--add-data",
+            "../VERSION:.",
             "--collect-all",
             "opencc",
             "--collect-submodules",

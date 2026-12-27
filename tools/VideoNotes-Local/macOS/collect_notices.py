@@ -8,7 +8,6 @@ import tkinter
 
 
 def main():
-    base = Path(sys.base_prefix)
     text = [
         "VideoNotes Local | Third-party software\n",
         "The MIT license in LICENSE applies to VideoNotes Local sources. Each runtime component retains its own terms.",
