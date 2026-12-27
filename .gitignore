@@ -73,3 +73,13 @@ words.json
 .DS_Store
 !tools/VideoNotes-Local/Windows/demo.srt
 !tools/VideoNotes-Local/macOS/demo.srt
+
+# Native packaging outputs and optional speech runtimes
+*.pkg
+*.msi
+*.dylib
+*.pyd
+*.so
+*.tar.gz
+**/wheelhouse/
+**/artifacts/
