@@ -30,10 +30,8 @@ ASR_MODES = {
     "Polski": ("pl", "native"),
     "Українська": ("uk", "native"),
     "Filipino": ("tl", "native"),
-    "粵語 (Cantonese)": ("yue", "native"),
 }
 # Whisper small may not expose a separate yue code; use automatic detection rather than force an unsupported code.
-ASR_MODES.pop("粵語 (Cantonese)")
 REPORT_LANGS = {
     "简体中文": "Simplified Chinese",
     "繁體中文": "Traditional Chinese",

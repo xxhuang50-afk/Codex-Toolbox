@@ -294,7 +294,7 @@ class App(tk.Tk):
         if not source:
             messagebox.showinfo("VideoNotes", self.t("missing"))
             return
-        if source.startswith(("http://", "https://")) and not self.online.get():
+        if source.lower().startswith(("http://", "https://")) and not self.online.get():
             messagebox.showinfo("VideoNotes", self.t("neednet"))
             return
         if not self.output.get().strip():

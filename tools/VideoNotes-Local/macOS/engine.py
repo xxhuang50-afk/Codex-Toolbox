@@ -27,23 +27,29 @@ BASE = (
     if getattr(sys, "frozen", False)
     else Path(__file__).resolve().parent
 )
+
+
 def default_model_path():
     if sys.platform == "darwin":
         # The signed .app and a mounted DMG are not writable model locations.
-        return Path.home()/"Library"/"Application Support"/"VideoNotes Local"/"models"/"whisper-small"
-    return BASE/"models"/"whisper-small"
+        return Path.home() / "Library" / "Application Support" / "VideoNotes Local" / "models" / "whisper-small"
+    return BASE / "models" / "whisper-small"
 
-MODEL=default_model_path()
+
+MODEL = default_model_path()
+
 
 def select_compute(device="cpu"):
     """Prefer native CPU INT8 where supported, otherwise CPU FP32."""
     import ctranslate2
+
     if sys.platform == "darwin" and device != "cpu":
         raise ValueError("This macOS build uses native CPU inference; CUDA is not available.")
     if device == "cuda":
         return "cuda", "float16"
-    supported=ctranslate2.get_supported_compute_types("cpu")
+    supported = ctranslate2.get_supported_compute_types("cpu")
     return "cpu", "int8" if "int8" in supported else "float32"
+
 
 SUB_EXT = {".srt", ".vtt", ".json", ".json3", ".txt"}
 MEDIA_EXT = {
@@ -86,10 +92,60 @@ def seconds(s):
     return sum(float(x) * (60**i) for i, x in enumerate(reversed(p)))
 
 
+# Strip subtitle markup and WebVTT inline timestamps, preserving inequalities.
+_MARKUP = re.compile(
+    r"</?(?:b|i|u|s|font|c|v|lang|ruby|rt)(?:[.\s][^<>]*)?>"
+    r"|<(?:\d+:)?\d{2}:\d{2}\.\d{3}>", re.IGNORECASE,
+)
+_TIMING = re.compile(
+    r"(?m)^[ \t]*((?:\d+:)?\d{2}:\d{2}[.,]\d{3})[ \t]*-->[ \t]*"
+    r"((?:\d+:)?\d{2}:\d{2}[.,]\d{3})[^\n]*(?:\n|$)"
+)
+
+
 def plain(s):
     import html
 
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+    return " ".join(html.unescape(_MARKUP.sub("", s)).split())
+
+
+def _json_cues(content):
+    rows = json.loads(content)
+    if isinstance(rows, dict):
+        rows = rows.get("body", rows.get("events", rows.get("segments", [])))
+    if not isinstance(rows, list):
+        raise ValueError("Invalid subtitle JSON / 字幕 JSON 格式无效")
+    for row in rows:
+        try:
+            if not isinstance(row, dict):
+                raise TypeError
+            if "tStartMs" in row:
+                start = row["tStartMs"] / 1000
+                end = start + row.get("dDurationMs", 0) / 1000
+                text = "".join(x.get("utf8", "") for x in row.get("segs", []))
+            else:
+                start = row.get("from", row.get("start", 0))
+                end = row.get("to", row.get("end", start))
+                text = row.get("content", row.get("text", ""))
+            text = plain(text)
+            if text:
+                yield Cue(float(start), float(end), text)
+        except (TypeError, AttributeError, ValueError, OverflowError) as error:
+            raise ValueError("Invalid subtitle JSON / 字幕 JSON 格式无效") from error
+
+
+def _timed_cues(content, webvtt):
+    # Split records before stripping whitespace. An empty cue otherwise picks
+    # up the identifier of the next record as its text.
+    for block in re.split(r"\n[ \t]*\n", content):
+        if webvtt and re.match(r"^\s*(?:NOTE|STYLE|REGION)(?:\s|$)", block):
+            continue
+        matches = list(_TIMING.finditer(block))
+        for i, match in enumerate(matches):
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(block)
+            text = plain(block[match.end():end])
+            if text:
+                yield Cue(seconds(match[1]), seconds(match[2]), text)
 
 
 def parse_subtitle(path):
@@ -97,39 +153,13 @@ def parse_subtitle(path):
     raw = path.read_bytes()
     encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
     content = raw.decode(encoding).replace("\r\n", "\n").replace("\r", "\n")
-    cues = []
-    if path.suffix.lower() in (".json", ".json3"):
-        j = json.loads(content)
-        if isinstance(j, list):
-            rows = j
-        else:
-            rows = j.get("body", j.get("events", j.get("segments", [])))
-        for r in rows:
-            if "tStartMs" in r:
-                start = r["tStartMs"] / 1000
-                end = start + r.get("dDurationMs", 0) / 1000
-                t = "".join(x.get("utf8", "") for x in r.get("segs", []))
-            else:
-                start = r.get("from", r.get("start", 0))
-                end = r.get("to", r.get("end", start))
-                t = r.get("content", r.get("text", ""))
-            if plain(t):
-                cues.append(Cue(float(start), float(end), plain(t)))
-    elif path.suffix.lower() == ".txt":
-        cues = [Cue(0, 0, l.strip()) for l in content.splitlines() if l.strip()]
+    suffix = path.suffix.lower()
+    if suffix in (".json", ".json3"):
+        cues = list(_json_cues(content))
+    elif suffix == ".txt":
+        cues = [Cue(0, 0, line.strip()) for line in content.splitlines() if line.strip()]
     else:
-        rx = r"(?m)^\s*((?:\d+:)?\d{2}:\d{2}[.,]\d{3})\s*-->\s*((?:\d+:)?\d{2}:\d{2}[.,]\d{3})[^\n]*\n"
-        matches = list(re.finditer(rx, content))
-        for i, m in enumerate(matches):
-            rest = content[
-                m.end() : matches[i + 1].start()
-                if i + 1 < len(matches)
-                else len(content)
-            ]
-            t = re.split(r"\n\s*\n", rest.strip(), maxsplit=1)[0]
-            t = plain(t)
-            if t:
-                cues.append(Cue(seconds(m[1]), seconds(m[2]), t))
+        cues = list(_timed_cues(content, suffix == ".vtt"))
     # Keep cues as originally transcribed, including genuine repeated speech.
     if any(
         not (math.isfinite(c.start) and math.isfinite(c.end) and 0 <= c.start <= c.end)
@@ -172,12 +202,16 @@ def run(args, timeout=120):
     return subprocess.run(args, **kw)
 
 
+def _redact_links(text):
+    return re.sub(r"https?://\S+", "[URL]", str(text), flags=re.IGNORECASE)
+
+
 def download_link(url, folder, force_audio, lang, log):
     """Use embedded yt-dlp API so the frozen exe does not relaunch itself."""
     from yt_dlp import YoutubeDL
 
     u = urlparse(url)
-    if u.scheme not in {"https", "http"} or not u.hostname or u.username or u.password:
+    if u.scheme not in {"https", "http"} or not u.hostname or "@" in u.netloc:
         raise ValueError("Only ordinary HTTP/HTTPS links are supported.")
 
     class Logger:
@@ -185,10 +219,10 @@ def download_link(url, folder, force_audio, lang, log):
             pass
 
         def warning(self, msg):
-            log("yt-dlp: " + str(msg)[:250])
+            log("yt-dlp: " + _redact_links(msg)[:250])
 
         def error(self, msg):
-            log("yt-dlp: " + str(msg)[:350])
+            log("yt-dlp: " + _redact_links(msg)[:350])
 
     common = {
         "noplaylist": True,
@@ -205,7 +239,7 @@ def download_link(url, folder, force_audio, lang, log):
         info = ydl.extract_info(url, download=False)
     if not info or info.get("_type") in ("playlist", "multi_video"):
         raise ValueError("Provide a single-video link, not a playlist.")
-    title = info.get("title", "")
+    title = _redact_links(info.get("title", ""))
     log("Video / 视频：" + str(title))
     captions = info.get("subtitles") or {}
     autos = info.get("automatic_captions") or {}
@@ -224,12 +258,12 @@ def download_link(url, folder, force_audio, lang, log):
             len(code),
         )
 
-    keys = [k for k in set(captions) | set(autos) if k != "live_chat"]
+    keys = sorted((set(captions) | set(autos)) - {"live_chat"})
     source = []
     if keys:
-        key = sorted(keys, key=score)[0]
+        key = min(keys, key=score)
         try:
-            log("Downloading subtitles / 下载字幕：" + key)
+            log("Downloading subtitles / 下载字幕：" + _redact_links(key))
             opts = {
                 **common,
                 "skip_download": True,
@@ -247,7 +281,7 @@ def download_link(url, folder, force_audio, lang, log):
                     if source:
                         break
         except Exception as e:
-            log("Subtitles unavailable / 字幕不可用：" + str(e)[:350])
+            log("Subtitles unavailable / 字幕不可用：" + _redact_links(e)[:350])
     if source and not force_audio:
         return source, None, title
     log("Downloading audio silently / 静音下载音频…")
@@ -341,27 +375,19 @@ def normalize_chinese(cues, script):
 def transcribe(media, lang, device, log, stop, word_timing=False, model_dir=None):
     model_path = Path(model_dir).expanduser() if model_dir else MODEL
     if not all(
-        (model_path / f).exists()
+        (model_path / f).is_file()
         for f in ("config.json", "model.bin", "tokenizer.json")
     ):
         raise RuntimeError("Local Whisper model missing / 本地模型缺失，请先下载模型。")
     load_speech(model_path)
-    from faster_whisper import WhisperModel
-
-    log("本地加载 Whisper（不会联网）…")
-    mode, compute = select_compute(device)
-    model = WhisperModel(
-        str(model_path),
-        device=mode,
-        compute_type=compute,
-        local_files_only=True,
-    )
     # Restrict multimedia parsing to local file input, including nested streams.
     import av
 
     with av.open(
         str(media), mode="r", options={"protocol_whitelist": "file,pipe"}
     ) as stream:
+        if not stream.streams.audio:
+            raise RuntimeError("No audio stream / 视频不含音轨")
         import numpy as np
 
         resampler = av.audio.resampler.AudioResampler(
@@ -378,8 +404,21 @@ def transcribe(media, lang, device, log, stop, word_timing=False, model_dir=None
         parts.extend(out.to_ndarray().reshape(-1) for out in resampler.resample(None))
         if not parts:
             raise RuntimeError("No audio samples / 未找到音频")
-        waveform = np.concatenate(parts).astype(np.float32) / 32768.0
+        waveform = np.concatenate(parts, dtype=np.float32)
+        waveform /= 32768.0
         del parts
+    if stop.is_set():
+        raise InterruptedError("已取消。")
+    from faster_whisper import WhisperModel
+
+    log("本地加载 Whisper（不会联网）…")
+    mode, compute = select_compute(device)
+    model = WhisperModel(
+        str(model_path),
+        device=mode,
+        compute_type=compute,
+        local_files_only=True,
+    )
     segments, info = model.transcribe(
         waveform,
         language=None if lang == "auto" else lang,
@@ -421,19 +460,23 @@ def timeline(cues):
 
 
 def chunks(cues, limit=6500):
+    if limit <= 0:
+        raise ValueError("Chunk size must be positive")
     out = []
-    buf = []
-    size = 0
-    for c in cues:
-        t = timeline([c])
-        if buf and size + len(t) > limit:
-            out.append("\n".join(buf))
-            buf = []
-            size = 0
-        buf.append(t)
-        size += len(t) + 1
+    buf = ""
+    for cue in cues:
+        text = timeline([cue])
+        if buf and len(buf) + 1 + len(text) > limit:
+            out.append(buf)
+            buf = ""
+        # One line of a TXT transcript can span the entire recording.
+        if len(text) > limit:
+            split = ((len(text) - 1) // limit) * limit
+            out.extend(text[i:i + limit] for i in range(0, split, limit))
+            text = text[split:]
+        buf = buf + "\n" + text if buf else text
     if buf:
-        out.append("\n".join(buf))
+        out.append(buf)
     return out
 
 
@@ -458,7 +501,6 @@ def keywords(text):
         "如果",
         "这样",
         "自己",
-        "这个",
         "the",
         "and",
         "that",
@@ -831,10 +873,12 @@ def process(
     report_lang="Simplified Chinese",
     model_dir=None,
 ):
+    if stop.is_set():
+        raise InterruptedError("已取消。")
     source = source.strip().strip('"')
     if not source:
         raise ValueError("请选择本地媒体、字幕或填入视频链接。")
-    link = source.startswith(("https://", "http://"))
+    link = source.lower().startswith(("https://", "http://"))
     if link and not allow_link:
         raise ValueError("链接获取必须勾选允许一次联网。离线模式请选择文件。")
     folder = Path(output_root).expanduser() / (
@@ -846,9 +890,16 @@ def process(
     source_cues = []
     audio = None
     if link:
-        source_cues, audio, title = download_link(
-            source, folder, force_audio, lang, log
-        )
+        try:
+            source_cues, audio, title = download_link(
+                source, folder, force_audio, lang, log
+            )
+        except InterruptedError:
+            raise
+        except Exception as error:
+            # Avoid exposing private query strings through the GUI error dialog.
+            raise RuntimeError(_redact_links(error)) from None
+        title = _redact_links(title)
     else:
         media = Path(source).expanduser()
         if not media.is_file():
@@ -857,7 +908,12 @@ def process(
         if media.suffix.lower() in SUB_EXT:
             source_cues = parse_subtitle(media)
         elif media.suffix.lower() in MEDIA_EXT:
-            source_cues = local_subs(media, folder, log)
+            try:
+                source_cues = local_subs(media, folder, log)
+            except (OSError, ValueError):
+                if not force_audio:
+                    raise
+                log("Skipping invalid subtitles / 已跳过无法读取的字幕")
             if force_audio or not source_cues:
                 audio = media
         else:
@@ -870,6 +926,8 @@ def process(
     words = []
     if audio is not None:
         cues, words = transcribe(audio, lang, device, log, stop, word_timing, model_dir)
+        if stop.is_set():
+            raise InterruptedError("已取消。")
         prefix = "speech"
     else:
         cues = source_cues
