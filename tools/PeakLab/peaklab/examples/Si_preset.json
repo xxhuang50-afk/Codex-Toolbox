@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "kind": "XRD",
+    "x": 0,
+    "y": 1,
+    "model": "Pseudo-Voigt",
+    "prominence": 5,
+    "distance": 20,
+    "smoothing": 0,
+    "window": 3,
+    "low": null,
+    "high": null,
+    "wavelength": 1.5406,
+    "reference": 5.43,
+    "indices": [
+      {
+        "position": 28.442101638040686,
+        "hkl": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "position": 47.30229418789582,
+        "hkl": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "position": 56.12181246454283,
+        "hkl": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "position": 69.12928361634205,
+        "hkl": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "position": 76.37540459107892,
+        "hkl": [
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "position": 88.02916783643425,
+        "hkl": [
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "position": 94.95138402780495,
+        "hkl": [
+          5,
+          1,
+          1
+        ]
+      }
+    ],
+    "tolerance": 0.15,
+    "frequency": 400,
+    "xrr_axis": "2theta",
+    "log_detect": false,
+    "x_unit": "a.u.",
+    "y_unit": "counts"
+  },
+  "style": {
+    "width": 160,
+    "height": 96,
+    "dpi": 600,
+    "size": 10,
+    "font": "Sans",
+    "color": "#5748e7",
+    "fit_color": "#f17c46",
+    "linewidth": 1.2,
+    "title": "",
+    "xlabel": "",
+    "ylabel": "",
+    "grid": false,
+    "legend": true,
+    "labels": true,
+    "fits": true,
+    "raw": true,
+    "log": null,
+    "transparent": false
+  }
+}

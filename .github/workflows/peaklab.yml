@@ -1,0 +1,78 @@
+name: PeakLab desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/PeakLab/**', '.github/workflows/peaklab*.yml']
+  pull_request:
+    paths: ['tools/PeakLab/**', '.github/workflows/peaklab*.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    uses: ./.github/workflows/peaklab-windows.yml
+  macos:
+    uses: ./.github/workflows/peaklab-macos.yml
+  release:
+    needs: [windows, macos]
+    # Only an explicit release commit on this repository's main branch can publish.
+    if: >-
+      github.repository == 'xxhuang50-afk/Codex-Toolbox' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      startsWith(github.event.head_commit.message, 'Release PeakLab 2.0.0 ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    concurrency: publish-peaklab-v2-0-0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: PeakLab-Windows-x64
+          path: packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: PeakLab-macOS-arm64
+          path: packages
+      - name: Validate the release files and archive the source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=PeakLab/ -o packages/PeakLab-2.0.0-source.zip "$GITHUB_SHA:tools/PeakLab"
+          cd packages
+          unzip -tq PeakLab-2.0.0-source.zip
+          for target in Windows_x64 macOS_arm64; do
+            sed -i 's/\r$//' "PeakLab_SHA256_${target}.txt"
+            sha256sum --check --strict "PeakLab_SHA256_${target}.txt"
+          done
+          sha256sum PeakLab-2.0.0-source.zip > PeakLab_SHA256_source.txt
+          for f in PeakLab_Setup_Windows_x64.exe PeakLab_Windows_x64_Portable.zip PeakLab_macOS_arm64.dmg PeakLab_macOS_arm64_Portable.zip; do
+            test "$(stat -c %s "$f")" -gt 10000000
+          done
+          test "$(find . -type f | wc -l)" -eq 8
+          sha256sum PeakLab* | sort -k2 > ../expected.txt
+      - name: Create a draft, compare all eight GitHub digests and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: peaklab-v2.0.0
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. Nothing was replaced."
+            exit 1
+          fi
+          gh release create "$TAG" packages/PeakLab* --repo "$GITHUB_REPOSITORY" \
+            --draft --target "$GITHUB_SHA" --title "PeakLab 2.0.0 · 材料科学工作台" \
+            --notes-file tools/PeakLab/desktop/RELEASE.md
+          rid=$(gh api "repos/$GITHUB_REPOSITORY/releases" | jq -er --arg tag "$TAG" --arg sha "$GITHUB_SHA" \
+            '.[] | select(.tag_name == $tag and .draft and .target_commitish == $sha) | .id')
+          test -n "$rid"
+          api="repos/$GITHUB_REPOSITORY/releases/$rid"
+          gh api "$api/assets" | jq -er '.[] | select(.state=="uploaded") | ((.digest | sub("^sha256:";"")) + "  " + .name)' | sort -k2 > actual.txt
+          diff -u expected.txt actual.txt
+          gh api -X PATCH "$api" -F draft=false -f make_latest=false --jq .html_url

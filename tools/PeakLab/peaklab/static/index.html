@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>PeakLab · 材料科学数据分析工具箱</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+<link rel="stylesheet" href="/static/studio.css">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="#studio" class="brand"><img src="/static/logo.svg" alt="">PeakLab</a>
+    <nav aria-label="工作区">
+      <a href="#studio" data-icon="studio">可视化工作台</a>
+      <a href="#workspace" data-icon="chart">谱线分析</a>
+      <a href="#matrix" data-icon="matrix">相关性矩阵</a>
+      <a href="#batch" data-icon="layers">批量处理</a>
+    </nav>
+    <div class="top-actions">
+      <button id="presets" data-icon="bookmark">参数方案</button>
+      <i class="divider"></i>
+      <button id="guide" data-icon="book">使用指南</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside>
+    <section class="card files">
+      <div class="section-title">
+        <h2 data-icon="folder">数据文件 <small class="count" id="count"></small></h2>
+        <button class="text-action" data-icon="upload" id="import">导入</button>
+      </div>
+      <div id="filelist"></div>
+    </section>
+    <section class="card" id="controls"></section>
+  </aside>
+  <article id="content"><div class="empty"><i class="spinner"></i>正在载入示例数据</div></article>
+</main>
+<input type="file" hidden multiple id="fileinput" accept=".csv,.tsv,.txt,.dat,.xy,.xye,.xrdml,.jdx,.dx,.xls,.xlsx,.xlsm,.ods,.pdf,.docx,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,.cif,.ras,.uxd,.asc,.prn,.json,.tsv,.dpt,.mpt,.csv,.dat,.xps">
+<div id="context" hidden></div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden>松开以导入数据文件</div>
+</body>
+</html>

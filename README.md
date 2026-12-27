@@ -18,10 +18,19 @@
 
 | Category | Tool | Use it for |
 | --- | --- | --- |
+| Materials science | **[PeakLab](tools/PeakLab/)** | Fit diffraction and spectroscopy peaks, transform spreadsheet data and export aligned figures. |
 | Learning & knowledge management | **[VideoNotes Local](tools/VideoNotes-Local/)** | Find a moment in a recording, export subtitles and collect notes. |
 | Local AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | Review proposed corrections alongside the original transcript. |
 
 <a id="downloads"></a>
+## PeakLab · Materials science workbench
+
+[Quick start](tools/PeakLab/) · [Desktop builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [Methods and references](tools/PeakLab/peaklab/static/guide.html)
+
+Drop in a workbook, text file or chart image. Compare denoising results and arrange two, four or six panels. Export PDF, SVG or high-resolution PNG. The Chinese interface includes simulated data under **导入**.
+
+![PeakLab 2.0 · Four-panel workspace](tools/PeakLab/docs/studio.png)
+
 ## Get VideoNotes Local
 
 | Platform | Installer | Portable | SHA-256 |
