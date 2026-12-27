@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**A growing collection of practical, privacy-friendly tools for research, learning, automation, and everyday productivity.**
+**Local tools for working with recordings, subtitles and research notes.**
 
 [![Stars](https://img.shields.io/github/stars/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=126963)](https://github.com/xxhuang50-afk/Codex-Toolbox/stargazers)
 [![MIT](https://img.shields.io/github/license/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=275c91)](LICENSE)
@@ -16,10 +16,15 @@
 
 ## Tool directory
 
-| Category | Tool | Use it for |
+**[VideoNotes Local](tools/VideoNotes-Local/)** is the one project in this repository. It has separate Windows x64 and Apple Silicon builds. Choose a workflow by task.
+
+| Category | Task | What you need |
 | --- | --- | --- |
-| Learning & knowledge management | **[VideoNotes Local](tools/VideoNotes-Local/)** | Find a moment in a recording, export subtitles and collect notes. |
-| Local AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | Review proposed corrections alongside the original transcript. |
+| Subtitles and knowledge management | [Export transcripts, find moments and collect extracts](tools/VideoNotes-Local/#example) | A demo or SRT, VTT, JSON, JSON3 or TXT file. Works offline. |
+| Audio and video transcription | [Recognize speech locally with Whisper](tools/VideoNotes-Local/#speech) | Prepare speech once or transfer a trusted, complete model and runtime folder. |
+| Local AI | [Review corrections and summarize](tools/VideoNotes-Local/#ai) | Optional Ollama installation and a downloaded local model. |
+
+The downloads below are the published **0.4.0** packages. See the [source version](tools/VideoNotes-Local/VERSION), [tool changelog](tools/VideoNotes-Local/CHANGELOG.md), [audit and test coverage](docs/AUDIT.md) and [maintenance guide](docs/MAINTAINING.md).
 
 <a id="downloads"></a>
 ## Get VideoNotes Local
@@ -31,7 +36,12 @@
 
 [VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Windows 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
 
-Native ARM64 CPU inference for the M1–M5 families. The release commit was tested on macOS 26, without individual testing of every chip.
+[Windows installation and source setup](tools/VideoNotes-Local/Windows/) · [macOS installation and source setup](tools/VideoNotes-Local/macOS/)
+
+Download one package and its platform checksum list. In the download folder, compute the SHA-256 digest and compare it with the exact filename in the list. Substitute the ZIP name for a portable download. Stop on a mismatch.
+
+- Windows PowerShell runs `Get-FileHash -Algorithm SHA256 .\VideoNotes_Setup_Windows_x64.exe`.
+- macOS Terminal runs `shasum -a 256 VideoNotes_macOS_arm64.dmg`. The speech wheels require Apple Silicon and macOS 14 or later. The 0.4.0 release commit was tested on macOS 26. Other OS versions and individual chips need separate checks.
 
 ### From subtitles to notes
 

@@ -1,4 +1,4 @@
-# VideoNotes Local · Windows x64 0.4.0
+# VideoNotes Local · Windows x64
 
 **From subtitles to searchable notes on Windows.** &nbsp; 本地字幕整理、语音转录与笔记提炼
 
@@ -11,7 +11,7 @@
 | [Setup EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases) | Install for your Windows user. Select a writable folder. 可自选安装目录，无需管理员权限。 |
 | [Portable ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases) | Extract the **whole** archive. Run `VideoNotes.exe` next to `_internal`. 完整解压后运行，保留同目录文件。 |
 
-Both include the Python runtime. These builds are unsigned. Compare `Get-FileHash -Algorithm SHA256 .\VideoNotes_Windows_x64_Portable.zip` with [SHA256SUMS_Windows_x64.txt](https://github.com/xxhuang50-afk/Codex-Toolbox/releases). For the installer, substitute its filename. Keep Windows protection enabled.
+See the [verified downloads table](../README.md) for the current published filenames. Both packages include the Python runtime. These builds are unsigned. Compare `Get-FileHash -Algorithm SHA256 .\VideoNotes_Windows_x64_Portable.zip` with [SHA256SUMS_Windows_x64.txt](https://github.com/xxhuang50-afk/Codex-Toolbox/releases). For the installer, substitute its filename. Keep Windows protection enabled.
 
 两个版本均自带运行环境，未进行代码签名。请从本项目发布页下载，用 PowerShell 计算对应文件的 SHA-256 并核对校验清单。
 
@@ -60,14 +60,18 @@ Extractive notes quote representative lines in their original language. For AI n
 
 ## Build and test · 开发与测试
 
-Use **Windows x64 and CPython 3.13 x64** with Tcl/Tk. The Windows lock uses a `cp313-win_amd64` PyAV wheel and refuses source builds. Use a clean virtual environment after changing Python. From this folder in PowerShell run
+Use **Windows x64 and CPython 3.13 x64** with Tcl/Tk. The Windows lock uses a `cp313-win_amd64` PyAV wheel and refuses source builds. Use a clean virtual environment after changing Python. Clone the whole repository so the parent VERSION file and shared tests are present. From this folder in PowerShell run
 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe -m unittest discover -s ..\tests -v
 .\.venv\Scripts\python.exe app.py
 ```
+
+For subtitles and URL import alone you can install `requirements-core.txt` in place of `requirements.txt`. Source-mode speech requires the full lock. Downloads of model weights remain separate.
 
 To produce both packages, use an isolated Windows account with no previous installation. The test installs a temporary copy, opens its UI, checks exports, and uninstalls it.
 
@@ -76,6 +80,6 @@ To produce both packages, use an isolated Windows account with no previous insta
 .\Build_Windows.ps1 -Iscc "$env:TEMP\VideoNotesInno\ISCC.exe"
 ```
 
-Output is under `release/`. The [Windows workflow](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml) uses the same build script. For a fuller offline run, pass `-SpeechModel` with a prepared folder and `-SpeechFixture` with the [Whisper JFK fixture](https://github.com/openai/whisper/blob/main/tests/jfk.flac) to `Test-Windows.ps1`. These optional inputs stay outside the repository.
+Use a clean `release/` directory. The installer, ZIP and checksum file are checked by `..\verify_release.py`. The helper reads the same VERSION used by the window title, EXE resources and installer. The [Windows workflow](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml) uses the same build script. For a fuller offline run, pass `-SpeechModel` with a prepared folder and `-SpeechFixture` with the [Whisper JFK fixture](https://github.com/openai/whisper/blob/main/tests/jfk.flac) to `Test-Windows.ps1`. These optional inputs stay outside the repository.
 
 维护者应在干净环境构建及测试。工作流只生成可供检查的构建产物，正式发布另行执行。请勿提交模型、测试音频或用户数据。

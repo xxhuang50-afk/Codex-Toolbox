@@ -1,6 +1,10 @@
 # VideoNotes Local changelog · 版本记录
 
-## 0.4.0 · Candidate
+## 0.4.1 · Unreleased
+
+See the [shared changelog](../CHANGELOG.md). Use the shared VERSION for the EXE, Inno Setup and UI. Verify the installed and portable product versions and check both hashes before uploading artifacts.
+
+## 0.4.0 · Released
 
 Dedicated Windows directory, build and download names. The 0.3.0 packages remain available.
 

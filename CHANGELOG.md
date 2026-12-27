@@ -1,5 +1,11 @@
 # Codex Toolbox · Changelog
 
+## Unreleased · VideoNotes Local 0.4.1
+
+- Fix subtitle parsing, forced speech, pre-cancelled requests and URL handling in both source trees. See the [tool changelog](tools/VideoNotes-Local/CHANGELOG.md).
+- Add shared regressions, a Git object size guard, hash-locked Mac packaging and checks for native version metadata and candidate artifacts.
+- [Audit results · 审计结果](docs/AUDIT.md) · [Release procedure · 发布流程](docs/MAINTAINING.md). Published downloads still point to 0.4.0.
+
 ## [VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0)
 
 - Separate [Windows x64](tools/VideoNotes-Local/Windows/) and [Apple Silicon](tools/VideoNotes-Local/macOS/) sources, builds, runtime checks and checksum files.
