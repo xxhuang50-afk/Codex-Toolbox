@@ -1,0 +1,15 @@
+name: PeakLab desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, peaklab-2.0]
+    paths: ['tools/PeakLab/**', '.github/workflows/peaklab*.yml']
+  pull_request:
+    paths: ['tools/PeakLab/**', '.github/workflows/peaklab*.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    uses: ./.github/workflows/peaklab-windows.yml
+  macos:
+    uses: ./.github/workflows/peaklab-macos.yml
