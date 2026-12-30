@@ -47,6 +47,7 @@ class Annotation(Model):
 
 
 class Panel(Flow):
+    xrd_view: Literal["","fit","residual"] = ""
     kind: str = "line"
     title: str = ""
     xlabel: str = ""
@@ -68,7 +69,12 @@ class Panel(Flow):
 
     @model_validator(mode="after")
     def options(self):
-        if self.kind not in KINDS:
+        if self.xrd_view and (self.kind!="line" or self.x!=0 or len(self.data.columns)!=5 or
+                              self.ys!=([1,2] if self.xrd_view=="fit" else [3])):
+            raise ValueError("XRD 视图要求信号、拟合、残差和窗口编号")
+        if self.kind=="interface" and (len(self.data.columns)!=4 or len(self.data.rows)!=5):
+            raise ValueError("外延轮廓需要两组封闭的平面坐标")
+        if self.kind not in KINDS and self.kind!="interface":
             raise ValueError("未知图形类型")
         if self.error is not None and self.error>=len(self.data.columns):
             raise ValueError("误差列无效")
@@ -111,12 +117,27 @@ class Plate(Model):
     columns: int = Field(1,ge=1,le=3)
     design: Design = Field(default_factory=Design)
     fmt: Literal["preview","svg","pdf","png"]="preview"
+    arrangement: Literal["grid","lead","row"] = "grid"
+    shared: Literal["none","x","y","xy"] = "none"
+    editable: bool = False
 
     @model_validator(mode="after")
     def layout(self):
-        if len(self.panels) not in (1,2,4,6) or len(self.panels)%self.columns:
-            raise ValueError("请使用 1、2、4 或 6 幅图的完整网格")
-        if self.design.width/self.columns < 48 or self.design.height/(len(self.panels)//self.columns)<40:
+        n = len(self.panels)
+        if self.arrangement == "lead":
+            if n not in (3,5) or self.columns != 2:
+                raise ValueError("首图跨栏需要 3 或 5 幅图和两列")
+            rows = (n+1)//2
+        else:
+            if self.arrangement == "row":
+                if n != 3 or self.columns != 3:
+                    raise ValueError("三图并排需要三列")
+            elif n not in (1,2,4,6) or n%self.columns:
+                raise ValueError("常规网格需要 1、2、4 或 6 幅图")
+            rows = n//self.columns
+        if self.shared!="none" and (n<2 or any(p.kind!="line" or p.steps for p in self.panels)):
+            raise ValueError("只有两组以上同类原始曲线才能共用范围")
+        if self.design.width/self.columns < 48 or self.design.height/rows<40:
             raise ValueError("画布过小，每格至少需 48 × 40 mm")
         return self
 
@@ -221,7 +242,33 @@ def _draw(ax,p,s,palette):
     if len(p.ys)>1:
         yname="Value"
     yname=_units(p,yname)
-    if kind=="image":
+    if p.xrd_view:
+        if p.xrd_view=="fit":
+            ax.plot(x,arr[:,1],color=palette[0],label="Signal",lw=.65*s.linewidth,
+                    marker="o",ms=3.2,markerfacecolor="white",markeredgewidth=.7,
+                    markevery=max(1,len(x)//62))
+        else:
+            ax.axhline(0,color="#555555",lw=.85,ls=":")
+        win=arr[:,4]
+        # Slice contiguous runs so adjacent but separately fitted windows never get joined.
+        ids=np.flatnonzero(np.isfinite(win))
+        if len(ids):
+            breaks=np.flatnonzero((np.diff(ids)!=1)|(np.diff(win[ids])!=0))+1
+            for i,idx in enumerate(np.split(ids,breaks)):
+                if p.xrd_view=="fit":
+                    ax.plot(x[idx],arr[idx,2],color=palette[1],label="Fit" if i==0 else None,
+                            ls="--",lw=1.25*s.linewidth)
+                else:
+                    ax.plot(x[idx],arr[idx,3],color=palette[0],lw=.8*s.linewidth)
+    elif kind=="interface":
+        for i,(label,ls) in enumerate([("Film","-"),("Substrate","--")]):
+            ax.plot(*arr[:,2*i:2*i+2].T, color=palette[i],label=label,ls=ls,lw=s.linewidth,marker="o",ms=3)
+        ax.set_aspect("equal",adjustable="box")
+        ax.set_xlabel("x (Å)")
+        ax.set_ylabel("y (Å)")
+        if s.legend:
+            ax.legend(fontsize=s.ticksize)
+    elif kind=="image":
         if not p.image:
             raise ValueError("请先导入一张图片")
         image=decode_image(p.image)
@@ -368,6 +415,23 @@ def _draw(ax,p,s,palette):
     return report
 
 
+def _sync_limits(axes, shared):
+    for dim in ("x","y"):
+        if dim not in shared:
+            continue
+        def signature(ax):
+            return (getattr(ax,"get_"+dim+"label")(),getattr(ax,"get_"+dim+"scale")(),
+                    getattr(ax,dim+"axis_inverted")())
+        if len({signature(a) for a in axes})!=1 or not signature(axes[0])[0]:
+            raise ValueError(dim.upper()+" 轴标签、单位、尺度和方向必须一致")
+        limits=[getattr(a,"get_"+dim+"lim")() for a in axes]
+        pair=(min(min(x) for x in limits),max(max(x) for x in limits))
+        if signature(axes[0])[-1]:
+            pair=pair[::-1]
+        for ax in axes:
+            getattr(ax,"set_"+dim+"lim")(*pair)
+
+
 def render_plate(q:Plate):
     s=q.design
     colors=s.colors or PALETTES[s.palette]
@@ -376,12 +440,17 @@ def render_plate(q:Plate):
     if q.fmt=="png" and s.width*s.height*(dpi/25.4)**2>45e6:
         raise ValueError("PNG 超过 4500 万像素，请降低 DPI 或尺寸")
     params={"font.family":list(dict.fromkeys([s.family,*_CJK[:1],"DejaVu Sans"])),
-            "font.size":s.size,"pdf.fonttype":42,"svg.fonttype":"path","text.parse_math":False,
+            "font.size":s.size,"pdf.fonttype":42,"svg.fonttype":"none" if q.editable else "path","text.parse_math":False,
             "axes.linewidth":s.axiswidth,"path.simplify":False}
     with _LOCK,mpl.rc_context(params):
         fig=Figure(figsize=(s.width/25.4,s.height/25.4),dpi=135,layout="constrained")
         canvas=FigureCanvasAgg(fig)
-        axes=fig.subplots(len(q.panels)//q.columns,q.columns,squeeze=False).ravel()
+        if q.arrangement=="lead":
+            grid=fig.add_gridspec((len(q.panels)+1)//2,2)
+            axes=[fig.add_subplot(grid[0,:])]
+            axes.extend(fig.add_subplot(grid[1+i//2,i%2]) for i in range(len(q.panels)-1))
+        else:
+            axes=fig.subplots(len(q.panels)//q.columns,q.columns,squeeze=False).ravel()
         reports=[]
         for i,(p,ax) in enumerate(zip(q.panels,axes)):
             n=i%len(colors) if s.alternate else 0
@@ -391,6 +460,7 @@ def render_plate(q:Plate):
                 raise ValueError(f"图 {chr(i+97)} · {exc}") from exc
             if len(axes)>1 and s.letters:
                 ax.set_title(f"({chr(97+i)})",loc="left",fontweight="bold",fontsize=s.size*1.08)
+        _sync_limits(axes,q.shared)
         if s.title:
             fig.suptitle(s.title,fontsize=s.size*1.2,fontweight="bold")
         out=BytesIO()
@@ -399,7 +469,8 @@ def render_plate(q:Plate):
             rects=[list(ax.get_position().bounds) for ax in axes]
             fig.set_layout_engine("none")
             canvas.print_png(out)
-            result=dict(src=base64.b64encode(out.getvalue()).decode("ascii"),rects=rects,reports=reports)
+            result=dict(src=base64.b64encode(out.getvalue()).decode("ascii"),rects=rects,reports=reports,
+                        limits=[dict(x=list(ax.get_xlim()),y=list(ax.get_ylim())) for ax in axes])
         else:
             fig.savefig(out,format=q.fmt,dpi=dpi,transparent=s.transparent)
             result=out.getvalue()

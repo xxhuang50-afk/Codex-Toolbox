@@ -535,9 +535,21 @@ function showBottom(){
 }
 function exportPlate(){
   const s=design
-  modal('导出图形',`<div class="stack"><img class="exportProof" src="${$('proof').src}" alt="整版预览">
+  modal('导出图形',`<div class="stack"><button type="button" class="primary" id="paperTransfer">送到论文 ↗</button><img class="exportProof" src="${$('proof').src}" alt="整版预览">
     ${group(select('format','格式',{svg:'SVG · 矢量',pdf:'PDF · 矢量',png:'PNG · 位图'},format),select('dpi','分辨率',numOpts([300,600,1200]),s.dpi))}
     ${hint(`${panels.length} 幅图 · ${s.width} × ${s.height} mm · 统一排版，图片保留栅格形式。`)}</div>`,actions('下载图形'),'medium')
+  $('paperTransfer').onclick=()=>{
+    const payload={plate:plate(),sources:panels.map(p=>p.file.original||{name:p.file.data.name,sha256:'未提供'})}
+    const receiver=window.open('/static/research.html#transfer','_blank')
+    if(!receiver)return tell('请允许本机页面打开新窗口')
+    const onReady=e=>{
+      if(e.origin!==location.origin||e.source!==receiver||e.data!=='peaklab-ready')return
+      window.removeEventListener('message',onReady)
+      receiver.postMessage({type:'peaklab-plate',payload},location.origin)
+    }
+    window.addEventListener('message',onReady)
+    setTimeout(()=>window.removeEventListener('message',onReady),60000)
+  }
   $('back').onclick=close
   const btn=$('ok')
   btn.onclick=async()=>{

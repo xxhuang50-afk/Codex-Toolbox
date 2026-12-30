@@ -3,6 +3,8 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot)
 $env:PYTHONUTF8 = "1"
 $env:MPLBACKEND = "Agg"
+python desktop/check_versions.py
+if ($LASTEXITCODE) { throw "Desktop version mismatch" }
 $work = Join-Path ([IO.Path]::GetTempPath()) ("PeakLab-" + [guid]::NewGuid())
 New-Item -Type Directory -Path $work | Out-Null
 New-Item -Type Directory -Force -Path release | Out-Null

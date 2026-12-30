@@ -3,13 +3,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONUTF8=1 MPLBACKEND=Agg
+python desktop/check_versions.py
+[ "$(uname -s)" = Darwin ]
 [ "$(uname -m)" = arm64 ]
 mkdir -p release
 python desktop/freeze.py
 app=dist/PeakLab.app
 info="$app/Contents/Info.plist"
-plutil -replace CFBundleShortVersionString -string 2.0.0 "$info"
-plutil -replace CFBundleVersion -string 2.0.0 "$info"
+plutil -replace CFBundleShortVersionString -string 2.7.1 "$info"
+plutil -replace CFBundleVersion -string 2.7.1 "$info"
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 lipo "$app/Contents/MacOS/PeakLab" -verify_arch arm64

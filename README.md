@@ -1,3 +1,5 @@
+> **PeakLab 2.7.1** · [Source setup & 中文入门](tools/PeakLab/START-DEV20.md) · Source preview only. Download links below refer to earlier releases.
+
 <img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
 
 <div align="center">

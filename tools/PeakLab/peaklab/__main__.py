@@ -20,7 +20,18 @@ def main():
     batch.add_argument("--format", choices=["png", "pdf", "svg"], default="svg")
     batch.add_argument("--overlay", action="store_true")
     batch.add_argument("--output", type=Path, required=True)
+    check = commands.add_parser("verify", help="Check a batch ZIP against its internal manifest")
+    check.add_argument("archive", type=Path)
     args = cli.parse_args()
+    if args.cmd == "verify":
+        from .provenance import verify
+        from zipfile import BadZipFile
+        try:
+            result = verify(args.archive)
+        except (OSError, ValueError, BadZipFile, KeyError, AttributeError, TypeError) as exc:
+            cli.error(str(exc))
+        print(f"SHA-256 OK · {len(result['sha256'])} files · internal consistency only")
+        return
     if args.cmd == "batch":
         from .batch import bundle
         try:

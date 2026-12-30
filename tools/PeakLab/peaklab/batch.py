@@ -9,6 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import numpy as np
 
 from . import __version__
+from .provenance import digest, fingerprint
 from .analysis import analyze
 from .models import Batch, Export
 from .plotting import render
@@ -54,7 +55,13 @@ def bundle(request: Batch):
                 (first.settings.kind, first.settings.xlabel) for j in request.jobs):
             raise ValueError("叠加图至少需要两条相同类型和横轴单位的谱线")
     with ZipFile(out, "w", compression=ZIP_DEFLATED) as z:
+        hashes, sources = {}, []
+        def put(name, payload):
+            raw = payload.encode("utf8") if isinstance(payload,str) else payload
+            hashes[name] = digest(raw)
+            z.writestr(name,raw)
         for i, job in enumerate(request.jobs, 1):
+            sources.append(dict(name=job.data.name, table_sha256=fingerprint(job.data), folder=None))
             s, name = job.settings, job.data.name
             folder = f"{i:02d}_" + re.sub(r"[^\w.-]", "_", Path(name).stem)[:70]
             try:
@@ -63,10 +70,11 @@ def bundle(request: Batch):
             except (ValueError, RuntimeError, OverflowError) as error:
                 rows.append([name, s.kind, "error", "", "", "", "", "", str(error)])
                 continue
-            z.writestr(f"{folder}/plot.{request.fmt}", fig)
-            z.writestr(f"{folder}/peaks.csv", csv_bytes(peaks_table(result, s)))
-            z.writestr(f"{folder}/series.csv", csv_bytes(series_table(result, s)))
-            z.writestr(f"{folder}/settings.json", s.model_dump_json(indent=2))
+            sources[-1]["folder"] = folder
+            put(f"{folder}/plot.{request.fmt}", fig)
+            put(f"{folder}/peaks.csv", csv_bytes(peaks_table(result, s)))
+            put(f"{folder}/series.csv", csv_bytes(series_table(result, s)))
+            put(f"{folder}/settings.json", s.model_dump_json(indent=2))
             summary = result["summary"]
             rows.append([name, s.kind, "ok" if not result["notes"] else "warning", result["detected"],
                          len(result["peaks"]), summary.get("a"), summary.get("mismatch"),
@@ -74,10 +82,11 @@ def bundle(request: Batch):
             if request.overlay:
                 lines.append((name, result))
         if len(lines) >= 2:
-            z.writestr(f"overlay.{request.fmt}",
+            put(f"overlay.{request.fmt}",
                        render(Export(job=first, style=request.style, fmt=request.fmt), overlay=lines))
-        z.writestr("summary.csv", csv_bytes(rows))
-        z.writestr("style.json", request.style.model_dump_json(indent=2))
-        z.writestr("manifest.json", json.dumps({"peaklab": __version__, "format": request.fmt,
+        put("summary.csv", csv_bytes(rows))
+        put("style.json", request.style.model_dump_json(indent=2))
+        z.writestr("manifest.json", json.dumps({"schema":"peaklab-integrity/1",
+                   "sources":sources, "sha256":hashes, "build":"recovery-dev05", "peaklab": __version__, "format": request.fmt,
                    "files": [j.data.name for j in request.jobs]}, ensure_ascii=False, indent=2))
     return out.getvalue()

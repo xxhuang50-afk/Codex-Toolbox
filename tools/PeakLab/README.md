@@ -1,3 +1,5 @@
+> **PeakLab 2.7.1** · [Source setup & 中文入门](START-DEV20.md) · Source preview only. Download links below refer to earlier releases.
+
 # PeakLab · Materials Science Data Analysis Toolbox
 
 本地运行的材料科学数据分析工具箱，采用 Python、NumPy、SciPy、Matplotlib 和 FastAPI。中文 Web 界面使用原生 JavaScript 与 SVG。无需 Node.js、账户、数据库或联网绘图服务。源代码和模拟数据按 [MIT 许可证](LICENSE) 开放。

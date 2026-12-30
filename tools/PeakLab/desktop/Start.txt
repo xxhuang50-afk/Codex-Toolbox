@@ -1,7 +1,9 @@
-PeakLab 2.0.0   |   Materials Science Workbench
+PeakLab 2.7.1   |   Materials Science Workbench
 
 Windows 便携版请先完整解压，保留 _internal 目录，双击 PeakLab.exe。
 macOS 请将 PeakLab.app 拖入「应用程序」。软件需要 Apple Silicon Mac。
+在控制窗口选择「研究与论文」，在分析类型中选择 Crystal Lab，分别输入薄膜与衬底。
+使用「核验 ZIP」比对证据包和当前项目，反查包内图件或下载复核记录。
 请保留控制窗口。浏览器中会自动打开本机工作台，首次载入需要一些时间。
 点击「导入」可试用模拟数据。刷新或退出前请先导出结果与参数。
 使用结束后，在 PeakLab 控制窗口中点「退出」停止本地服务。

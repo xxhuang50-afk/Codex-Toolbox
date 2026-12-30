@@ -2,9 +2,10 @@
 from math import log, pi, radians, sin, sqrt
 
 import numpy as np
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, linear_sum_assignment
 from scipy.signal import find_peaks, savgol_filter
 
+from .crystal import mismatch as mismatch
 from .models import Correlation, Job
 
 
@@ -24,12 +25,6 @@ def cubic(d, hkl):
     if d <= 0 or len(hkl) != 3 or not any(hkl):
         raise ValueError("需要正的面间距和非零 Miller 指数")
     return d * sqrt(sum(i * i for i in hkl))
-
-
-def mismatch(a, ref):
-    if min(a, ref) <= 0:
-        raise ValueError("晶格常数必须为正")
-    return 100 * (a - ref) / ref
 
 
 def _xy(job):
@@ -114,12 +109,23 @@ def _derive(peaks, s, notes):
         for p in peaks:
             if 0 < p["center"] < 180:
                 p["d"] = bragg(p["center"], s.wavelength)
-        pairs = sorted((abs(p["center"] - a.position), i, j)
-                       for i, p in enumerate(peaks) if "d" in p for j, a in enumerate(s.indices))
+        # Lexicographic objective: maximize valid pairs, then minimize total |Δ2θ|.
+        # Each real edge costs at most 1; skipping one costs more than all edges.
+        eligible = [p for p in peaks if "d" in p]
+        n, m = len(eligible), len(s.indices)
         used = set()
-        for delta, i, j in pairs:
-            p = peaks[i]
-            if delta <= s.tolerance and j not in used and "hkl" not in p:
+        if n and m:
+            cost = np.full((n, m+n), n+1., dtype=float)
+            for i, p in enumerate(eligible):
+                for j, a in enumerate(s.indices):
+                    delta = abs(p["center"] - a.position)
+                    cost[i, j] = delta / s.tolerance if delta <= s.tolerance else np.inf
+                if np.isfinite(cost[i, :m]).sum() > 1:
+                    notes.append(f'{p["center"]:.6g}° 附近有多个候选晶面，需人工核对')
+            for i, j in zip(*linear_sum_assignment(cost)):
+                if j >= m:
+                    continue
+                p = eligible[i]
                 used.add(j)
                 p["hkl"] = s.indices[j].hkl
                 p["a"] = cubic(p["d"], p["hkl"])
@@ -167,8 +173,8 @@ def analyze(job: Job):
     if len(ids) > 100:
         raise ValueError("检测到超过 100 个峰，请增大突出度或最小间距")
     windows = []
-    for i, l, r in zip(ids, props["left_ips"], props["right_ips"]):
-        width = np.diff(np.interp([l, r], np.arange(len(x)), x))[0]
+    for i, left, right in zip(ids, props["left_ips"], props["right_ips"]):
+        width = np.diff(np.interp([left, right], np.arange(len(x)), x))[0]
         start = max(0, min(i-4, np.searchsorted(x, x[i] - s.window * width)))
         stop = min(len(x), max(i+5, np.searchsorted(x, x[i] + s.window * width, side="right")))
         # Jointly fit overlapping peaks. For large groups, use a midpoint boundary.
@@ -230,3 +236,42 @@ def correlate(query: Correlation):
         matrix.append(row)
         counts.append(samples)
     return dict(labels=[query.data.columns[i] for i in idx], matrix=matrix, counts=counts)
+
+
+def similarity(left: Job, right: Job):
+    """Exact L2 and centered products of two piecewise-linear spectra on common ppm."""
+    if any(j.settings.kind != "NMR" for j in (left, right)):
+        raise ValueError("请选择两条 NMR 谱线")
+    a, b, _ = _xy(left)
+    c, d, _ = _xy(right)
+    lo, hi = max(a[0], c[0]), min(a[-1], c[-1])
+    if hi <= lo or any(np.count_nonzero((x >= lo) & (x <= hi)) < 3 for x in (a,c)):
+        raise ValueError("重叠 ppm 区间内每条谱至少需要三个采样点")
+    grid = np.union1d(a, c)
+    grid = grid[(grid >= lo) & (grid <= hi)]
+    w = np.diff(grid)/(hi-lo)
+    def values(x, y):
+        # Scaling by powers of two preserves small changes above a large
+        # baseline. Remove the offset BEFORE interpolation for Pearson only.
+        first = max(0, np.searchsorted(x, lo, side="right")-1)
+        stop = np.searchsorted(x, hi)+1
+        axis, signal = x[first:stop], y[first:stop]
+        if not np.isfinite(signal).all():
+            raise ValueError("信号超出可计算范围")
+        _, exponent = np.frexp(np.max(abs(signal)))
+        scaled = np.ldexp(signal, -exponent)
+        raw = np.interp(grid, axis, scaled)
+        delta = np.interp(grid, axis, scaled-scaled[1])
+        if np.ptp(delta) == 0:
+            raise ValueError("重叠区间含常量谱，无法计算 Pearson 系数")
+        return raw / np.max(abs(raw)), delta / np.max(abs(delta))
+    u, du = values(a,b)
+    v, dv = values(c,d)
+    def mean(x):
+        return np.dot(w, (x[:-1]+x[1:])/2)
+    def product(x, y):
+        return np.dot(w, (x[:-1]*(2*y[:-1]+y[1:])+x[1:]*(2*y[1:]+y[:-1]))/6)
+    def score(x, y):
+        return float(np.clip(product(x,y)/sqrt(product(x,x)*product(y,y)), -1, 1))
+    return dict(cosine=score(u,v), pearson=score(du-mean(du),dv-mean(dv)),
+                range=[lo,hi], coverage=[(hi-lo)/(x[-1]-x[0]) for x in (a,c)])

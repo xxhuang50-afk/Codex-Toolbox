@@ -87,6 +87,12 @@ def analysis(job: Job):
     return analyze(job)
 
 
+@app.post("/api/nmr-similarity")
+def compare_nmr(left: Job, right: Job):
+    from .analysis import similarity
+    return similarity(left, right)
+
+
 @app.post("/api/correlation")
 def pearson(query: Correlation):
     return correlate(query)
@@ -142,3 +148,76 @@ def studio_example(name: str):
     if name not in ("Materials_demo.xlsx", "Raman_trace.png"):
         raise ValueError("未知示例")
     return load_files(name, (STATIC.parent/"examples"/name).read_bytes())
+
+
+from typing import Literal
+from .lineage import Trace, compare
+from .publication import Book, Item, Figure as ResearchFigure, asset, publish
+
+MIMES={"csv":"text/csv","docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+       "html":"text/html","zip":"application/zip","pdf":"application/pdf","png":"image/png","svg":"image/svg+xml"}
+
+
+@app.post("/api/research/figure")
+def research_figure(figure: ResearchFigure,items: list[Item]=Body(max_length=6),
+                    fmt: Literal["preview","zip","svg","pdf","png","csv"]="preview"):
+    data=asset(figure,items,fmt)
+    if fmt=="preview":
+        return data
+    return Response(data,media_type=MIMES[fmt])
+
+
+@app.post("/api/research/references")
+def reference_preview(text:str=Body(max_length=4_000_000),bibliography:str=Body(max_length=320000)):
+    from .references import preview
+    return preview(text,bibliography)
+
+
+@app.post("/api/research/book")
+def research_book(book: Book,fmt: Literal["check","html","docx","zip","restore"]="check"):
+    if fmt=="restore":
+        return book
+    data=publish(book,fmt)
+    if fmt=="check":
+        return data
+    return Response(data,media_type=MIMES[fmt],headers={"Content-Disposition":"attachment"})
+
+from .knowledge import Archive, Documents, DocumentText, export, merge
+from .library import extract, search, translate
+
+
+@app.post("/api/research/knowledge/export")
+def library_export(library: Documents):
+    return export(library)
+
+
+@app.post("/api/research/knowledge/merge")
+def library_merge(current: Documents, archive: Archive):
+    return merge(current,archive)
+
+
+@app.post("/api/research/compare")
+def compare_export(trace: Trace, book: Book):
+    return compare(trace, book)
+
+
+@app.post("/api/research/verify")
+def verify_export(raw: bytes=Body(media_type="application/octet-stream")):
+    from io import BytesIO
+    from .provenance import verify_package
+    return verify_package(BytesIO(raw))
+
+
+@app.post("/api/research/import")
+def import_paper(name: str=Query(max_length=256), raw: bytes=Body(media_type="application/octet-stream")):
+    return extract(name,raw)
+
+
+@app.post("/api/research/search")
+def retrieve(library:list[DocumentText]=Body(max_length=40), query:str=Body(max_length=300)):
+    return search(library,query)
+
+
+@app.post("/api/research/translate")
+def translate_excerpt(excerpt:str=Body(embed=True,min_length=1,max_length=800)):
+    return translate(excerpt)

@@ -1,6 +1,6 @@
 import {$,esc,fmt,number} from './ui.js'
 
-const palette={XRD:'#7051eb',XRR:'#0ba6a7',RC:'#ef9142',NMR:'#d45f98',XY:'#537ddb'}
+const palette={XRD:'#7051eb',XRR:'#0ba6a7',RC:'#ef9142',NMR:'#d45f98',FMR:'#147675',XY:'#537ddb'}
 export function spark(file){
   const {kind,x,y}=file.settings
   const color=palette[kind]

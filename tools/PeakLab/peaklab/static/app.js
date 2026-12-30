@@ -2,8 +2,8 @@ import {studio, importedFiles, studioPreset, studioStart} from './studio.js'
 import {$,esc,icon,tool,options,select,input,num,check,fields,tell,fail,request,save,csv,close,modal,fmt,number} from './ui.js'
 import {plot,spark} from './plot.js'
 
-const modes={XRD:'XRD · X 射线衍射',XRR:'XRR · X 射线反射',RC:'Rocking Curve · 摇摆曲线',NMR:'NMR · 核磁共振',XY:'通用 XY 数据'}
-const short={XRD:'XRD',XRR:'XRR',RC:'Rocking Curve',NMR:'NMR',XY:'XY'}
+const modes={XRD:'XRD · X 射线衍射',XRR:'XRR · X 射线反射',RC:'Rocking Curve · 摇摆曲线',NMR:'NMR · 核磁共振',FMR:'FMR · 磁场扫描吸收谱',XY:'通用 XY 数据'}
+const short={XRD:'XRD',XRR:'XRR',RC:'Rocking Curve',NMR:'NMR',FMR:'FMR',XY:'XY'}
 const fitModels={'Pseudo-Voigt':'Pseudo-Voigt',Gaussian:'Gaussian',Lorentzian:'Lorentzian'}
 const files=[]
 const state={tab:'peaks',zoom:null,selected:-1,cursor:true,full:false}
@@ -122,7 +122,8 @@ async function upload(list){
     try{
       if(file.size>16*1024*1024)throw Error('超过 16 MiB')
       const payload=await request('load?name='+encodeURIComponent(file.name),file)
-      payload.files.forEach(item=>imported.push(makeFile(item)))
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
+      payload.files.forEach(item=>imported.push(makeFile({...item,original:{name:file.name,sha256:hash}})))
       errors.push(...payload.warnings)
     }catch(e){errors.push(file.name+' · '+e.message)}
   }
@@ -166,6 +167,7 @@ function draft(){
   if(!$('params'))return active.settings
   const orig=active.settings,s={...orig,...fields($('params'))}
   if(s.kind!==orig.kind)Object.assign(s,{indices:[],log_detect:s.kind==='XRR',y_unit:['XRD','RC'].includes(s.kind)?'counts':'a.u.'})
+  if(s.kind==='FMR' && orig.kind!=='FMR')Object.assign(s,{model:'Lorentzian',x_unit:'mT'})
   return s
 }
 function advanced(s){
@@ -178,6 +180,7 @@ function advanced(s){
   if(s.kind==='XRR')grid.push(select('xrr_axis','横轴物理量',{theta:'θ (°)', '2theta':'2θ (°)',q:'qz (Å⁻¹)'},s.xrr_axis))
   if(s.kind==='NMR')grid.push(num('frequency','谱仪频率 (MHz)',s.frequency,'required'))
   if(s.kind==='XRD')grid.push(num('reference','参考晶格常数 (Å)，可选',s.reference))
+  if(s.kind==='FMR')grid.push(select('x_unit','磁场单位（不换算）',{mT:'mT',T:'T',Oe:'Oe',kOe:'kOe'},s.x_unit))
   if(s.kind==='XY')grid.push(input('x_unit','X 单位',s.x_unit,'text','required'))
   grid.push(input('y_unit','Y 单位',s.y_unit,'text','required'))
   editForm('高级参数 · '+short[s.kind],group(grid)+check('log_detect','使用 log₁₀(Y) 寻峰，仍以原始强度拟合',s.log_detect)+
@@ -216,6 +219,7 @@ function workspaceView(){
   const summary=r?.summary||{}
   let info=''
   if(summary.thickness)info='Kiessig 条纹估算膜厚 '+fmt(summary.thickness,2)+' nm · 请确认所选峰为连续同阶条纹，且远离临界角。'
+  if(s.kind==='FMR')info='仅适用已校准的正向吸收峰，导数信号需先独立处理。请核对磁场单位 '+s.x_unit+'，切换单位不换算数值。'
   if(s.kind==='NMR')info='谱仪频率 '+s.frequency+' MHz · 以降序显示化学位移'
   $('content').innerHTML=notice(notes.join('。'))+(r?`<section id="figure" class="card ${state.full?'full':''}">
     <div class="charthead"><h2><span class="truncate" title="${esc(active.data.name)}">${esc(active.data.name)}</span><span class="badge">${short[s.kind]}</span>${active.sample?'<span class="sample-tag">模拟数据</span>':''}</h2>${diagramButtons()}</div>
@@ -223,6 +227,26 @@ function workspaceView(){
     ${tool('cursor','target','十字光标')}${tool('in','zoomin','放大（也可在图上拖选）')}${tool('out','zoomout','缩小')}${tool('home','home','重置视图')}<i class="divider"></i>${tool('full',state.full?'reduce':'expand','切换全屏')}</div></div>
     <div id="chart"><svg id="plot" aria-label="交互式谱图"></svg><div id="tooltip" hidden></div></div></section>`:empty('请在高级参数中检查列选择或调整分析范围'))+
     (info?`<p class="hint">${icon('info',16)}${esc(info)}</p>`:'')+'<section class="card results" id="results"></section>'
+  if(r && s.kind==='NMR'){
+    const others=files.filter(f=>f!==active && f.settings.kind==='NMR')
+    const panel=document.createElement('section')
+    panel.className='card pad'
+    panel.innerHTML=others.length ?
+      select('referenceNMR','同核、同标定的参考谱',others.map(f=>f.data.name),0)+
+      '<button type="button" class="outline">比较重叠 ppm 区间</button> <output></output>':
+      '如需比较，请再导入一条谱线，并将两条曲线的分析类型都设为 NMR。'
+    $('results').before(panel)
+    if(others.length)panel.querySelector('button').onclick=async e=>{
+      const button=e.currentTarget, output=panel.querySelector('output')
+      button.disabled=true
+      try{
+        const other=others[panel.querySelector('select').selectedIndex]
+        const m=await request('nmr-similarity',{left:job(),right:job(other)})
+        output.textContent='余弦 '+fmt(m.cosine,5)+' · Pearson r '+fmt(m.pearson,5)+' · '+m.range.map(x=>fmt(x,4)).join(' – ')+' ppm · 各谱覆盖 '+m.coverage.map(x=>fmt(100*x,1)+'%').join(' / ')+'。未自动校准位移或校正基线。'
+      }catch(err){output.textContent=err.message}
+      finally{button.disabled=false}
+    }
+  }
   if(r){
     $('cursor').onclick=()=>{state.cursor=!state.cursor;redraw()}
     $('in').onclick=()=>zoom(.6)
