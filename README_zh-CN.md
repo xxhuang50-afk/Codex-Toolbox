@@ -1,4 +1,4 @@
-> **DEV21 科研绘图 · PeakLab 2.7.2**　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
+> **DEV21 科研绘图 · PeakLab 2.7.2**　[下载 Mac 版 ZIP · Apple Silicon](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
 
 <img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
 
@@ -29,7 +29,7 @@
 
 拖进 CSV 即可预览。切换对数轴、扣背景、拟合 XRD 双峰或批量叠图，保存可编辑工程和高分辨率图件。
 
-**DEV21 科研绘图 · PeakLab 2.7.2**　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
+**DEV21 科研绘图 · PeakLab 2.7.2**　[下载 Mac 版 ZIP · Apple Silicon](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
 
 ![PeakLab · DEV21 · Synthetic XRD](tools/PeakLab/docs/plot-dev21.png)
 

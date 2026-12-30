@@ -1,4 +1,4 @@
-> **DEV21 · PeakLab 2.7.2**　[Mac / Windows 安装与绘图教程 · Installation and plotting](PLOT-DEV21.md)
+> **DEV21 · PeakLab 2.7.2**　[下载 Mac 版 ZIP · Apple Silicon](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows 安装与绘图教程 · Installation and plotting](PLOT-DEV21.md)
 
 # PeakLab · Materials Science Data Analysis Toolbox
 
@@ -8,7 +8,7 @@
 
 **Windows x64 与 Apple Silicon Mac 均自带 Python、科学计算依赖、界面和模拟数据。** 桌面版在本机运行，用默认浏览器显示工作台。
 
-1. **安装或解压**。Windows 运行安装程序，也可将便携 ZIP 完整解压后双击 `PeakLab.exe`，请保留旁边的 `_internal` 文件夹。Mac 打开 DMG，将 `PeakLab.app` 拖进「应用程序」。
+1. **安装或解压**。Windows 运行安装程序，也可将便携 ZIP 完整解压后双击 `PeakLab.exe`，请保留旁边的 `_internal` 文件夹。Mac 可解压上方 ZIP 或打开原生构建的 DMG，将 `PeakLab.app` 拖进「应用程序」。
 2. **打开工作台**。首次加载字体可能稍慢。控制窗口显示「本机服务已就绪」后会自动打开浏览器。如果没有打开，请点击「科研绘图」或复制窗口中的地址。首选 `127.0.0.1:8765`，端口忙时自动改用其他本机端口。
 3. **试用数据**。在绘图页选择「用示例试一试」或在专业工作台选择「导入 → 材料性质与拉曼光谱」，也可拖入自己的 Excel、CSV 或图片。无需另装 Excel、Python 或 Ollama。
 4. **保存后退出**。使用期间保留控制窗口。刷新页面或关闭前先导出所需文件和参数。最后点控制窗口的「退出」停止服务。浏览器本地方案按地址与端口分开保存，跨端口可用 JSON 迁移。

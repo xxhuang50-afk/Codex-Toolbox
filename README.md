@@ -1,4 +1,4 @@
-> **DEV21 Scientific plotting · PeakLab 2.7.2**　[Mac / Windows setup and tutorial](tools/PeakLab/PLOT-DEV21.md)
+> **DEV21 Scientific plotting · PeakLab 2.7.2**　[Download for Apple Silicon · ZIP](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows setup and tutorial](tools/PeakLab/PLOT-DEV21.md)
 
 <img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
 
@@ -29,7 +29,7 @@
 
 Drop in a CSV to preview a plot. Switch to log axes, subtract a baseline, fit XRD peaks or stack several curves. Save the editable project and export publication figures.
 
-**DEV21 Scientific plotting · PeakLab 2.7.2**　[Mac / Windows setup and tutorial](tools/PeakLab/PLOT-DEV21.md)
+**DEV21 Scientific plotting · PeakLab 2.7.2**　[Download for Apple Silicon · ZIP](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows setup and tutorial](tools/PeakLab/PLOT-DEV21.md)
 
 ![PeakLab · DEV21 · Synthetic XRD](tools/PeakLab/docs/plot-dev21.png)
 
