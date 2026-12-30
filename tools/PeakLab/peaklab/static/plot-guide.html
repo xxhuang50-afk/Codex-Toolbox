@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeakLab · 科研绘图入门</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#13354a;background:#f2f6f7;font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei UI",sans-serif}
+header{background:#113448;color:white}main,.wrap{max-width:920px;margin:auto;padding:32px 5%}
+h1{font-size:clamp(26px,4vw,38px);margin:.3em 0;line-height:1.32}h2{font-size:19px;margin:0;color:#09685c}
+p{margin:.5em 0}b{font-weight:650}small{letter-spacing:.06em}article{background:white;padding:20px 25px;border-radius:12px;margin:0 0 18px;border:1px solid #dbe6e8}
+a{display:inline-block;color:inherit}nav a{background:#b0f1dd;color:#123e42;text-decoration:none;padding:7px 16px;border-radius:6px;margin:8px 8px 0 0}
+footer{font-size:14px;color:#466478}code{overflow-wrap:anywhere}
+@media print{body,header{background:white;color:black}main,.wrap{padding:8px 16px}article{break-inside:avoid;padding:10px;margin-bottom:10px}nav{display:none}}
+</style></head><body>
+<header><div class="wrap"><small>CODEX TOOLBOX　/　PEAKLAB 2.7.2</small>
+<h1>拖进一张表，画出第一条曲线</h1>
+<p>启动 PeakLab 后保留控制窗口。浏览器显示的是本机工作区。没有数据时，先点「用示例试一试」。</p>
+<nav hidden id="actions"><a href="quick.html?mode=plot">科研绘图</a><a href="quick.html?mode=figure">科研组图</a><a href="research.html">研究与论文</a></nav>
+</div></header>
+<main>
+<article><h2>01　第一次打开</h2>
+<p><b>Apple Silicon Mac</b>　打开 DMG，把 PeakLab.app 拖入「应用程序」后双击。也可以解压便携 ZIP 后复制应用，选一种即可。若已有旧版，请先保留原件或改用其他目录。</p>
+<p><b>Windows x64</b>　完整解压便携 ZIP，双击 PeakLab.exe。请保留旁边的 _internal 文件夹。</p>
+<p>程序已包含计算环境。若浏览器未自动出现，点击控制窗口中的「科研绘图」。使用完先保存工程，再点「退出」。</p></article>
+<article><h2>02　不用先开 Excel</h2>
+<p>把 CSV、TXT、DAT、Excel 或单扫描 XRDML 拖进画布，查看「核对数据」里的表头、单位和前几行。若识别有误，可切换数据类型和横纵轴。单个文件最多 16 MiB。</p>
+<p>只想看 XRD 的弱峰就点<b>「Y 轴对数」</b>。若要导出变换后的数值，选「数据处理 → 变换 → log₁₀ → 应用」。非正数会提示留空或取消。原文件保持不变。</p></article>
+<article><h2>03　看峰与比较</h2>
+<p>先确认 2θ 的单位为度。在右侧选中曲线，需要时点「扣背景」，再点「自动拟合」。上图看拟合，下图看残差，点击「峰表与拟合结果」查看峰位、半高宽和面积。计算晶面间距前确认波长。</p>
+<p>多份 CSV 一起拖入，点「归一化」和「堆叠」。若 X 不同，先确认物理量、单位和扫描方向。只在公共范围内插值，不做外推。</p></article>
+<article><h2>04　改数字、排版与保存</h2>
+<p>点「数据表」改数字，双击轴名改文字。通过「更多标注」添加定值虚线或局部放大图。点「处理记录」可比较原图。</p>
+<p>点「保存工程」保留可编辑文件。下次把 .toolbox 拖回来。点「导出」可保存 SVG、600 DPI 图片或带原表与记录的 Excel。点「送去组图」排版，选中图件可回到原数据。</p></article>
+<footer>本次 Mac 构建使用本地签名，未经 Apple Developer ID 签名和公证。请先核对可信来源和 SHA-256。若 macOS 提示无法验证，请勿关闭系统安全保护。实验结果需结合仪器、标样与实际测量条件独立复核。</footer>
+</main>
+<script>if(location.protocol==='http:' && location.hostname==='127.0.0.1')document.getElementById('actions').hidden=false</script>
+</body></html>

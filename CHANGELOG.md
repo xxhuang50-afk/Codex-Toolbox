@@ -1,5 +1,9 @@
 # Codex Toolbox · Changelog
 
+## [PeakLab 2.7.2 · DEV21 scientific plotting](tools/PeakLab/PLOT-DEV21.md)
+
+Open directly in the plot editor. Import instrument CSV tables, distinguish log-axis display from numerical transforms, compare XRD curves and save editable figures. The Apple Silicon disk image and portable builds include an offline setup guide.
+
 ## [PeakLab 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0)
 
 - Add the offline Chinese-language materials workbench and its [methods guide](tools/PeakLab/peaklab/static/guide.html). Analyze simulated or measured spectra, compare filters and export aligned figures.

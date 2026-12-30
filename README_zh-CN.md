@@ -1,4 +1,4 @@
-> **PeakLab 2.7.1** · [Source setup & 中文入门](tools/PeakLab/START-DEV20.md) · Source preview only. Download links below refer to earlier releases.
+> **DEV21 科研绘图 · PeakLab 2.7.2**　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
 
 <img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
 
@@ -26,6 +26,14 @@
 
 <a id="downloads"></a>
 ## PeakLab · 材料科学工作台
+
+拖进 CSV 即可预览。切换对数轴、扣背景、拟合 XRD 双峰或批量叠图，保存可编辑工程和高分辨率图件。
+
+**DEV21 科研绘图 · PeakLab 2.7.2**　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
+
+![PeakLab · DEV21 · Synthetic XRD](tools/PeakLab/docs/plot-dev21.png)
+
+### 历史版本 · 2.0.0
 
 | 平台 | 安装包 | 便携版 | 校验文件 |
 | --- | --- | --- | --- |

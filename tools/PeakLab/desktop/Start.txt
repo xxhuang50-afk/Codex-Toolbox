@@ -1,6 +1,7 @@
-PeakLab 2.7.1   |   Materials Science Workbench
+PeakLab 2.7.2   |   Materials Science Workbench
 
 Windows 便携版请先完整解压，保留 _internal 目录，双击 PeakLab.exe。
+双击后会打开科研绘图。拖入 CSV 即可预览。控制窗口可以切换到组图、工作台、研究与论文及离线教程。
 macOS 请将 PeakLab.app 拖入「应用程序」。软件需要 Apple Silicon Mac。
 在控制窗口选择「研究与论文」，在分析类型中选择 Crystal Lab，分别输入薄膜与衬底。
 使用「核验 ZIP」比对证据包和当前项目，反查包内图件或下载复核记录。
@@ -13,4 +14,4 @@ On Apple Silicon Macs copy PeakLab.app to Applications. Leave the controller win
 The workspace opens in your default browser. Import files or use the simulated data.
 Export your results before refreshing or quitting. Choose 退出 to stop the local server.
 
-https://github.com/xxhuang50-afk/Codex-Toolbox/tree/main/tools/PeakLab
+https://github.com/xxhuang50-afk/Codex-Toolbox/tree/codex/dev21-plot-macos/tools/PeakLab

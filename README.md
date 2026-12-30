@@ -1,4 +1,4 @@
-> **PeakLab 2.7.1** · [Source setup & 中文入门](tools/PeakLab/START-DEV20.md) · Source preview only. Download links below refer to earlier releases.
+> **DEV21 Scientific plotting · PeakLab 2.7.2**　[Mac / Windows setup and tutorial](tools/PeakLab/PLOT-DEV21.md)
 
 <img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
 
@@ -26,6 +26,14 @@
 
 <a id="downloads"></a>
 ## PeakLab · Materials science workbench
+
+Drop in a CSV to preview a plot. Switch to log axes, subtract a baseline, fit XRD peaks or stack several curves. Save the editable project and export publication figures.
+
+**DEV21 Scientific plotting · PeakLab 2.7.2**　[Mac / Windows setup and tutorial](tools/PeakLab/PLOT-DEV21.md)
+
+![PeakLab · DEV21 · Synthetic XRD](tools/PeakLab/docs/plot-dev21.png)
+
+### Earlier release · 2.0.0
 
 | Platform | Installer | Portable | SHA-256 |
 | --- | --- | --- | --- |

@@ -21,6 +21,10 @@ from .samples import NAMES, example
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title="PeakLab", version=__version__, docs_url=None, redoc_url=None)
+from .quick import router as quick_router
+from .bench import router as bench_router
+app.include_router(quick_router)
+app.include_router(bench_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -130,8 +134,8 @@ def plan(q: Instruction):
 
 
 @app.post("/api/plate")
-def compose(q: Plate):
-    result = render_plate(q)
+def compose(q: Plate, vector: bool=False):
+    result = render_plate(q,vector=vector)
     if q.fmt == "preview":
         return result
     mime = {"svg": "image/svg+xml", "png": "image/png", "pdf": "application/pdf"}
@@ -160,8 +164,8 @@ MIMES={"csv":"text/csv","docx":"application/vnd.openxmlformats-officedocument.wo
 
 @app.post("/api/research/figure")
 def research_figure(figure: ResearchFigure,items: list[Item]=Body(max_length=6),
-                    fmt: Literal["preview","zip","svg","pdf","png","csv"]="preview"):
-    data=asset(figure,items,fmt)
+                    fmt: Literal["preview","zip","svg","pdf","png","csv"]="preview", vector: bool=False):
+    data=asset(figure,items,fmt,vector=vector)
     if fmt=="preview":
         return data
     return Response(data,media_type=MIMES[fmt])

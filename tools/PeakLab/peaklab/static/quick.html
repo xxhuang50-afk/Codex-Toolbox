@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>科研绘图 · Codex Toolbox</title><link rel="stylesheet" href="quick.css"><link rel="icon" href="logo.svg"></head>
+<body>
+<header><b class="brand"><svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#14786b"/><path d="M6 23L12 14L17 19L25 8M6 25H26" stroke="white" fill="none" stroke-width="2.4"/></svg> Toolbox</b>
+<nav><button id="plot">科研绘图</button><button id="figure">科研组图</button></nav><i></i>
+<button id="recover">恢复草稿</button><button id="open">打开文件</button><button id="save">保存工程</button><button class="primary" id="export">导出 ↓</button></header>
+<section id="tools"></section><section id="shortcuts" hidden></section>
+<main><section id="desk"><div id="intro"><div class="glyph"><svg viewBox="0 0 100 84" fill="none" stroke="currentColor" stroke-linejoin="round"><rect x="27" y="7" width="62" height="58" rx="8" fill="#cae7e1" stroke="none" transform="rotate(10 58 36)"/><rect x="12" y="17" width="70" height="56" rx="8" fill="white" stroke-width="3"/><path d="M23 60L36 40L49 52L67 31M57 31H67V41" stroke-width="4"/></svg></div><h1 id="headline"></h1><p id="hint"></p><button id="pick" class="primary">选择文件</button> <button id="sample">用示例试一试</button><p id="last"></p></div>
+<div id="paper" hidden><svg id="art" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="aux" hidden></div></section><aside id="edit"></aside></main>
+<footer><span id="status" role="status">准备就绪</span><i></i><span id="cursor"></span><span id="size"></span></footer>
+<input type="file" multiple hidden id="file"><dialog id="dialog"><div id="form"></div><form method="dialog"><button class="primary">完成</button></form></dialog>
+<script type="module" src="quick.js"></script></body></html>

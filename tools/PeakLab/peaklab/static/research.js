@@ -154,8 +154,8 @@ function invalidate(){
   show('plateSize',false);show('plateWarnings',false);preview=null;show('plate',false);show('downloads',false);text('figHint','选择或添加图件，以重新生成预览。')
 }
 async function inspect(item){
-  const r=await call('figure',figurePayload({key:'single',caption:'preview',keys:[item.key]},[item]))
-  $('proof').src='data:image/png;base64,'+r.proof;show('proof',true);show('blank',false)
+  const r=await call('figure?vector=1',figurePayload({key:'single',caption:'preview',keys:[item.key]},[item]))
+  $('proof').src='data:image/svg+xml;base64,'+r.proof;show('proof',true);show('blank',false)
   current=r.records[item.key];text('result',JSON.stringify(current,null,2));show('raw',true);$('record').disabled=false
   const o=current.results,stats=$('stats');stats.replaceChildren()
   const add=(label,v)=>{if(v==null)return;const d=node('div',label);d.append(node('b',typeof v==='number'?+v.toPrecision(7):v));stats.append(d)}
@@ -307,13 +307,13 @@ for(const id of ['caption','fkey','dpi','size','palette','gridCols','plateHeight
 $('tryPlate').onclick=task(async()=>{await display(figureSettings());status('预览已生成，尚未写入论文。')})
 async function display(f){
   invalidate()
-  const r=await call('figure',figurePayload(f))
+  const r=await call('figure?vector=1',figurePayload(f))
   const l=r.layout
   text('plateSize',l.width+' × '+l.height+' mm　·　'+l.dpi+' dpi　·　'+l.columns+' 列'+(l.arrangement==='lead'?'　·　首图跨栏':''))
   show('plateSize',true);text('plateWarnings',l.warnings.join('。'));show('plateWarnings',l.warnings.length>0)
   show('points',!!f.residuals)
   $('plate').alt=f.alt||f.caption
-  preview=f;$('plate').src='data:image/png;base64,'+r.proof;show('plate',true);show('downloads',true);text('figHint',f.key+' · '+f.caption)
+  preview=f;$('plate').src='data:image/svg+xml;base64,'+r.proof;show('plate',true);show('downloads',true);text('figHint',f.key+' · '+f.caption)
   status('已重算图件，下载将沿用这份预览。')
 }
 $('compose').onclick=task(async()=>{
@@ -524,3 +524,4 @@ $('find').onclick=task(async()=>{
 })
 
 mount({$,task,save,status,sha})
+if(location.hash==='#library'){tab('paper');$('exportKB').scrollIntoView({block:'center'})}

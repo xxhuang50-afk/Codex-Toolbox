@@ -1,5 +1,9 @@
 # PeakLab · 更新记录
 
+## [PeakLab 2.7.2 · DEV21 scientific plotting](PLOT-DEV21.md)
+
+Open directly in the plot editor. Import instrument CSV tables, distinguish log-axis display from numerical transforms, compare XRD curves and save editable figures. The Apple Silicon disk image and portable builds include an offline setup guide.
+
 ## 2.0.0
 
 - 首次在 Codex Toolbox 提供桌面版。Windows x64 安装程序和便携 ZIP，Apple Silicon Mac 的 DMG 和应用 ZIP，均自带 Python 和科学计算依赖。

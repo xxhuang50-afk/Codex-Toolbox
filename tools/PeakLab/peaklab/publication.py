@@ -136,8 +136,8 @@ def assemble(f, records):
                  shared=f.shared,editable=f.editable)
 
 
-def render(plate,fmt,description=""):
-    data=render_plate(plate.model_copy(update={"fmt":fmt}))
+def render(plate,fmt,description="",*,vector=False):
+    data=render_plate(plate.model_copy(update={"fmt":fmt}),vector=vector)
     if fmt=="svg" and description:
         desc=("<desc id=\"plate-description\">"+html.escape(description)+"</desc>").encode()
         def attach(match):
@@ -169,7 +169,7 @@ def pack(files):
     return out.getvalue()
 
 
-def asset(f,items,fmt):
+def asset(f,items,fmt,*,vector=False):
     records=prepare(items)
     plate=assemble(f,records)
     if fmt=="csv":
@@ -182,7 +182,7 @@ def asset(f,items,fmt):
         writer.writerows(plate.panels[0].data.rows)
         return buffer.getvalue().encode("utf-8-sig")
     if fmt=="preview":
-        proof=render(plate,fmt)
+        proof=render(plate,fmt,vector=vector)
         design=plate.design
         warnings=[]
         if design.width in (89,183) and design.height>170:

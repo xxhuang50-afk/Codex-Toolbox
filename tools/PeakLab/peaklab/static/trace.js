@@ -19,6 +19,22 @@ export function extractImage(file,done){
        <p>适合白底、单色、单值曲线。照片、文字、网格、同色多条曲线会影响结果。请核对覆盖线再导入。</p>
       </form></div>`,'<button class="outline" id="cancelTrace">取消</button><button class="primary" disabled id="addTrace">导入为新数据</button>','wide')
     const canvas=$('imageSource'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+    // Preserve the calibration grid exactly. Limit its CSS size to one source
+    // pixel per device pixel, even when the tab moves between displays.
+    const cap=()=>{
+      if(!canvas.isConnected)return
+      const ratio=window.devicePixelRatio||1
+      canvas.style.maxWidth=(w/ratio)+'px'
+      const query=window.matchMedia('(resolution: '+ratio+'dppx)')
+      function changed(){cleanup.disconnect();if(canvas.isConnected)cap()}
+      query.addEventListener('change',changed,{once:true})
+      const cleanup=new MutationObserver(()=>{
+        if(!canvas.isConnected){query.removeEventListener('change',changed);cleanup.disconnect()}
+        else if(!query.matches)cleanup.disconnect()
+      })
+      cleanup.observe(document.body,{childList:true,subtree:true})
+    }
+    cap()
     const form=$('calibrate')
     const demo=file.sample&&file.data.name==='Raman_trace.png'
     const points=demo?[[120,510],[1140,30]]:[[0,h-1],[w-1,0]]

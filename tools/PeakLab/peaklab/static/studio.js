@@ -237,10 +237,10 @@ function preview(delay=0){
   $('sheet').style.aspectRatio=`${design.width}/${design.height}`
   timer=setTimeout(async()=>{
     try{
-      const proof=await request('plate',plate())
+      const proof=await request('plate?vector=1',plate())
       if(seq!==revision||!$('proof'))return
       lastProof=proof
-      $('proof').src='data:image/png;base64,'+proof.src
+      $('proof').src='data:image/svg+xml;base64,'+proof.src
       $('proof').hidden=false
       $('exportPlate').disabled=false
       showSummary();hotspots()
@@ -670,7 +670,7 @@ export function studioPreset(){
     try{
       panels[selected]=next;design=checked.design
       if(!Array.isArray(next.notes)||!Array.isArray(next.steps))throw Error('工作流字段有误')
-      await request('plate',plate())
+      await request('plate?vector=1',plate())
       undo.push(old);redo.length=0
       close();paint()
     }catch(e){restore(old);throw e}

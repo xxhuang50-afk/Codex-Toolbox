@@ -432,7 +432,7 @@ def _sync_limits(axes, shared):
             getattr(ax,"set_"+dim+"lim")(*pair)
 
 
-def render_plate(q:Plate):
+def render_plate(q:Plate, *, vector=False):
     s=q.design
     colors=s.colors or PALETTES[s.palette]
     colors=colors+PALETTES[s.palette][len(colors):]
@@ -468,7 +468,12 @@ def render_plate(q:Plate):
             canvas.draw()
             rects=[list(ax.get_position().bounds) for ax in axes]
             fig.set_layout_engine("none")
-            canvas.print_png(out)
+            if vector:
+                # Freeze the same axes rectangles used by the pointer overlay. Text
+                # paths and lines are rerasterized by the browser at its current DPR.
+                fig.savefig(out,format="svg",dpi=300,transparent=s.transparent)
+            else:
+                canvas.print_png(out)
             result=dict(src=base64.b64encode(out.getvalue()).decode("ascii"),rects=rects,reports=reports,
                         limits=[dict(x=list(ax.get_xlim()),y=list(ax.get_ylim())) for ax in axes])
         else:
