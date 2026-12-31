@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 3D 打印工作站 · MP Voxel</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/local.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⬡</span><h1>AI 3D 打印工作站</h1></div>
+    <nav aria-label="页面导航"><a href="#local">导入模型</a><a href="#design">建模</a><a href="#history">历史</a><a href="#device">设备</a></nav>
+  </div>
+</header>
+<main>
+<section id="local" class="layout">
+  <div class="panel">
+    <h2>本地模型</h2>
+    <label for="meshFile">拖入 STL、OBJ 或单模型 3MF</label>
+    <input id="meshFile" type="file" accept=".stl,.obj,.3mf">
+    <div class="fields"><div><label for="zoomMesh">尺寸 %</label><input id="zoomMesh" type="number" value="100" min="0.01" max="10000" step="any"></div>
+    <div><label for="rotMesh">绕 Z 轴旋转 °</label><input id="rotMesh" type="number" value="0" step="any"></div></div>
+    <p id="bounds" role="status">STL 和 OBJ 按毫米读取。文件只在本机预览。</p>
+    <button id="stlSave" disabled>另存 STL 副本</button>
+    <h2>生成建模提示词</h2>
+    <textarea id="brief" placeholder="例如：实验室桌面样品架，长 80 mm，宽 40 mm，PLA"></textarea>
+    <div class="inline"><button id="makePrompt" class="primary">生成提示词</button><button id="copyPrompt" disabled>复制</button></div>
+    <textarea id="generated" hidden aria-label="建模提示词"></textarea><p class="muted" id="promptStatus">按本地模板整理，可复制到建模工具。不会上传或启动打印。</p>
+  </div>
+  <div class="panel preview-panel">
+    <div class="between"><h2>尺寸预览</h2><button id="localReset">重置视角</button></div>
+    <div class="viewer" id="localViewer"><p class="viewer-placeholder" id="meshTip">选择模型或将文件拖进这里</p></div>
+    <p class="muted">查看外形、三角面和边连接检查。实际打印前请在配套切片软件中复核方向、尺寸及材料。</p>
+    <div class="inline"><a href="#design">参数化建模与试切片</a><a href="#device">设备状态</a></div>
+  </div>
+</section>
+  <div class="layout">
+    <section class="panel" id="design">
+      <h2>设计零件</h2>
+      <form id="design-form">
+        <label for="prompt">自然语言设计要求</label>
+        <textarea id="prompt" required maxlength="2400" spellcheck="false" placeholder="描述外形、尺寸和孔位，单位 mm"></textarea>
+        <div class="inline examples" id="examples" aria-label="模板示例"></div>
+        <div class="fields">
+          <div><label for="mode">建模方式</label><select id="mode"><option value="template">离线模板</option><option value="local">本机 Qwen</option><option value="ollama">Ollama</option></select></div>
+          <div id="kind-field"><label for="kind">零件模板</label><select id="kind"><option value="auto">自动识别</option></select></div>
+          <div><label for="preset">PLA 参考预设</label><select id="preset"></select></div>
+        </div>
+        <div class="inline"><button class="primary" id="generate">生成模型</button><button id="ai-revise" type="button" hidden>用此描述修改当前版本</button></div>
+      </form>
+      <div class="feedback" id="status" role="status">正在连接工作站…</div>
+      <form class="divider" id="parameter-form" hidden>
+        <h2>编辑参数</h2>
+        <div class="fields" id="parameters"></div>
+        <button id="save" type="submit">保存为新版本</button>
+      </form>
+      <details class="divider" id="source" hidden>
+        <summary>CAD 方案</summary>
+        <pre id="source-json"></pre>
+        <form id="source-form" hidden>
+          <label for="source-input">参数化几何 JSON</label>
+          <textarea id="source-input" spellcheck="false" maxlength="20000" required></textarea>
+          <button id="save-source" type="submit">校验并另存版本</button>
+        </form>
+      </details>
+    </section>
+    <section class="panel preview-panel" aria-labelledby="preview-title">
+      <div class="preview-header between"><h2 id="preview-title">3D 预览</h2><button id="reset" type="button">重置视角</button></div>
+      <div class="viewer" id="viewer">
+        <p class="viewer-placeholder" id="viewer-message">生成模型后查看实际 STL</p>
+        <div class="viewer-info">拖动旋转 · 滚轮或双指缩放</div>
+      </div>
+      <div class="result" id="result" hidden>
+        <div class="between"><h3 id="model-title"></h3><small id="method"></small></div>
+        <dl class="metrics" id="metrics"></dl>
+        <p class="muted" id="checks"></p>
+        <div class="inline" id="downloads"></div>
+        <div class="divider">
+          <h3>切片</h3>
+          <p class="muted" id="slice-status">需要 MP FlashPrint 手动切片。</p>
+          <button id="slice" hidden>离线试切片</button>
+          <canvas id="slice-preview" width="450" height="255" aria-label="试切片前几层挤出路径" hidden></canvas>
+          <label id="layer-label" for="layer" hidden>预览层 <select id="layer"></select></label>
+          <p class="safety">到打印机旁核对机型、平台和耗材，预览完整路径后再现场启动并看护。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="section-row">
+    <section class="panel" id="history">
+      <h2>模型历史</h2>
+      <label for="projects">项目</label><select id="projects"><option value="">暂无项目</option></select>
+      <div class="list" id="revisions" aria-label="版本列表"></div>
+    </section>
+    <section class="panel" id="device">
+      <div class="between"><h2>MP Voxel 设备</h2><button id="refresh-device">读取状态</button></div>
+      <details id="session-device" hidden><summary>本次连接打印机</summary><label for="session-ip">自己设备的局域网 IPv4 地址</label><input id="session-ip" placeholder="留空断开"><button id="session-save">仅连接并读状态</button><p>仅限 MP Voxel。此处不发送打印任务。关闭服务后清除地址。</p></details>
+      <p class="muted" id="device-status" role="status">读取待配置状态…</p>
+      <button id="camera-toggle" hidden>查看摄像头</button>
+      <img id="camera-image" alt="MP Voxel 摄像头画面" hidden>
+      <p class="muted" id="camera-status" role="status"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

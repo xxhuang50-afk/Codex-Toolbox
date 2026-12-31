@@ -1,0 +1,11 @@
+Voxel Studio · 3D 打印工作站
+
+Mac 版需要 Apple Silicon 和 macOS 14 或以上。将 Voxel Studio 拖到「应用程序」，推出磁盘映像，双击打开。应用使用临时签名，未经 Apple 公证。请保留系统安全保护。
+Windows 便携版请先完整解压，双击 Start.cmd。原 Toolbox 用户也可直接选择「生活工具」中的 3D 打印入口。两者的工作目录不同，请使用原入口继续已有项目。
+
+1. 手上已有模型时，拖入 STL、OBJ 或单模型 3MF。调整比例或旋转后另存 STL。
+2. 从零开始时，点「建模」→「四孔固定板」→「生成模型」。旋转检查，修改长度后点「保存为新版本」。点击 STL、3MF 或任务包 ZIP 导出。
+3. 只需要提示词时，在「导入模型」页写用途、尺寸和材料，点「生成提示词」，再复制。此功能离线可用。
+4. 设备页只读取状态。默认未连接打印机。离线试切片需要兼容的独立引擎，不随包提供。正式切片与实机操作由原厂软件完成，工作站不会向打印机发送模型或启动任务。
+
+The app runs a local browser workspace. Keep the controller open. Import a mesh or select a design template and generate a model. Save changes as a new version, then export STL, SCAD, 3MF or a task ZIP. No printer is required. Cloud credentials, printer software, private models and AI weights are not included.
