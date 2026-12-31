@@ -1,84 +1,62 @@
-<img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
+# Codex Toolbox
 
-<div align="center">
+**English**　 / 　[简体中文](README_zh-CN.md)　 · 　[Quick start](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/codex/dev21-plot-macos/tools/PeakLab/PLOT-DEV21.md)　 · 　[Changelog](CHANGELOG.md)　 · 　[Feedback](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
 
-**A growing collection of practical, privacy-friendly tools for research, learning, automation, and everyday productivity.**
-
-[![Stars](https://img.shields.io/github/stars/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=126963)](https://github.com/xxhuang50-afk/Codex-Toolbox/stargazers)
-[![MIT](https://img.shields.io/github/license/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=275c91)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=445787)](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
-[![Windows](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml)
-[![Apple Silicon](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml)
-
-[English](README.md) · [简体中文](README_zh-CN.md) · [Downloads](#downloads) · [Changelog](CHANGELOG.md) · [Feedback](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
-
-</div>
-
-## Tool directory
-
-| Category | Tool | Use it for |
-| --- | --- | --- |
-| Materials science | **[PeakLab](tools/PeakLab/)** | Fit diffraction and spectroscopy peaks, transform spreadsheet data and export aligned figures. |
-| Learning & knowledge management | **[VideoNotes Local](tools/VideoNotes-Local/)** | Find a moment in a recording, export subtitles and collect notes. |
-| Local AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | Review proposed corrections alongside the original transcript. |
+Choose the app for the job. Plot research data, prepare 3D models or turn recordings into notes. Each app runs independently on your computer.
 
 <a id="downloads"></a>
-## PeakLab · Materials science workbench
+## Downloads
 
-| Platform | Installer | Portable | SHA-256 |
+| App | Mac · Apple Silicon | Windows · x64 | Details |
 | --- | --- | --- | --- |
-| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_Windows_x64.txt) |
-| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_macOS_arm64.txt) |
+| **Research · PeakLab 2.7.2**　Plots and figures | [Download DMG · 93 MB](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/770e74ce0dd4141702f85d1480b584dc9f96e8a4/PeakLab_macOS_arm64.dmg) | [Setup EXE](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/770e74ce0dd4141702f85d1480b584dc9f96e8a4/PeakLab_Setup_Windows_x64.exe) | [SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/770e74ce0dd4141702f85d1480b584dc9f96e8a4/SHA256SUMS.txt) · [Guide](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/codex/dev21-plot-macos/tools/PeakLab/PLOT-DEV21.md) |
+| **Everyday · Voxel Studio**　3D print preparation | [Download DMG · 45 MB](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/68863ecebdc7f20be59553bb4a49dfedc0570c15/Voxel-Studio-AppleSilicon.dmg) | [Portable ZIP](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/68863ecebdc7f20be59553bb4a49dfedc0570c15/Voxel-Studio-Windows-x64.zip) | [SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/68863ecebdc7f20be59553bb4a49dfedc0570c15/SHA256SUMS.txt) · [Guide](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/downloads/voxel-studio-1) |
+| **Everyday · VideoNotes Local**　Subtitles and notes | [Download DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64.dmg) | [Setup EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | [Checksums and help](tools/VideoNotes-Local/) |
 
-Run Setup or extract the whole Windows ZIP and open `PeakLab.exe`. On Apple Silicon, copy the app from the DMG to Applications. Python is included. Keep the controller open while working in your browser.
+**Mac**　Open the disk image, drag the app to Applications, eject the image and open the copy. Preserve any earlier version. Voxel Studio requires macOS 14 or later. A [standalone PeakLab ZIP](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip) is also available.
 
-Windows builds are unsigned. Mac builds use ad-hoc signing without Apple notarization.
+**Windows**　Run Setup or fully extract the 3D ZIP and double-click `Start.cmd`. Existing local Toolbox projects stay in their original workspaces.
 
-[PeakLab 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0) · [Quick start](tools/PeakLab/) · [Desktop builds](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [Methods and references](tools/PeakLab/peaklab/static/guide.html)
+The Mac apps use ad hoc signatures and have no Apple Developer ID notarization. The Windows installers are unsigned. Verify the checksums and keep system security protections enabled.
 
-Drop in a workbook, text file or chart image. Compare denoising results and arrange two, four or six panels. Export PDF, SVG or high-resolution PNG. The Chinese interface includes simulated data under **导入**.
+## Research
 
-![PeakLab 2.0 · Four-panel workspace](tools/PeakLab/docs/studio.png)
+### PeakLab　Drop a table to plot it
 
-## Get VideoNotes Local
+Import a CSV or instrument text file. Use a logarithmic axis to see weaker features or create a transformed column to change the numbers. Inspect the fit residuals, save the editable project, then export Excel, SVG or high-resolution PNG.
 
-| Platform | Installer | Portable | SHA-256 |
-| --- | --- | --- | --- |
-| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_Windows_x64.txt) |
-| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_macOS_arm64.txt) |
+![PeakLab fitting a synthetic XRD doublet at 26 and 34 degrees](assets/dev21/peaklab.png)
 
-[VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Windows 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
+### Figure Studio　Assemble a panel
 
-Native ARM64 CPU inference for the M1–M5 families. The release commit was tested on macOS 26, without individual testing of every chip.
+Send a chart to the figure editor or drop multiple images onto it. Adjust layout, labels, spacing, canvas dimensions and resolution. The PeakLab controller also opens the full workbench, research and writing tools, and an offline guide.
 
-### From subtitles to notes
+![A two-by-two layout made from four SVG exports in the figure editor](assets/dev21/figure.png)
 
-1. **Install** — On Windows, run Setup or extract the entire ZIP. On Mac, drag the app from the DMG into Applications or extract the ZIP.
-2. **Import** — Choose the bundled sample or a local recording. Select a private output folder.
-3. **Review** — Start with Extractive notes. Open results to compare TXT, SRT, JSON and Markdown.
+[Native tests](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52853700829) · [Portable ZIP test](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52853691588) · [2.7.2 source](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/25b3ea51bd8245200035e7e95e05737015226714/tools/PeakLab) · [Previous 2.0.0 release](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0)
 
-![VideoNotes Local 0.4.0 · Windows](assets/videonotes-windows.png)
-*Windows preview · the bundled demo contains three cues ending at 18 seconds.*
+## Everyday tools
 
-## Languages and privacy
+### Voxel Studio　Prepare a 3D model
 
-Five interfaces · 简体中文 / 繁體中文 / English / 日本語 / 한국어
+Import an STL, OBJ or single-model 3MF. You can also generate a part from a template, change dimensions, save another revision and export STL, SCAD, 3MF or a task ZIP. Describe a part to generate an editable modeling prompt locally.
 
-Speech recognition offers auto-detection and 20 languages. AI notes have nine language settings. Some technical logs remain in Chinese or English.
+![Voxel Studio with an 80 by 50 by 5 mm mounting plate, mesh checks and a modeling prompt](assets/dev21/voxel.png)
 
-Existing subtitles work offline without an account or API key. Prepare speech once to get verified components and Whisper weights. URL fetching needs per-run consent. Choose a private folder for transcripts and avoid sharing raw logs.
+Printer connections are off by default. Supported devices have read-only status checks. The app never transfers print jobs or starts hardware. Vendor slicing software and optional AI weights are separate.
 
-## Common questions
+[3D source](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/codex/dev21-voxel/tools/Voxel-Studio) · [Mac controller and mounted image checks](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52892191475)
 
-**Do I need Ollama?**
-Only for AI summaries or correction. Extracts use the original words. Verify edits against the recording.
+### VideoNotes Local　From subtitles to notes
 
-**Why does the OS warn me?**
-Windows builds are unsigned. Mac builds use ad-hoc signing without Apple notarization. Verify checksums and keep system protections enabled.
+Extract existing subtitles offline. Speech recognition needs a local model. VideoNotes can export a transcript to SRT. Windows Toolbox users can open SRT, VTT or TXT in the companion text editor to clean up paragraphs, extract key points and export Word or Markdown.
 
-## Roadmap and community
+![The Windows Toolbox companion text editor showing a sample transcript about 3D modeling](assets/dev21/notes.png)
 
-- [ ] Localize technical logs and improve keyboard navigation.
-- [ ] Explore batch processing and research reference tools.
+[VideoNotes and sample](tools/VideoNotes-Local/) · [Windows](tools/VideoNotes-Local/Windows/) · [macOS](tools/VideoNotes-Local/macOS/)
 
-[Report a bug or request a feature](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Add a tool](docs/MAINTAINING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+## Verification and privacy
+
+The four screenshots show actual Windows app sessions with synthetic spectra, template geometry and original sample subtitles. The scientific app passed 119 tests on each of Windows and Apple Silicon. Both new disk images passed native mount and app startup checks. Hardware printing, physical displays and real instrument data require separate validation. Personal projects are excluded from the downloads.
+
+[Contribute](CONTRIBUTING.md) · [Maintenance](docs/MAINTAINING.md) · [Security](SECURITY.md) · [MIT](LICENSE)

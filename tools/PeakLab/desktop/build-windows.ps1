@@ -3,6 +3,8 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot)
 $env:PYTHONUTF8 = "1"
 $env:MPLBACKEND = "Agg"
+python desktop/check_versions.py
+if ($LASTEXITCODE) { throw "Desktop version mismatch" }
 $work = Join-Path ([IO.Path]::GetTempPath()) ("PeakLab-" + [guid]::NewGuid())
 New-Item -Type Directory -Path $work | Out-Null
 New-Item -Type Directory -Force -Path release | Out-Null
@@ -22,7 +24,7 @@ if ($LASTEXITCODE) { throw "Portable launch failed" }
 & "$compiler\ISCC.exe" /Qp "desktop\PeakLab.iss"
 if ($LASTEXITCODE) { throw "Inno Setup failed" }
 $exe = "release/PeakLab_Setup_Windows_x64.exe"
-if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{7DE8D6A6-2B8A-48ED-B970-47B88F02896F}_is1') {
+if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{925ADD50-BB10-431B-973C-3EF7679D6B23}_is1') {
     throw "Test the installer on a clean build account without an installed PeakLab copy."
 }
 $destination = Join-Path $work "Install Test"

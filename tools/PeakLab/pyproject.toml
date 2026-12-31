@@ -4,13 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "peaklab-materials"
-version = "2.0.0"
+version = "2.7.2"
 description = "Local materials science data analysis toolbox for diffraction, reflectivity and spectroscopy"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "MIT"}
 dependencies = [
     "numpy>=1.24,<3",
+    "gemmi==0.7.5",
+    "spglib>=2.8,<3",
     "scipy>=1.10,<2",
     "matplotlib>=3.8,<4",
     "fastapi>=0.115,<1",
@@ -19,7 +21,7 @@ dependencies = [
     "openpyxl>=3.1,<4",
     "xlrd>=2,<3",
     "Pillow>=10.2,<14",
-    "python-docx>=1.1,<2",
+    "python-docx>=1.2,<2",
     "pdfplumber>=0.11,<1",
     "lxml>=5.1,<7",
     "scikit-learn>=1.4,<2",

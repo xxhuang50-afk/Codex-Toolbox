@@ -1,0 +1,17 @@
+name: PeakLab portable ZIP on Apple Silicon
+on:
+  push:
+    branches: [codex/dev21-plot-macos]
+    paths: ['tools/PeakLab/desktop/check-preview.sh', '.github/workflows/verify-peaklab-zip.yml']
+permissions:
+  contents: read
+jobs:
+  check-zip:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the SHA-256, signature and startup of the published ZIP
+        run: bash tools/PeakLab/desktop/check-preview.sh

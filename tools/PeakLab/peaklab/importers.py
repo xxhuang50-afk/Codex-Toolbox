@@ -213,14 +213,14 @@ class Digitize(Model):
 def digitize(q: Digitize):
     """Trace a single colour in an axis-aligned plot at pixel resolution."""
     img = decode_image(q.image)
-    l,t,r,b = q.bounds
+    left, top, right, bottom = q.bounds
     x0,y0,x1,y1 = q.limits
-    if not (0<=l<r<img.width and 0<=t<b<img.height and x0!=x1 and y0!=y1):
+    if not (0 <= left < right < img.width and 0 <= top < bottom < img.height and x0 != x1 and y0 != y1):
         raise ValueError("请检查图像边界和坐标范围，两个端点必须不同")
     if (q.log_y and min(y0,y1)<=0) or (q.log_x and min(x0,x1)<=0):
         raise ValueError("对数坐标的上下限都须为正")
     color = np.array(list(bytes.fromhex(q.color[1:])),dtype=np.float32)
-    region = np.asarray(img)[t:b+1,l:r+1]
+    region = np.asarray(img)[top:bottom+1, left:right+1]
     mask = np.sum((region.astype(np.float32)-color)**2,axis=2)<=q.tolerance**2
 
     def coord(start, end, f, log):
@@ -229,13 +229,13 @@ def digitize(q: Digitize):
     pixels, rows = [], []
     for i in np.flatnonzero(mask.any(axis=0)):
         h = float(np.median(np.flatnonzero(mask[:,i])))
-        pixels.append([int(i)+l,h+t])
-        rows.append([coord(x0,x1,i/(r-l),q.log_x),coord(y0,y1,1-h/(b-t),q.log_y)])
+        pixels.append([int(i) + left, h + top])
+        rows.append([coord(x0,x1,i/(right-left),q.log_x),coord(y0,y1,1-h/(bottom-top),q.log_y)])
     if len(rows)<2:
         raise ValueError("未找到连续的目标颜色，请重新取色或增大容差")
     data=Data(name=q.name[:220]+" · 提取曲线",columns=["X","Y"],rows=rows)
     return dict(data=data,settings=Settings(kind="XY",y_unit="a.u."),pixels=pixels,
-                coverage=len(rows)/(r-l+1),notices=["图像提取得到近似坐标，请核对原图、坐标范围和取色结果。"])
+                coverage=len(rows)/(right-left+1),notices=["图像提取得到近似坐标，请核对原图、坐标范围和取色结果。"])
 
 
 def load_files(name: str, raw: bytes):

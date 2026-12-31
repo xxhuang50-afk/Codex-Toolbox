@@ -1,14 +1,22 @@
 # PeakLab · Materials Science Data Analysis Toolbox
 
+**2.7.2 科研绘图与组图**　[Mac DMG](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/770e74ce0dd4141702f85d1480b584dc9f96e8a4/PeakLab_macOS_arm64.dmg) · [Windows EXE](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/770e74ce0dd4141702f85d1480b584dc9f96e8a4/PeakLab_Setup_Windows_x64.exe) · [使用教程](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/codex/dev21-plot-macos/tools/PeakLab/PLOT-DEV21.md) · [本版源码](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/25b3ea51bd8245200035e7e95e05737015226714/tools/PeakLab)
+
+拖入 CSV 预览，在「数据处理」里选择一项变换。点「送去组图」继续排版。启动时请保留本机控制窗口。Mac 包为临时签名，未经 Apple 公证。Use the links above for the current desktop version and its matching sources.
+
+![新版科研绘图，合成双峰与拟合残差](../../assets/dev21/peaklab.png)
+![新版组图编辑器](../../assets/dev21/figure.png)
 本地运行的材料科学数据分析工具箱，采用 Python、NumPy、SciPy、Matplotlib 和 FastAPI。中文 Web 界面使用原生 JavaScript 与 SVG。无需 Node.js、账户、数据库或联网绘图服务。源代码和模拟数据按 [MIT 许可证](LICENSE) 开放。
 
 ## 桌面版快速上手
 
+本页同时保留历史工作台的功能说明。仓库默认分支保留历史版源码，2.7.2 的构建与下载请使用上方对应版本链接。
+
 **Windows x64 与 Apple Silicon Mac 均自带 Python、科学计算依赖、界面和模拟数据。** 桌面版在本机运行，用默认浏览器显示工作台。
 
-1. **安装或解压**。Windows 运行安装程序，也可将便携 ZIP 完整解压后双击 `PeakLab.exe`，请保留旁边的 `_internal` 文件夹。Mac 打开 DMG，将 `PeakLab.app` 拖进「应用程序」。
-2. **打开工作台**。首次加载字体可能稍慢。控制窗口显示「本机服务已就绪」后会自动打开浏览器。如果没有打开，请点击「打开工作台」或复制窗口中的地址。首选 `127.0.0.1:8765`，端口忙时自动改用其他本机端口。
-3. **试用数据**。选择「导入 → 材料性质与拉曼光谱」，也可拖入自己的 Excel、CSV 或图片。无需另装 Excel、Python 或 Ollama。
+1. **安装或解压**。Windows 运行安装程序，也可将便携 ZIP 完整解压后双击 `PeakLab.exe`，请保留旁边的 `_internal` 文件夹。Mac 可打开上方原生 DMG 或解压单独的便携 ZIP，将 `PeakLab.app` 拖进「应用程序」。
+2. **打开工作台**。首次加载字体可能稍慢。控制窗口显示「本机服务已就绪」后会自动打开浏览器。如果没有打开，请点击「科研绘图」或复制窗口中的地址。首选 `127.0.0.1:8765`，端口忙时自动改用其他本机端口。
+3. **试用数据**。在绘图页选择「用示例试一试」或在专业工作台选择「导入 → 材料性质与拉曼光谱」，也可拖入自己的 Excel、CSV 或图片。无需另装 Excel、Python 或 Ollama。
 4. **保存后退出**。使用期间保留控制窗口。刷新页面或关闭前先导出所需文件和参数。最后点控制窗口的「退出」停止服务。浏览器本地方案按地址与端口分开保存，跨端口可用 JSON 迁移。
 
 Windows 版本未进行代码签名。Mac 采用临时签名，未经 Apple 公证。请核对发布页中的 SHA-256 校验值，保留系统防护。Intel Mac 可按下方源码说明安装。
@@ -17,7 +25,6 @@ Windows 版本未进行代码签名。Mac 采用临时签名，未经 Apple 公�
 
 **English** · Launch PeakLab.exe from the extracted Windows folder or copy PeakLab.app to Applications on an Apple Silicon Mac. Keep the controller open. The workbench runs at a loopback address in your default browser. Use **导入** for samples and **导出** to save a figure. Export before refreshing. Select **退出** in the controller to stop the service.
 
-![PeakLab 2.0 可视化工作台，四幅模拟图](docs/studio.png)
 
 ## 2.0 可视化工作台
 

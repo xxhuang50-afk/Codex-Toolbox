@@ -1,0 +1,42 @@
+{
+  "label": "Synthetic XRD two-peak validation only",
+  "grid_deg": [
+    34.45,
+    36.05,
+    801
+  ],
+  "peaks": [
+    {
+      "center_deg": 35.1,
+      "fwhm_deg": 0.2,
+      "height_counts": 910,
+      "eta": 0.2
+    },
+    {
+      "center_deg": 35.44,
+      "fwhm_deg": 0.23,
+      "height_counts": 680,
+      "eta": 0.38
+    }
+  ],
+  "background_counts_at_35_2": 62,
+  "slope_counts_per_deg": 8,
+  "ripple_counts": "0.12*sin(0.47*i)+0.04*cos(1.31*i), zero-based i",
+  "settings": {
+    "wavelength_A": 1.5406,
+    "prominence_pct": 5,
+    "model": "Pseudo-Voigt"
+  },
+  "tolerance": {
+    "center_deg": 0.0005,
+    "fwhm_deg": 0.001,
+    "height_counts": 2,
+    "eta": 0.01,
+    "rmse_counts": 0.15,
+    "max_abs_counts": 0.35,
+    "min_fitted": 400,
+    "max_ref_center_fwhm_deg": 0.00002,
+    "max_ref_curve_counts": 0.003,
+    "csv_arithmetic_counts": 1e-9
+  }
+}

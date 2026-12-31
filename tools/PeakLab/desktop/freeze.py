@@ -1,5 +1,7 @@
 """Run from the PeakLab directory, with the locked dependencies in a fresh venv."""
 import importlib.metadata
+import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -22,6 +24,9 @@ def collect_notices():
     for dist in sorted(importlib.metadata.distributions(), key=lambda d: d.name.lower()):
         data.append(f"\n{'=' * 68}\n{dist.name} {dist.version}\n")
         data.append(dist.metadata.get("License-Expression") or dist.metadata.get("License") or "")
+        if dist.name.lower() == "gemmi":
+            data.append("Gemmi (unmodified), MPL-2.0. Source distribution and license available at")
+            data.append(f"https://pypi.org/project/gemmi/{dist.version}/#files")
         for f in dist.files or []:
             if f.name.lower().startswith(("license", "copying", "notice", "copyright")):
                 p = Path(dist.locate_file(f))
@@ -32,17 +37,33 @@ def collect_notices():
 
 if __name__ == "__main__":
     collect_notices()
-    cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir",
-           "--windowed", "--noupx", "--name", "PeakLab", "--paths", str(root),
+    if sys.platform == "win32":
+        # Some packaged Python runtimes cannot initialize Tcl from WindowsApps.
+        # Check the interpreter before letting the freezer silently omit tkinter.
+        import tkinter
+        try:
+            tkinter.Tcl()
+        except tkinter.TclError:
+            origin = Path(sys.base_prefix) / "tcl"
+            local = root / "build" / "tk-runtime"
+            for folder in ("tcl8", "tcl8.6", "tk8.6"):
+                shutil.copytree(origin / folder, local / folder, dirs_exist_ok=True)
+            os.environ["TCL_LIBRARY"] = str(local / "tcl8.6")
+            os.environ["TK_LIBRARY"] = str(local / "tk8.6")
+            tkinter.Tcl()
+    ui = root.parent / "SharedUI"
+    cmd = [sys.executable, "-m", "PyInstaller", "--clean", "--noconfirm", "--onedir",
+           "--windowed", "--noupx", "--name", "PeakLab", "--paths", str(root), "--paths", str(ui),
            "--add-data", "peaklab/static:peaklab/static", "--add-data", "peaklab/examples:peaklab/examples",
            "--add-data", "LICENSE:.", "--add-data", "build/notices/THIRD_PARTY_NOTICES.txt:.",
            "--hidden-import", "matplotlib.backends.backend_svg",
            "--hidden-import", "matplotlib.backends.backend_pdf",
            "--hidden-import", "matplotlib.backends.backend_agg",
-           "--collect-data", "docx", "--copy-metadata", "scikit-learn",
+           "--hidden-import", "gemmi.gemmi_ext",
+           "--collect-binaries", "spglib", "--collect-data", "docx", "--copy-metadata", "scikit-learn",
            "--copy-metadata", "pdfminer.six", "--copy-metadata", "pdfplumber"]
     if sys.platform == "win32":
-        cmd += ["--icon", "desktop/PeakLab.ico", "--version-file", "desktop/version.txt"]
+        cmd += ["--manifest", str(ui / "desktop.manifest"), "--icon", "desktop/PeakLab.ico", "--version-file", "desktop/version.txt"]
     elif sys.platform == "darwin":
         cmd += ["--icon", "desktop/PeakLab.icns", "--osx-bundle-identifier",
                 "io.github.xxhuang50-afk.peaklab", "--target-arch", "arm64"]

@@ -38,7 +38,7 @@ class Assignment(Model):
 
 
 class Settings(Model):
-    kind: Literal["XRD", "XRR", "RC", "NMR", "XY"] = "XRD"
+    kind: Literal["XRD", "XRR", "RC", "NMR", "FMR", "XY"] = "XRD"
     x: int = Field(0, ge=0)
     y: int = Field(1, ge=0)
     model: Literal["Pseudo-Voigt", "Gaussian", "Lorentzian"] = "Pseudo-Voigt"
@@ -60,6 +60,8 @@ class Settings(Model):
 
     @model_validator(mode="after")
     def check(self):
+        if self.kind == "FMR" and self.x_unit not in ("mT", "T", "Oe", "kOe"):
+            raise ValueError("FMR 需要标明磁场单位 mT、T、Oe 或 kOe")
         if self.x == self.y:
             raise ValueError("X 和 Y 必须选择不同列")
         if self.smoothing and (self.smoothing < 3 or not self.smoothing % 2):
@@ -70,6 +72,8 @@ class Settings(Model):
 
     @property
     def unit(self):
+        if self.kind == "FMR":
+            return self.x_unit
         if self.kind == "XY":
             return self.x_unit
         if self.kind == "XRR" and self.xrr_axis == "q":
@@ -79,12 +83,12 @@ class Settings(Model):
     @property
     def xlabel(self):
         axis = {"XRD": "2θ", "XRR": {"theta": "θ", "q": "qz", "2theta": "2θ"}[self.xrr_axis],
-                "RC": "ω", "NMR": "Chemical shift", "XY": "X"}[self.kind]
+                "RC": "ω", "NMR": "Chemical shift", "FMR": "Field", "XY": "X"}[self.kind]
         return f"{axis} ({self.unit})"
 
     @property
     def ylabel(self):
-        axis = {"XRR": "Reflectivity", "XY": "Y"}.get(self.kind, "Intensity")
+        axis = {"FMR": "Absorption", "XRR": "Reflectivity", "XY": "Y"}.get(self.kind, "Intensity")
         return f"{axis} ({self.y_unit})"
 
 

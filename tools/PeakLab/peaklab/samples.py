@@ -53,7 +53,10 @@ def generate():
         y += profile(x, c, a, w, 1.0)
     write(3, "ppm,Amplitude", x, y)
     t = np.arange(300, 700, 10)
-    noise = lambda: rng.normal(0, 1, len(t))
+
+    def noise():
+        return rng.normal(0, 1, len(t))
+
     w = 0.6 - 0.0007*t + 0.041*noise()
     r = 44*w + 2*noise()
     d = 0.06*t + 5*noise()

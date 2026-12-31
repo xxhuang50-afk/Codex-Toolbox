@@ -11,9 +11,9 @@ def verify(executable):
         report = Path(work) / "report.txt"
         child = subprocess.run([str(executable), "--self-test", str(report)], cwd=work, timeout=200)
         text = report.read_text(encoding="utf-8") if report.exists() else "No self-test report"
-        if child.returncode != 0 or "PeakLab 2.0.0 OK" not in text.splitlines():
+        if child.returncode != 0 or "Toolbox quick plot OK" not in text.splitlines() or "PeakLab 2.7.2 OK" not in text.splitlines():
             raise RuntimeError(f"{executable} exited with {child.returncode}\n{text}")
-        print(f"{executable.name} • PeakLab 2.0.0 OK • Excel, PNG, silicon XRD, PCA, SVG, PDF and PNG")
+        print(f"{executable.name} • PeakLab 2.7.2 OK • Toolbox quick plot, log mask, XRD, Excel, PNG, silicon XRD, PCA, SVG, PDF, PNG, CIF expansion, period search, DOCX, figure trace and changed-settings detection, 3-panel preview, CSL, linked chapters time-coded exchange, XRD residual CSV and SVG description")
 
 
 if __name__ == "__main__":

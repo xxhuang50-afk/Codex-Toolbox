@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究与论文 · PeakLab</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="research.css">
+<script type="module" src="research.js"></script></head>
+<body>
+<header><div class="row"><a class="brand" href="/" target="_blank" rel="noopener"><img src="logo.svg" alt="">PeakLab</a><span class="edition">研究与论文</span>
+<div class="row right"><span id="state">本机处理</span><label class="btn">打开项目<input id="open" type="file" accept=".json" hidden></label><label class="btn">核验 ZIP<input id="verify" type="file" accept=".zip" hidden></label><button class="primary" id="save">保存项目</button></div></div></header>
+<main>
+<div class="row" id="care" hidden role="status"><span id="pending"></span>
+<label class="btn" id="confirmLabel" hidden>核对保存文件<input type="file" accept=".json" id="confirmSave" hidden></label></div>
+<nav class="row" aria-label="工作区">
+<button data-tab="analysis" class="on">01　材料分析</button><button data-tab="fig">02　Figure Studio</button><button data-tab="paper">03　PhD 论文</button>
+</nav>
+<p id="status" role="status">项目仅在当前窗口中编辑。关闭前请保存项目，项目文件含原始数据。</p>
+<details id="tracePanel" class="card" hidden>
+<summary id="traceHeading"></summary>
+<p id="traceInfo" class="muted"></p>
+<b>项目来源</b><small>　文件摘要显示前 16 位，完整信息见复核记录。</small>
+<div id="traceEntries"></div>
+<div id="traceLookup">
+<b>导出文件与面板顺序</b><div id="traceFiles"></div>
+<div class="row"><label class="btn">反查单张图件<input type="file" id="traceImage" accept=".png,.svg,.pdf" hidden></label>
+<small>从这个 ZIP 中取出 PNG、SVG 或 PDF 比对，改文件名不影响结果。</small></div>
+<p id="traceMatch" role="status"></p></div>
+<button id="traceSave">下载复核记录 JSON</button>
+</details>
+<section id="analysis">
+<div class="card stack">
+<h2>导入实验记录</h2>
+<label>分析类型<select id="kind"><optgroup label="PeakLab"><option value="XRD">XRD · 衍射峰与晶格</option><option value="Raman">Raman · 多峰</option><option value="XPS">XPS · 多峰</option><option value="FMR-D">FMR · 一阶导数</option><option value="FMR">FMR · 吸收</option><option value="NMR">NMR · 峰分析</option></optgroup><option value="Crystal">Crystal Lab · 晶胞与外延</option><option value="Weibull">Reliability · 寿命</option><option value="Studio">Figure Studio · 组图快照</option></select></label>
+<div class="pair"><label>数据键<input id="key" value="s1" maxlength="40"></label><label>样品编号<input id="sample" placeholder="必填" maxlength="100"></label></div>
+<label>实验参数<input id="experiment" placeholder="如温度、几何条件或测量设置"></label>
+<label id="crystalSwitch" hidden>Crystal Lab · 输入方式<select id="crystalMode"><option value="form">晶胞、CIF 或项目 XRD</option><option value="json">结构 JSON · 文件或粘贴</option></select></label>
+<div class="stack" id="crystalForm" hidden></div>
+<label>数据文件<input type="file" id="file"></label>
+<details id="columns18"><summary>多列选取与单位换算</summary>
+<p>适用简单 UTF-8 数值表。保留原顺序，不推断单位，不支持带引号字段。请保留原件及转换记录。</p>
+<label>原始多列表格<input type="file" id="colFile" accept=".csv,.tsv,.txt"></label>
+<div class="pair"><label>分隔符<select id="delim"><option value=",">逗号</option><option value="tab">Tab</option><option value=";">分号</option></select></label>
+<label>首行是表头<input id="colHeader" type="checkbox" checked></label></div>
+<button id="colRead">读取列名</button><div class="pair"><label>横轴 X<select id="colX"></select></label><label>纵轴 Y<select id="colY"></select></label></div>
+<label>仅换算 X<select id="colFactor"><option value="keep">保持原单位</option><option value="rad-deg">弧度 → 度</option><option value="T-mT">T → mT</option><option value="mT-T">mT → T</option><option value="s-h">秒 → 小时</option><option value="day-h">天 → 小时</option></select></label>
+<button id="colCheck">预检并预览</button><div id="colPreview" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere" role="status"></div>
+<div class="row"><button id="colExport" disabled>另存两列 CSV</button><button id="colTrace" disabled>转换记录 JSON</button></div></details>
+<div id="fileInfo" class="muted"></div>
+<label id="pasteLabel">或粘贴原始数据<textarea id="paste" rows="5" spellcheck="false" placeholder="两列 X、Y，可有表头"></textarea></label>
+<div class="row"><button id="template">载入格式示例</button><button id="reset">清空输入</button></div>
+<small id="tip"></small>
+<div class="pair"><label id="unitBox">横轴单位<select id="unit"></select></label><label id="yBox">信号单位<input id="yunit" value="a.u."></label></div>
+<div id="auto" class="stack"><label>突出度（%）<input id="prominence" type="number" value="5" min="0.1" max="100" step=".1"></label>
+<div class="stack" id="diff"><label>波长（Å）<input id="wave" type="number" value="1.5406" step="any"></label>
+<label>指定反射（可选）<textarea id="hkl" rows="2" placeholder="每行 2θ h k l，例如 28.44 1 1 1"></textarea></label></div></div>
+<div id="fit" class="stack"><label>峰中心初值<input id="centers" placeholder="用空格分隔 1–6 个峰位"></label>
+<div class="pair"><label>初始吸收 FWHM<input id="width" type="number" step="any" value="2"></label><label id="etaLabel">洛伦兹比例<input id="eta" type="number" step=".05" value=".5" min="0" max="1"></label></div></div>
+<div id="therm" class="stack"><label><input type="checkbox" id="stress"> 使用 Arrhenius 换算</label><div class="pair"><label>试验温度 °C<input id="testC" type="number"></label><label>使用温度 °C<input id="useC" type="number"></label></div><label>激活能 eV<input id="ev" type="number" step="any"></label></div>
+<button id="run" class="primary">计算并加入项目</button>
+</div>
+<div class="stack rail"><div class="card"><div class="row"><h2>项目数据 <span id="count"></span></h2><button id="record" class="right" disabled>导出科研记录</button></div><div id="items"></div></div>
+<div class="card"><div id="blank"><img src="logo.svg" alt=""><h2>从一个样品开始</h2><p>选择分析类型，导入文件或粘贴数据。可用标明来源的示例熟悉操作。</p><p>已有可视化工作台图形时，在其导出窗口中选择“送到论文”。</p></div>
+<img id="proof" alt="计算图形" hidden><div id="stats"></div><p id="notes"></p><div id="crystalResult"></div><details id="raw" hidden><summary>完整科研记录</summary><pre id="result"></pre></details></div>
+</div></section>
+<section id="fig" hidden>
+<div class="card stack"><h2>组合与排版</h2>
+<label>图键<input id="fkey" value="f1"></label>
+<label>面板顺序<input id="keys" placeholder="例如 s1 s2"></label>
+<div id="pick" class="row"></div><small>支持 1 至 6 幅。三幅或五幅默认首图跨栏。工作台快照沿用原布局，单独成图。</small>
+<div id="panelRows"></div>
+<label>替代文字<textarea id="altText" rows="3" maxlength="1200" placeholder="描述横纵轴、主要趋势和线型。留空时论文图像沿用图注。"></textarea></label>
+<label>图注<textarea id="caption" rows="3" placeholder="可引用文献，例如 [@lee]"></textarea></label>
+<label>版宽<select id="size"><option value="183">Nature 双栏 · 183 mm</option><option value="89">Nature 单栏 · 89 mm</option><option value="160">论文正文 · 160 mm</option></select></label>
+<div class="pair"><label>分辨率<select id="dpi"><option>600</option><option>300</option></select></label><label>配色<select id="palette"><option>Okabe–Ito</option><option>Nature</option><option>Graphite</option></select></label></div>
+<div class="pair"><label>布局<select id="gridCols"><option value="0">自动排版</option><option value="1">一列</option><option value="2">两列</option><option value="3">三列</option></select></label>
+<label>版高（mm）<input type="number" min="55" max="240" step="any" id="plateHeight" placeholder="自动"></label></div>
+<label>同类曲线的坐标范围<select id="sharedAxes"><option value="none">各面板独立</option><option value="x">共用横轴</option><option value="y">共用纵轴</option><option value="xy">两轴均共用</option></select></label>
+<label><input id="editSvg" type="checkbox"> SVG 保留可编辑文字</label>
+<label><input id="residuals" type="checkbox"> 附 XRD 残差图与逐点 CSV</label>
+<small>选择一组 XRD，使用自动或单列排版。上下图共用横轴，窗口外的拟合值与残差为空。</small>
+<button id="tryPlate">仅预览排版</button>
+<button class="primary" id="compose">预览并加入论文</button><small>保留原数据。修改已存在的图键时会先确认替换。</small>
+</div>
+<div class="stack rail"><div class="card"><h2>论文图件</h2><div id="plates"></div></div><div class="card"><div class="row" id="downloads"><b>导出预览图</b><button>SVG</button><button>PDF</button><button>PNG</button><button title="三种图形、布局及科研记录">ZIP</button><button id="points" hidden title="XRD 逐点信号、拟合、残差和窗口">CSV</button></div>
+<p id="plateSize" hidden></p><p id="plateWarnings" class="muted" hidden></p><img id="plate" alt="论文组图预览" hidden><p id="figHint">先在左侧添加图件。</p></div></div></section>
+<section id="paper" hidden>
+<div class="stack"><div class="card stack"><h2>稿件与章节</h2>
+<label>论文标题<input id="title" value="研究报告"></label><label>作者<input id="author"></label>
+<label>摘要<textarea id="abstract" rows="3" maxlength="12000"></textarea></label>
+<label>关键词<input id="keywords" maxlength="600"></label>
+<label><input type="checkbox" id="contents"> 导出带跳转的章节目录</label>
+<small>章节键可留空。用 [sec:methods] 指向键为 methods 的章节，调序后自动重编号。</small>
+<div id="chapters"></div><button id="newChapter">添加章节</button>
+<small>正文用 [fig:f1] 引图、[tab:s1] 引表、[@lee] 引文。编号会随顺序更新。</small><div id="tags" class="row"></div></div>
+<div class="card stack"><h2>参考文献</h2><label class="btn">预览导入 CSL-JSON<input id="csl" type="file" accept=".json,.csljson" hidden></label><small>仅导入书目字段。按 DOI 和已有条目核对，缺项请在下方补全。</small><div id="refPreview" class="stack" hidden></div><textarea id="bibliography" rows="5" placeholder="每行文献键加空格及完整条目&#10;lee Lee et al. …"></textarea>
+<small>按摘要、正文和图注的首次引用排序。未引用文献保留在项目中。</small></div></div>
+<div class="stack rail"><div class="card stack"><div class="row"><h2>一致性检查</h2><button class="primary right" id="check">检查全文</button></div>
+<div id="issues">检查文献、图表键、空章与重复项。</div>
+<div class="row" id="exports"><button data-fmt="docx">Word 稿件</button><button data-fmt="html">离线 HTML</button><button data-fmt="zip">论文与图件 ZIP</button></div>
+<small>导出时从项目原始数据重新计算。对外分享前请复核样品、文件名及实验信息。</small></div><div class="card stack">
+<h2>本地文献与字幕</h2><label>添加资料<input type="file" accept=".pdf,.docx,.txt,.md,.srt,.vtt,.json" id="doc"></label>
+<small>项目保留提取正文。PDF 标页，Word 读取段落和表格。带时间的字幕请选择 VideoNotes 的 transcript.json。抽取摘要来自原文，翻译须配置离线模型。</small>
+<div class="row"><button id="exportKB">导出资料包</button><label class="btn">合入资料包<input type="file" accept=".json" id="importKB" hidden></label><label class="btn">选择本地会话<input type="file" accept=".json" id="chat" hidden></label></div>
+<small>资料包包含正文，请妥善保管。会话只读取选定分支的文字，不连接账号。</small>
+<div class="stack" id="proposal" hidden></div>
+<div id="docs"></div><label>检索词<input id="query" maxlength="300" placeholder="留空提取摘要"></label>
+<div class="row"><button id="find">检索或摘要</button><button id="report" disabled>保存摘录</button></div><label>摘录插入位置<select id="citeChapter"></select></label><div id="hits"></div></div>
+<article id="reading"  class="card"></article></div>
+</section>
+<footer>PeakLab 2.7　/　研究数据留在本机　·　<a href="/" target="_blank" rel="noopener">打开完整可视化工作台 ↗</a>　·　<a href="raman.html" target="_blank" rel="noopener">拉曼批量 ↗</a></footer>
+</main></body></html>
