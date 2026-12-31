@@ -1,6 +1,12 @@
 # Codex Toolbox · Changelog
 
-## [PeakLab 2.7.2 · DEV21 scientific plotting](tools/PeakLab/PLOT-DEV21.md)
+## Verified app downloads · 独立应用下载
+
+- [PeakLab 2.7.2](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/downloads/peaklab-2.7.2-arm64) opens the plotting editor directly. Apple Silicon and Windows builds passed the desktop tests.
+- [Voxel Studio](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/downloads/voxel-studio-1) runs as a separate app. Its Mac controller and disk image were checked with a generated four-hole plate.
+- The project overview now shows four current Windows screenshots with synthetic examples. Earlier releases stay available below.
+
+## [PeakLab 2.7.2 · DEV21 scientific plotting](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/codex/dev21-plot-macos/tools/PeakLab/PLOT-DEV21.md)
 
 Open directly in the plot editor. Import instrument CSV tables, distinguish log-axis display from numerical transforms, compare XRD curves and save editable figures. The Apple Silicon disk image and portable builds include an offline setup guide.
 
