@@ -1,0 +1,2 @@
+5edc9d59563aa67d167895fd5ed18761f6cc6a76d69112d36dbfc8779ba6e354  Voxel-Studio-AppleSilicon.dmg
+2f5c668f34bb420a691082bd30533f64ba69f87e663bba40193c715a4ef4d305  Voxel-Studio-Windows-x64.zip
