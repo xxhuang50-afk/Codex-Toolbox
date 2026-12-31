@@ -1,0 +1,22 @@
+name: Read-only folder preview
+on:
+  push:
+    branches: [codex/dev21-voxel]
+    paths: ['tools/Smart-File-Manager/**', '.github/workflows/preview-files.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test read-only classification and disabled drafts on Linux
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$IsLinux -or $PSVersionTable.PSVersion.Major -lt 7) { throw 'PowerShell 7 on Linux required' }
+          $PSVersionTable.PSVersion.ToString()
+          & ./tools/Smart-File-Manager/Test-Preview.ps1

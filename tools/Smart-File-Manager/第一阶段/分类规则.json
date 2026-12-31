@@ -1,0 +1,185 @@
+{
+  "projectMarkers": [
+    ".git",
+    ".hg",
+    ".svn",
+    "package.json",
+    "pyproject.toml",
+    "Cargo.toml",
+    "go.mod",
+    "CMakeLists.txt",
+    "pom.xml",
+    "Makefile",
+    "AGENTS.md",
+    ".codex",
+    "*.sln",
+    "*.csproj",
+    "*.blend",
+    "*.blend1"
+  ],
+  "excludedNames": [
+    ".git",
+    ".hg",
+    ".svn",
+    ".codex",
+    "node_modules",
+    ".venv",
+    "venv",
+    "__pycache__"
+  ],
+  "excludedExtensions": [
+    ".tmp",
+    ".temp",
+    ".lock",
+    ".lck",
+    ".part",
+    ".crdownload",
+    ".swp",
+    ".bak"
+  ],
+  "projects": [
+    {
+      "name": "科研论文",
+      "pattern": "科研|论文|文献|研究"
+    },
+    {
+      "name": "3D建模与打印",
+      "pattern": "3D|建模|打印|模型|Blender"
+    },
+    {
+      "name": "电脑自动化",
+      "pattern": "自动化|脚本|批处理|运维"
+    }
+  ],
+  "types": [
+    {
+      "name": "PDF",
+      "extensions": [
+        ".pdf"
+      ]
+    },
+    {
+      "name": "Word",
+      "extensions": [
+        ".doc",
+        ".docx",
+        ".rtf"
+      ]
+    },
+    {
+      "name": "PPT",
+      "extensions": [
+        ".ppt",
+        ".pptx"
+      ]
+    },
+    {
+      "name": "Excel",
+      "extensions": [
+        ".xls",
+        ".xlsx",
+        ".xlsm"
+      ]
+    },
+    {
+      "name": "网页",
+      "extensions": [
+        ".html",
+        ".htm"
+      ]
+    },
+    {
+      "name": "图片",
+      "extensions": [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".bmp",
+        ".webp",
+        ".heic",
+        ".tif",
+        ".tiff"
+      ]
+    },
+    {
+      "name": "矢量图",
+      "extensions": [
+        ".svg"
+      ]
+    },
+    {
+      "name": "视频",
+      "extensions": [
+        ".mp4",
+        ".mov",
+        ".mkv",
+        ".avi",
+        ".webm"
+      ]
+    },
+    {
+      "name": "压缩包",
+      "extensions": [
+        ".zip",
+        ".7z",
+        ".rar"
+      ]
+    },
+    {
+      "name": "脚本代码",
+      "extensions": [
+        ".py",
+        ".ps1",
+        ".js",
+        ".ts",
+        ".bat",
+        ".cmd",
+        ".sh"
+      ]
+    },
+    {
+      "name": "Blender",
+      "extensions": [
+        ".blend",
+        ".blend1"
+      ]
+    },
+    {
+      "name": "模型文件",
+      "extensions": [
+        ".stl",
+        ".3mf",
+        ".obj",
+        ".step",
+        ".stp"
+      ]
+    },
+    {
+      "name": "CSV",
+      "extensions": [
+        ".csv",
+        ".tsv"
+      ]
+    },
+    {
+      "name": "Markdown",
+      "extensions": [
+        ".md",
+        ".markdown"
+      ]
+    },
+    {
+      "name": "文本",
+      "extensions": [
+        ".txt"
+      ]
+    },
+    {
+      "name": "JSON",
+      "extensions": [
+        ".json"
+      ]
+    }
+  ]
+}
