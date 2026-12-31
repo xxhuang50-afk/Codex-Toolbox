@@ -34,6 +34,7 @@ verify() {
   codesign --verify --deep --strict --verbose=2 "$1"
   "$1/Contents/MacOS/VoxelStudio" --self-test
   "$1/Contents/MacOS/VoxelStudio" --check-session
+  "$1/Contents/MacOS/VoxelStudio" --check-window
   codesign --verify --deep --strict "$1"
 }
 verify "$app"

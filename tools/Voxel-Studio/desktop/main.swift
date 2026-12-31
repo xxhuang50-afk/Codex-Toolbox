@@ -56,6 +56,8 @@ if probe {
 }
 
 final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
+    private let page: URL
+    init(page: URL) { self.page = page; super.init() }
     let window = NSWindow(contentRect:NSRect(x:0,y:0,width:454,height:218),
                           styleMask:[.titled,.closable,.miniaturizable], backing:.buffered, defer:false)
     func applicationDidFinishLaunching(_ note: Notification) {
@@ -86,7 +88,10 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.center()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
-        show()
+        if CommandLine.arguments.contains("--check-window") {
+            print("Voxel Studio window ready")
+            DispatchQueue.main.asyncAfter(deadline: .now()+0.3) { NSApp.terminate(nil) }
+        } else { show() }
     }
     @objc func show(){ NSWorkspace.shared.open(page) }
     @objc func quit(){ NSApp.terminate(nil) }
@@ -99,7 +104,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 }
 let app = NSApplication.shared
-let controller = Controller()
+let controller = Controller(page: page)
 app.delegate = controller
 app.setActivationPolicy(.regular)
 let menu = NSMenu(), item = NSMenuItem(), actions = NSMenu()
