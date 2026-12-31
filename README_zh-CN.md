@@ -1,94 +1,62 @@
-> **DEV21 科研绘图 · PeakLab 2.7.2**　[下载 Mac 版 ZIP · Apple Silicon](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
+# Codex Toolbox
 
-<img src="assets/toolbox.svg" width="100%" alt="Codex Toolbox · Small Tools. Big Productivity.">
+[English](README.md)　 / 　**简体中文**　 · 　[使用教程](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/codex/dev21-plot-macos/tools/PeakLab/PLOT-DEV21.md)　 · 　[更新记录](CHANGELOG.md)　 · 　[反馈](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
 
-<div align="center">
-
-**一个持续更新的个人开源效率工具箱，专注于科研、学习、知识管理、自动化与本地 AI 工具。**
-
-[![Stars](https://img.shields.io/github/stars/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=126963)](https://github.com/xxhuang50-afk/Codex-Toolbox/stargazers)
-[![MIT](https://img.shields.io/github/license/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=275c91)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/xxhuang50-afk/Codex-Toolbox?style=flat-square&color=445787)](https://github.com/xxhuang50-afk/Codex-Toolbox/releases)
-[![Windows](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-windows.yml)
-[![Apple Silicon](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml/badge.svg?branch=main)](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/videonotes-macos-arm64.yml)
-
-[English](README.md) · [简体中文](README_zh-CN.md) · [下载](#downloads) · [更新日志](CHANGELOG.md) · [反馈](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose)
-
-</div>
-
-## 工具目录
-
-| 分类 | 工具 | 功能 |
-| --- | --- | --- |
-| 材料科学 | **[PeakLab](tools/PeakLab/)** | 分析 XRD、XRR、摇摆曲线与 NMR，处理 Excel、图片和实验表格，导出对齐的多联图。 |
-| 学习与知识管理 | **[VideoNotes Local](tools/VideoNotes-Local/)** | 从视频中定位片段、导出字幕并整理笔记。 |
-| 本地 AI | [VideoNotes Local · Ollama](tools/VideoNotes-Local/#ai) | 逐条复核原稿与 AI 校对建议，生成本地摘要。 |
+选一项工作，下载对应的应用。科研绘图、3D 打印和视频笔记可以各自安装、单独运行。
 
 <a id="downloads"></a>
-## PeakLab · 材料科学工作台
+## 下载安装
 
-拖进 CSV 即可预览。切换对数轴、扣背景、拟合 XRD 双峰或批量叠图，保存可编辑工程和高分辨率图件。
-
-**DEV21 科研绘图 · PeakLab 2.7.2**　[下载 Mac 版 ZIP · Apple Silicon](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)　·　[SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/downloads/peaklab-2.7.2-arm64/SHA256SUMS.txt)　·　[Mac / Windows 安装与教程](tools/PeakLab/PLOT-DEV21.md)
-
-![PeakLab · DEV21 · Synthetic XRD](tools/PeakLab/docs/plot-dev21.png)
-
-### 历史版本 · 2.0.0
-
-| 平台 | 安装包 | 便携版 | 校验文件 |
+| 用途 | Mac · Apple Silicon | Windows · x64 | 校验与说明 |
 | --- | --- | --- | --- |
-| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_Windows_x64.txt) |
-| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/peaklab-v2.0.0/PeakLab_SHA256_macOS_arm64.txt) |
+| **学术 · PeakLab 2.7.2**　科研绘图、组图与论文 | [下载 DMG · 93 MB](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/770e74ce0dd4141702f85d1480b584dc9f96e8a4/PeakLab_macOS_arm64.dmg) | [安装 EXE](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/770e74ce0dd4141702f85d1480b584dc9f96e8a4/PeakLab_Setup_Windows_x64.exe) | [SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/770e74ce0dd4141702f85d1480b584dc9f96e8a4/SHA256SUMS.txt) · [教程](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/codex/dev21-plot-macos/tools/PeakLab/PLOT-DEV21.md) |
+| **生活 · Voxel Studio**　3D 建模与打印准备 | [下载 DMG · 45 MB](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/68863ecebdc7f20be59553bb4a49dfedc0570c15/Voxel-Studio-AppleSilicon.dmg) | [便携 ZIP](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/68863ecebdc7f20be59553bb4a49dfedc0570c15/Voxel-Studio-Windows-x64.zip) | [SHA-256](https://github.com/xxhuang50-afk/Codex-Toolbox/blob/68863ecebdc7f20be59553bb4a49dfedc0570c15/SHA256SUMS.txt) · [入门](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/downloads/voxel-studio-1) |
+| **生活 · VideoNotes Local**　听写、字幕与笔记 | [下载 DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64.dmg) | [安装 EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | [校验与教程](tools/VideoNotes-Local/) |
 
-Windows 运行安装程序，或完整解压便携包后双击 `PeakLab.exe`。Apple Silicon Mac 打开 DMG 并把应用拖入「应用程序」。无需单独安装 Python。工作台会在默认浏览器中打开，请保留控制窗口。
+**Mac 安装**　打开 DMG，将应用拖进「应用程序」，推出磁盘映像后双击应用。已有同名应用时可保留两份。Voxel Studio 需要 macOS 14 或更高版本。按需选择 [PeakLab 离线便携 ZIP](https://raw.githubusercontent.com/xxhuang50-afk/Codex-Toolbox/560a873f8d0d65727ac296972cdeaf8dac42a990/PeakLab-2.7.2-AppleSilicon.zip)。
 
-Windows 版未签名，Mac 版使用临时签名且未经 Apple 公证。
+**Windows 安装**　运行对应的 EXE，或将 3D 便携包完整解压再双击 `Start.cmd`。已有本地 Toolbox 的用户可以继续用原快捷方式。下载包不包含私人项目。
 
-[PeakLab 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0) · [快速上手](tools/PeakLab/) · [桌面构建](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/workflows/peaklab.yml) · [方法与参考文献](tools/PeakLab/peaklab/static/guide.html)
+Mac 应用使用临时签名，未经 Apple Developer ID 签名或公证。Windows 安装程序未签名。请核对校验值并保留系统安全保护。
 
-将 Excel、CSV 或谱图拖入工作台，选择数据列，预览去噪前后的差异，导出带标注的 PDF、SVG 或高分辨率 PNG。点击「导入」即可体验模拟数据。
+## 学术工具
 
-![PeakLab 2.0 · 四联图及绘图设置](tools/PeakLab/docs/studio.png)
+### PeakLab　从表格到科研图
 
-## 下载 VideoNotes Local
+拖入 CSV 或仪器文本即可预览。「Y 轴对数」只改变显示，数值变换可以单独生成派生列。用自动拟合检查峰位和残差，保存可编辑工程后再导出 Excel、SVG 或高分辨率 PNG。
 
-| 平台 | 安装包 | 便携版 | SHA-256 |
-| --- | --- | --- | --- |
-| Windows · x64 | [EXE](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Setup_Windows_x64.exe) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_Windows_x64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_Windows_x64.txt) |
-| macOS · Apple Silicon | [DMG](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64.dmg) | [ZIP](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/VideoNotes_macOS_arm64_Portable.zip) | [TXT](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/download/videonotes-v0.4.0/SHA256SUMS_macOS_arm64.txt) |
+![实际绘图界面，使用已知峰位 26° 和 34° 的合成 XRD 示例](assets/dev21/peaklab.png)
 
-[VideoNotes Local 0.4.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.4.0) · [Windows 0.3.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/videonotes-v0.3.0)
+### Figure Studio　把图排成一页
 
-面向 M1–M5 系列。Mac 版采用原生 ARM64 CPU 推理。已在 macOS 26 上验证该发布提交，未逐一实测所有芯片。
+点击「送去组图」，或拖入多张图片。调整布局、间距、编号、画幅和 DPI。控制窗口还提供分析工作台、研究与论文及离线帮助。
 
-### 从字幕到笔记
+![四幅由绘图编辑器导出的 SVG，在组图界面中排成两行两列](assets/dev21/figure.png)
 
-1. **安装** — Windows 运行 EXE 或完整解压 ZIP。Mac 打开 DMG 将应用拖入「应用程序」，也可解压 ZIP。
-2. **导入** — 选择随附的示例字幕或本地录音，指定私密输出目录。
-3. **复核** — 选择规则摘录并开始处理，打开结果查看 TXT、SRT、JSON 和 Markdown。
+[2.7.2 原生测试记录](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52853700829) · [便携版自检](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52853691588) · [对应版本源码](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/25b3ea51bd8245200035e7e95e05737015226714/tools/PeakLab) · [历史版 2.0.0](https://github.com/xxhuang50-afk/Codex-Toolbox/releases/tag/peaklab-v2.0.0)
 
-![VideoNotes Local 0.4.0 · Windows](assets/videonotes-windows.png)
-*Windows 候选版实拍 · 示例字幕有 3 条，末条结束于 18 秒。*
+## 生活工具
 
-## 语言与隐私
+### Voxel Studio　3D 打印工作站
 
-五种界面 · 简体中文 / 繁體中文 / English / 日本語 / 한국어
+已有 STL、OBJ 或单模型 3MF 时，直接导入预览。也可以从四孔板等模板开始，根据尺寸生成模型，保存不同版本并导出 STL、SCAD、3MF 或任务包。需要建模提示词时，填用途、尺寸、材料后点「生成提示词」。
 
-语音支持自动检测及 20 种语言，AI 笔记提供 9 种语言选项。部分技术日志仍为中英文。
+![从四孔固定板导入 STL，核对 80 × 50 × 5 mm 并生成建模提示词](assets/dev21/voxel.png)
 
-已有字幕无需账号、模型或 API 密钥即可离线处理。语音识别首次需准备组件及 Whisper 模型。视频链接每次单独授权。请将逐字稿保存在私密目录，分享前清理日志。
+设备默认断开。可手动读取受支持设备的状态。工作站不传输打印任务或启动设备。厂商切片引擎及可选 AI 模型需单独准备。
 
-## 常见问题
+[3D 独立源码](https://github.com/xxhuang50-afk/Codex-Toolbox/tree/codex/dev21-voxel/tools/Voxel-Studio) · [Mac 窗口和磁盘映像实测](https://github.com/xxhuang50-afk/Codex-Toolbox/actions/runs/52892191475)
 
-**必须安装 Ollama 吗？**
-只有 AI 总结和纠错需要本地 Ollama，规则摘录直接引用原文。请对照音频核查修改建议。
+### VideoNotes Local　从字幕到笔记
 
-**为何系统显示警告？**
-Windows 包未签名。Mac 使用临时签名，未经 Apple 公证。请核对校验值并保留系统防护。
+有字幕时可以离线处理，音频听写需要本地语音模型。VideoNotes 负责转录和导出字幕。已安装 Windows Toolbox 的用户可将 SRT、VTT 或 TXT 拖入「文字提炼」，整理段落、提炼要点，导出 Word 或 Markdown。
 
-## 路线图与社区
+![Windows Toolbox 配套的文字提炼界面，示例内容为四孔板建模说明](assets/dev21/notes.png)
 
-- [ ] 进一步翻译日志并改善键盘导航。
-- [ ] 探索批量处理及科研文献整理工具。
+[VideoNotes 独立版与示例](tools/VideoNotes-Local/) · [语音设置](tools/VideoNotes-Local/Windows/) · [Mac 指南](tools/VideoNotes-Local/macOS/)
 
-[问题与建议](https://github.com/xxhuang50-afk/Codex-Toolbox/issues/new/choose) · [贡献指南](CONTRIBUTING.md) · [新增工具](docs/MAINTAINING.md) · [安全](SECURITY.md) · [MIT](LICENSE)
+## 验证和隐私
+
+四张截图均来自当前应用在 Windows 中运行的实际界面，使用合成谱线、模板几何与自制字幕。科研软件的 Windows 和 Apple Silicon 构建分别通过 119 项测试。两款新 DMG 均完成原生挂载和应用启动检查。自动化验证不涵盖所有显示器、现场打印或实验仪器。首次安装前请核对文件来源。
+
+[贡献说明](CONTRIBUTING.md) · [维护指南](docs/MAINTAINING.md) · [安全](SECURITY.md) · [MIT](LICENSE)
