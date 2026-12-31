@@ -15,7 +15,11 @@
 
 Native ARM64 CPU inference for the M1–M5 families. The release commit was tested on macOS 26, without individual testing of every chip.
 
-![Windows desktop running the sample](../../assets/videonotes-windows.png)
+### 配套工作流 · Subtitle handoff
+
+VideoNotes 可导出 SRT。已安装 Windows Toolbox 的用户可从生活工具打开「文字提炼」，将 SRT 拖入后导出 Word 或 Markdown。下图为配套编辑器，VideoNotes 独立版的示例操作见下方。
+
+![Toolbox companion editor after importing an original SRT example exported for the demo](../../assets/dev21/notes.png)
 
 ## Try the example · 体验示例
 
